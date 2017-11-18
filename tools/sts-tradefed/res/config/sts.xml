@@ -16,7 +16,7 @@
 <configuration description="Runs Security Patch test cases">
 
     <include name="everything" />
-    <include name="sts-known-failure">
+    <include name="sts-known-failures"/>
     <option name="plan" value="sts" />
     <option name="test-tag" value="sts" />
 

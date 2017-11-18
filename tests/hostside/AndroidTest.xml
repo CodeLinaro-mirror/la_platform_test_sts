@@ -14,6 +14,16 @@
      limitations under the License.
 -->
 <configuration description="Config for the STS Security host tests">
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
+        <option name="cleanup" value="true" />
+
+        <!--__________________-->
+        <!-- Bulletin 2017-02 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-0439->/data/local/tmp/CVE-2017-0439" />
+
+        <option name="append-bitness" value="true" />
+    </target_preparer>
     <test class="com.android.compatibility.common.tradefed.testtype.JarHostTest" >
         <option name="jar" value="StsHostTestCases.jar" />
         <option name="runtime-hint" value="32s" />

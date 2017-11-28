@@ -30,6 +30,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class SecurityTestCase extends DeviceTestCase {
 
@@ -44,8 +45,22 @@ public class SecurityTestCase extends DeviceTestCase {
 
         kernelStartTime = System.currentTimeMillis()/1000 -
             Integer.parseInt(getDevice().executeShellCommand("cut -f1 -d. /proc/uptime").trim());
+        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
+        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
+                      cmdOut.indexOf("Realtime: ") - 1))/1000;
+        kernelStartTime = System.currentTimeMillis()/1000 - uptime;
         //TODO:(badash@): Watch for other things to track.
         //     Specifically time when app framework starts
+    }
+
+    /**
+     * Allows a CTS test to pass if called after a planned reboot.
+     */
+    public void updateKernelStartTime() throws Exception {
+        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
+        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
+                      cmdOut.indexOf("Realtime: ") - 1))/1000;
+        kernelStartTime = System.currentTimeMillis()/1000 - uptime;
     }
 
     /**
@@ -57,6 +72,7 @@ public class SecurityTestCase extends DeviceTestCase {
         boolean isUserDebug =
             "userdebug".equals(mDevice.executeShellCommand("getprop ro.build.type").trim());
         if (!isUserDebug) {
+            //TODO(badash@): This would Noop once cl: ag/1594311 is in
             return;
         }
         mDevice.executeAdbCommand("root");
@@ -84,6 +100,11 @@ public class SecurityTestCase extends DeviceTestCase {
             (System.currentTimeMillis()/1000 -
                 Integer.parseInt(getDevice().executeShellCommand("cut -f1 -d. /proc/uptime").trim())
                     - kernelStartTime < 2));
+        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
+        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
+                      cmdOut.indexOf("Realtime: ") - 1))/1000;
+        assertTrue("Phone has had a hard reset",
+            (System.currentTimeMillis()/1000 - uptime - kernelStartTime < 2));
         //TODO(badash@): add ability to catch runtime restart
         getDevice().executeAdbCommand("unroot");
     }
@@ -97,4 +118,11 @@ public class SecurityTestCase extends DeviceTestCase {
         assertTrue("Pattern found. Info Disclosed.",
                     AdbUtils.detectInformationDisclosure(pocName, device, timeout, pattern));
      }
+    public void assertMatches(String pattern, String input) throws Exception {
+        assertTrue("Pattern not found", Pattern.matches(pattern, input));
+    }
+
+    public void assertNotMatches(String pattern, String input) throws Exception {
+        assertFalse("Pattern found", Pattern.matches(pattern, input));
+    }
 }

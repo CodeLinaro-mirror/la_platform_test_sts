@@ -22,6 +22,9 @@
 
     <option name="enable-root" value="true" />
 
+    <!-- Run STS hostside tests -->
+    <option name="compatibility:include-filter" value="StsHostTestCases" />
+
     <!-- Only run tests with @SecurityTest annotation. -->
     <!-- Be sure to add the module here (if in CTS) -->
     <option name="compatibility:module-arg" value="CtsSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>

@@ -16,14 +16,13 @@
 
 package android.security.sts;
 
-import android.platform.test.annotations.SecurityTest;
+import android.platform.test.annotations.RootPermissionTest;
 
-@SecurityTest
 public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32450647
      */
-    @SecurityTest
+    @RootPermissionTest
     public void testPocCVE_2017_0439() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0439", getDevice(), 60);

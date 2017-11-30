@@ -103,4 +103,14 @@ public class Poc17_02 extends SecurityTestCase {
         //Device restarts up to 50s after POC finishes running
         TimeUnit.SECONDS.sleep(50);
     }
+    /**
+     *  b/31796345
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0451() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/voice_svc")) {
+            AdbUtils.runPoc("CVE-2017-0451", getDevice(), 60);
+        }
+    }
  }

@@ -25,7 +25,7 @@ LOCAL_COMPATIBILITY_SUITE := sts
 
 LOCAL_MODULE := StsHostTestCases
 
-LOCAL_JAVA_LIBRARIES := sts-tradefed tradefed-prebuilt compatibility-host-util
+LOCAL_JAVA_LIBRARIES := sts-tradefed tradefed compatibility-host-util
 
 include $(BUILD_HOST_JAVA_LIBRARY)
 

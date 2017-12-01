@@ -82,9 +82,6 @@ JAR_DIR=${STS_ROOT}/android-sts/tools
 
 
 TRADEFED_JAR="tradefed"
-if [ ! -f ${JAR_DIR}/${TRADEFED_JAR}.jar ]; then
-  TRADEFED_JAR="tradefed-prebuilt"
-fi;
 
 
 JARS="${TRADEFED_JAR}
@@ -99,7 +96,6 @@ done
 
 OPTIONAL_JARS="
   google-tradefed
-  google-tradefed-prebuilt
   google-tradefed-tests
   google-tf-prod-tests"
 

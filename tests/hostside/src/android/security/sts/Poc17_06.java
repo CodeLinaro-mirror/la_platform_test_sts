@@ -18,13 +18,18 @@ package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
 
-public class Poc17_02 extends SecurityTestCase {
-   /**
-     *  b/32450647
+@RootPermissionTest
+public class Poc17_06 extends SecurityTestCase {
+
+    /**
+     *  b/33751424
      */
     @RootPermissionTest
-    public void testPocCVE_2017_0439() throws Exception {
+    public void testPocCVE_2017_7369() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runPoc("CVE-2017-0439", getDevice(), 60);
+        if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
+          AdbUtils.runPoc("CVE-2017-7369", getDevice(), 60);
+        }
     }
+
 }

@@ -16,6 +16,8 @@
 <configuration description="Config for the STS Security host tests">
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
+        <option name="push" value="CVE-2016-8412->/data/local/tmp/CVE-2016-8412" />
+        <option name="push" value="CVE-2017-0404->/data/local/tmp/CVE-2017-0404" />
         <option name="push" value="CVE-2016-8444->/data/local/tmp/CVE-2016-8444" />
         <option name="push" value="CVE-2016-8448->/data/local/tmp/CVE-2016-8448" />
         <option name="push" value="CVE-2016-8449->/data/local/tmp/CVE-2016-8449" />

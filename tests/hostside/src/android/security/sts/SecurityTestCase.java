@@ -69,12 +69,6 @@ public class SecurityTestCase extends DeviceTestCase {
      * that implementation fairly easy if we think it is a better idea.
      */
     public void enableAdbRoot(ITestDevice mDevice) throws DeviceNotAvailableException {
-        boolean isUserDebug =
-            "userdebug".equals(mDevice.executeShellCommand("getprop ro.build.type").trim());
-        if (!isUserDebug) {
-            //TODO(badash@): This would Noop once cl: ag/1594311 is in
-            return;
-        }
         mDevice.executeAdbCommand("root");
     }
 

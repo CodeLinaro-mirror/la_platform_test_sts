@@ -32,17 +32,6 @@ public class Poc17_05 extends SecurityTestCase {
      }
 
     /**
-     * b/34112914
-     */
-    @RootPermissionTest
-    public void testPocCve_2017_0465() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/adsprpc-smd")) {
-            AdbUtils.runPocNoOutput("CVE-2017-0465", getDevice(), 60);
-        }
-    }
-
-    /**
      * b/33899710
      */
     @RootPermissionTest

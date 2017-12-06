@@ -43,8 +43,6 @@ public class SecurityTestCase extends DeviceTestCase {
     public void setUp() throws Exception {
         super.setUp();
 
-        kernelStartTime = System.currentTimeMillis()/1000 -
-            Integer.parseInt(getDevice().executeShellCommand("cut -f1 -d. /proc/uptime").trim());
         String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
         long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
                       cmdOut.indexOf("Realtime: ") - 1))/1000;
@@ -90,10 +88,6 @@ public class SecurityTestCase extends DeviceTestCase {
     @Override
     public void tearDown() throws Exception {
         getDevice().waitForDeviceOnline(60 * 1000);
-        assertTrue("Phone has had a hard reset",
-            (System.currentTimeMillis()/1000 -
-                Integer.parseInt(getDevice().executeShellCommand("cut -f1 -d. /proc/uptime").trim())
-                    - kernelStartTime < 2));
         String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
         long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
                       cmdOut.indexOf("Realtime: ") - 1))/1000;
@@ -103,15 +97,6 @@ public class SecurityTestCase extends DeviceTestCase {
         getDevice().executeAdbCommand("unroot");
     }
 
-    /**
-     * Runs an info disclosure
-     **/
-    public void infoDisclosure(
-        String pocName, ITestDevice device, int timeout, String pattern ) throws Exception {
-
-        assertTrue("Pattern found. Info Disclosed.",
-                    AdbUtils.detectInformationDisclosure(pocName, device, timeout, pattern));
-     }
     public void assertMatches(String pattern, String input) throws Exception {
         assertTrue("Pattern not found", Pattern.matches(pattern, input));
     }

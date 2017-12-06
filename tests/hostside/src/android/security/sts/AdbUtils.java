@@ -188,27 +188,4 @@ public class AdbUtils {
         }
 
     }
-
-    /**
-     * Runs an info disclosure related PoC, pulls logs from the device,
-     * and searches the logs for the info being disclosed.
-     * @param pocName string of the PoC name
-     * @param device device to be ran on
-     * @param timeout time to wait for output in seconds
-     * @param pattern pattern of info being disclosed
-     * @return boolean returns false if the test fails, otherwise returns true
-     **/
-    public static boolean detectInformationDisclosure(
-        String pocName, ITestDevice device, int timeout, String pattern) throws Exception {
-
-           String pocOutput = runPoc(pocName, device, timeout);
-           if (Pattern.matches(pattern, pocOutput))
-             return false;
-
-           String logcatOutput = device.executeShellCommand("logcat -d");
-           if (Pattern.matches(pattern, logcatOutput))
-             return false;
-
-           return true;
-    }
 }

@@ -22,17 +22,6 @@ import android.platform.test.annotations.RootPermissionTest;
 public class Poc17_10 extends SecurityTestCase {
 
     /**
-     * b/62058746
-     */
-    @RootPermissionTest
-    public void testPocBug_62058746() throws Exception {
-        enableAdbRoot(getDevice());
-        if (containsDriver(getDevice(), "/proc/cld/athdiagpfs")) {
-          AdbUtils.runPocNoOutput("Bug-62058746", getDevice(), 60);
-        }
-    }
-
-    /**
      * b/37093119
      */
     @RootPermissionTest

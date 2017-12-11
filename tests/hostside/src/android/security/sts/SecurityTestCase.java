@@ -87,6 +87,12 @@ public class SecurityTestCase extends DeviceTestCase {
     public void tearDown() throws Exception {
         getDevice().waitForDeviceOnline(60 * 1000);
         String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
+        if(cmdOut.indexOf("Uptime: ") < 0) {
+            // Device likely has not finished rebooting, sleep and try again.
+            Thread.sleep(60000);
+            getDevice().waitForDeviceOnline(60 * 1000);
+            cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
+        }
         long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
                       cmdOut.indexOf("Realtime: ") - 1))/1000;
         assertTrue("Phone has had a hard reset",

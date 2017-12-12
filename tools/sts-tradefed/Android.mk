@@ -15,10 +15,7 @@ LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
 
-LOCAL_SRC_FILES := $(call all-java-files-under, ../../../../cts/common/host-side/tradefed/src)
-
 LOCAL_JAVA_RESOURCE_DIRS := res
-LOCAL_JAVA_RESOURCE_DIRS += ../../../../cts/common/host-side/tradefed/res
 
 LOCAL_SUITE_BUILD_NUMBER := $(BUILD_NUMBER_FROM_FILE)
 LOCAL_SUITE_TARGET_ARCH := $(TARGET_ARCH)
@@ -27,6 +24,7 @@ LOCAL_SUITE_FULLNAME := "Security Test Suite"
 LOCAL_SUITE_VERSION := 1.0
 
 
+LOCAL_STATIC_JAVA_LIBRARIES := cts-tradefed-harness
 LOCAL_MODULE := sts-tradefed
 
 include $(BUILD_COMPATIBILITY_SUITE)

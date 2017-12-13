@@ -16,7 +16,6 @@
 
 #define _GNU_SOURCE
 #include <sys/types.h>
-
 #include <asm/ioctl.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -30,6 +29,12 @@
 char *pci_msm_path = "/sys/kernel/debug/pci-msm/";
 
 #define SIZE 64
+int write_file(int fd, char *str);
+int open_file(char *filename);
+void set_aer_enable(void);
+void set_wr_offset(void);
+void set_test_case(void);
+void set_base_sel(void);
 
 int write_file(int fd, char *str) {
   int ret;
@@ -99,7 +104,7 @@ void set_base_sel() {
   close(fd);
 }
 
-int main(int argc, char *argv[]) {
+int main(void) {
   set_wr_offset();
   set_base_sel();
   set_test_case();

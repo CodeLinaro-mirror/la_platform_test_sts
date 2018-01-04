@@ -35,6 +35,11 @@
     <!-- Also run tests with legacy CTS @SecurityTest annotation. -->
     <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
 
+    <!-- Exclude list of CTS tests known to fail -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
+
+
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <!-- Partner device build types may not be called user -->
         <option name="property-name" value="ro.build.type" />

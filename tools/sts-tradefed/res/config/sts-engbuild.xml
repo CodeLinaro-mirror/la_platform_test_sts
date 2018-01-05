@@ -44,6 +44,7 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ConscryptIntermediateVerificationTest#testIntermediateVerification" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ListeningPortsTest#testNoRemotelyAccessibleListeningUdp6Ports" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testAvoidCrossSigned" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBasicChain" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBridgeCrossing" />

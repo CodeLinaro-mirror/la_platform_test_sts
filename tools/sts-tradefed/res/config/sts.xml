@@ -13,7 +13,7 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<configuration description="Runs Security Patch test cases">
+<configuration description="Run all STS tests">
 
     <include name="everything" />
     <include name="sts-known-failures" />
@@ -24,14 +24,6 @@
 
     <!-- Run STS hostside tests -->
     <option name="compatibility:include-filter" value="StsHostTestCases" />
-    <option name="compatibility:include-filter" value="CtsSecurityHostTestCases" />
-    <option name="compatibility:include-filter" value="CtsSecurityTestCases" />
-
-    <!-- Only run tests with @SecurityTest annotation. -->
-    <!-- Be sure to add the module here (if in CTS) -->
-    <option name="compatibility:module-arg" value="CtsSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-    <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-    <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <option name="property-name" value="ro.build.type" />

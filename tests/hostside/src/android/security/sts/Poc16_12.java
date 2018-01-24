@@ -110,4 +110,15 @@ public class Poc16_12 extends SecurityTestCase {
             "echo AAAAAAAAA > /sys/devices/f9924000.i2c/i2c-2/2-0070/power_control";
         AdbUtils.runCommandLine(command, getDevice());
     }
+
+    /**
+     *  b/28799389
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3865() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rmi0")) {
+            AdbUtils.runPoc("CVE-2016-3865", getDevice(), 60);
+        }
+    }
 }

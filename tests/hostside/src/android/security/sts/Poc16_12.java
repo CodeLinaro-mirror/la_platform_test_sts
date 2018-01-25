@@ -138,4 +138,15 @@ public class Poc16_12 extends SecurityTestCase {
         // sleep to allow time for device to reboot.
         Thread.sleep(60000);
     }
+
+    /**
+     *  b/28799389
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3865() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rmi0")) {
+            AdbUtils.runPoc("CVE-2016-3865", getDevice(), 60);
+        }
+    }
 }

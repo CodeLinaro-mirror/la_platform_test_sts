@@ -218,4 +218,17 @@ public class Poc16_10 extends SecurityTestCase {
             assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
         }
     }
+
+    //High
+    /**
+     *  b/30141991
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3940() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rmi0")) {
+            AdbUtils.runPoc("CVE-2016-3940", getDevice(), 60);
+        }
+    }
 }

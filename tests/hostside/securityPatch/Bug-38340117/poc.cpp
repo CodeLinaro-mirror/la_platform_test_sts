@@ -30,7 +30,6 @@
 #include <system/audio.h>
 
 #include <cutils/log.h>
-#define LOG_TAG "c0reteam"
 
 using namespace android;
 
@@ -57,7 +56,6 @@ int main(void) {
       audio_channel_out_mask_from_count(numChannels);
   audio_output_flags_t mFlags = AUDIO_OUTPUT_FLAG_NONE;
   audio_port_handle_t mSelectedDeviceId = AUDIO_PORT_HANDLE_NONE;
-  audio_offload_info_t *mOffloadInfo = NULL;
   audio_port_handle_t *nullPort = NULL;
   static const audio_config_t fullConfig = {
     /* .sample_rate = */ (uint32_t)mSampleRate,

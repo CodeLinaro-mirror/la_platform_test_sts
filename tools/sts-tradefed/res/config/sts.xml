@@ -17,6 +17,8 @@
 
     <include name="everything" />
     <include name="sts-known-failures" />
+    <include name="sts-preconditions" />
+
     <option name="plan" value="sts" />
     <option name="test-tag" value="sts" />
 

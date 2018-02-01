@@ -15,7 +15,7 @@
 -->
 <configuration description="STS precondition configs">
 
-    <option name="compatibility:plan" value="sts-preconditions" />
+    <option name="plan" value="sts-preconditions" />
 
     <!-- Include device properties for APFE reporting -->
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.DeviceInfoCollector">

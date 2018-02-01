@@ -16,6 +16,7 @@
 <configuration description="Run all security tests">
     <include name="everything" />
     <include name="sts-known-failures" />
+    <include name="sts-preconditions" />
 
     <!-- This plan should be run on an engineering (root-able) build -->
     <option name="plan" value="sts-userbuild" />

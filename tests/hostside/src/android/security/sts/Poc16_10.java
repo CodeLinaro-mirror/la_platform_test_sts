@@ -78,4 +78,15 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3940", getDevice(), 60);
         }
     }
+    //High
+    /**
+     *  b/29157595
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3931() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/qseecom")) {
+            AdbUtils.runPoc("CVE-2016-3931", getDevice(), 60);
+        }
+    }
 }

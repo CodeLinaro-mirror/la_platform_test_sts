@@ -32,6 +32,7 @@
         <option name="push" value="CVE-2016-3903->/data/local/tmp/CVE-2016-3903" />
         <option name="push" value="CVE-2016-3940->/data/local/tmp/CVE-2016-3940" />
         <option name="push" value="CVE-2016-3931->/data/local/tmp/CVE-2016-3931" />
+        <option name="push" value="CVE-2016-3930->/data/local/tmp/CVE-2016-3930" />
 
         <!--__________________-->
         <!-- Bulletin 2016-11 -->

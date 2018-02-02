@@ -79,11 +79,11 @@ int main(void) {
     /* .frame_count = */ 0,
 };
   const audio_config_t * pointToConfig = &fullConfig;
-
+  audio_port_handle_t * pointToDeviceId = &mSelectedDeviceId;
 
   status = AudioSystem::getOutputForAttr(
       attr, &output, mSessionId, &streamType, mClientUid, pointToConfig,
-      mFlags, mSelectedDeviceId, nullPort);
+      mFlags, pointToDeviceId, nullPort);
 
   audio_output_flags_t flags = mFlags;
   size_t mReqFrameCount = 1000000;

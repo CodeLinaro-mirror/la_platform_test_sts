@@ -18,6 +18,7 @@ package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
 
+@RootPermissionTest
 public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/32919560
@@ -29,4 +30,14 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2016-3935", getDevice(), 120);
       }
     }
- }
+   /**
+     *  b/30142668
+     */
+    @RootPermissionTest
+    public void testPocCVE_2015_8951() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), " /dev/snd/pcmC0D16c")) {
+            AdbUtils.runPoc("CVE-2015-8951", getDevice(), 60);
+        }
+    }
+}

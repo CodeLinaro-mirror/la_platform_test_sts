@@ -113,4 +113,16 @@ public class Poc17_02 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2017-0451", getDevice(), 60);
         }
     }
+    /**
+     *  b/32919560
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0447() throws Exception {
+      enableAdbRoot(getDevice());
+      if(containsDriver(getDevice(), "/dev/touch_fwu")) {
+        AdbUtils.runPoc("CVE-2017-0447", getDevice(), 60);
+        //Device restarts up to 50s after PoC finishes running
+        TimeUnit.SECONDS.sleep(50);
+      }
+    }
  }

@@ -149,4 +149,15 @@ public class Poc16_12 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3865", getDevice(), 60);
         }
     }
+
+    /*
+     *  b/31680980
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6776() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/nvhost-gpu")) {
+            AdbUtils.runPoc("CVE-2016-6776", getDevice(), 60);
+        }
+    }
 }

@@ -33,17 +33,6 @@ public class Poc17_08 extends SecurityTestCase {
     }
 
     /**
-     *  b/36731152
-     */
-    @RootPermissionTest
-    public void testPocCVE_2017_9692() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/graphics/fb2")) {
-            AdbUtils.runPoc("CVE-2017-9692", getDevice(), 60);
-        }
-    }
-
-    /**
      *  b/35764241
      */
     @RootPermissionTest

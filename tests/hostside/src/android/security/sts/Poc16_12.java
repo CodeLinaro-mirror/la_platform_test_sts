@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -120,5 +120,14 @@ public class Poc16_12 extends SecurityTestCase {
         if(containsDriver(getDevice(), "/dev/rmi0")) {
             AdbUtils.runPoc("CVE-2016-3865", getDevice(), 60);
         }
+    }
+
+    /**
+     *  b/31253168
+     */
+    @RootPermissionTest
+    public void testPocCVE_2015_7872() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2015-7872", getDevice(), 60);
     }
 }

@@ -55,4 +55,16 @@ public class Poc16_07 extends SecurityTestCase {
     // PoC causes kernel panic, wait for device to reboot
     Thread.sleep(12000);
   }
+
+  /**
+   * b/29008609
+   */
+  @RootPermissionTest
+  public void testPocCVE_2017_3774() throws Exception {
+    enableAdbRoot(getDevice());
+    if(containsDriver(getDevice(), "/proc/sysram"))
+      AdbUtils.runCommandLine("cat /proc/sysram > /dev/null", getDevice());
+    // PoC causes kernel panic, wait for device to reboot
+    Thread.sleep(12000);
+  }
 }

@@ -32,4 +32,14 @@ public class Poc17_11 extends SecurityTestCase {
             AdbUtils.runPocNoOutput("CVE-2017-6264", getDevice(), 60);
         }
     }
+
+    /**
+     * b/36575870
+     */
+    public void testPocCVE_2017_9690() throws Exception {
+      enableAdbRoot(getDevice());
+      if(containsDriver(getDevice(), "/dev/qbt1000")){
+        AdbUtils.runPoc("CVE-2017-9690", getDevice(), 60);
+      }
+    }
 }

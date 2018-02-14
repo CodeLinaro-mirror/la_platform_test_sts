@@ -84,10 +84,9 @@ static int set_affinity(int num) {
 volatile int v4lfd;
 
 #define TRY_TIMES 10
-int main(int argc, char *argv[]) {
-  int i, j, ret;
-  char buf[PAGE_SIZE] = {0};
-  struct csiphy_cfg_data cfg = {0};
+int main() {
+  int i;
+  struct csiphy_cfg_data cfg = {0,{0}};
   struct msm_camera_csi_lane_params lane = {.csi_lane_mask = 0xFFFF};
   struct msm_camera_csiphy_params csi;
   char CSIPHY[32] = {0};

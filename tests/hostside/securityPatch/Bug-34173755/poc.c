@@ -50,14 +50,10 @@ void *thread_set_size(void *);
 
 #define OVERFLOW_SIZE 0xFFFFFFFFFFFFFFFF - ORI_SIZE
 
-int main(int argc, char **argv) {
+int main() {
   int ret;
   int i;
   pthread_t tid[2];
-  struct stat st;
-  const char *name = "_crash";
-  struct ashmem_pin pin;
-  char *buf;
   int size;
   void *map_again;
   void *map_buf[100];
@@ -106,7 +102,7 @@ int main(int argc, char **argv) {
 
     errno = 0;
     size = ioctl(fd, ASHMEM_GET_SIZE, 0);
-    if (size == (unsigned int)OVERFLOW_SIZE && addr != MAP_FAILED) break;
+    if ((unsigned int)size == (unsigned int)OVERFLOW_SIZE && addr != MAP_FAILED) break;
   }
 
   map_again = mmap(NULL, ORI_SIZE, PROT_READ | PROT_WRITE,
@@ -144,12 +140,12 @@ void *thread_mmap(void *arg) {
   addr = mmap(NULL, ORI_SIZE, PROT_READ | PROT_WRITE,
               MAP_SHARED | MAP_NORESERVE, fd, 0);
 
-  return NULL;
+  return arg;
 }
 
 void *thread_set_size(void *arg) {
   pthread_barrier_wait(&barr);
   ioctl(fd, ASHMEM_SET_SIZE, OVERFLOW_SIZE);
 
-  return NULL;
+  return arg;
 }

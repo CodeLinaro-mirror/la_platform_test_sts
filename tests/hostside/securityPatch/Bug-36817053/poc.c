@@ -743,7 +743,7 @@ enum qca_wlan_vendor_attr {
 #define GENL_ID_VFS_DQUOT (NLMSG_MIN_TYPE + 1)
 #define GENL_ID_PMCRAID (NLMSG_MIN_TYPE + 2)
 
-#define GENLMSG_DATA(glh) ((void *)(NLMSG_DATA(glh) + GENL_HDRLEN))
+#define GENLMSG_DATA(glh) ((void *)((char*)NLMSG_DATA(glh) + GENL_HDRLEN))
 #define NLA_DATA(na) ((void *)((char *)(na) + NLA_HDRLEN))
 #define QCA_NL80211_VENDOR_ID 0x001374
 
@@ -810,7 +810,7 @@ static int send_cmd(int sd, __u16 nlmsg_type, __u32 nlmsg_pid, __u8 genl_cmd,
                     __u16 nla_type, void *nla_data, int nla_len) {
   struct nlattr *na;
   struct sockaddr_nl nladdr;
-  int r, buflen;
+  int buflen;
   char *buf;
 
   struct msgtemplate msg;
@@ -870,11 +870,11 @@ static int get_family_id(int sd) {
   return id;
 }
 
+int start_p2p(int id, int fd);
 int start_p2p(int id, int fd) {
   struct nlattr *na;
-  struct nlattr *na_data;
   struct sockaddr_nl nladdr;
-  int r, buflen, ret;
+  int buflen, ret;
   char *buf;
   struct msgtemplate msg, ans;
 
@@ -912,6 +912,7 @@ int start_p2p(int id, int fd) {
   return ret;
 }
 
+unsigned if_nametoindex(const char *ifname);
 unsigned if_nametoindex(const char *ifname) {
   int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
   if (s == -1) return 0;
@@ -927,11 +928,11 @@ unsigned if_nametoindex(const char *ifname) {
   return (ret == -1) ? 0 : ifr.ifr_ifindex;
 }
 
+int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname);
 int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname) {
   struct nlattr *na;
-  struct nlattr *na_data;
   struct sockaddr_nl nladdr;
-  int r, buflen, ret;
+  int buflen, ret;
   char *buf;
   struct msgtemplate msg, ans;
 
@@ -974,7 +975,7 @@ int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname) {
   return ret;
 }
 
-int main(int argc, const char *argv[]) {
+int main() {
   int ret;
 
   int fd;
@@ -1000,7 +1001,7 @@ int main(int argc, const char *argv[]) {
   struct nlattr *na;
   struct nlattr *na_data;
   struct sockaddr_nl nladdr;
-  int r, buflen;
+  int buflen;
   char *buf;
   struct msgtemplate msg;
 
@@ -1032,7 +1033,7 @@ int main(int argc, const char *argv[]) {
 
   char data[1024] = {0};
   int data_size = 0;
-  na_data = data;
+  na_data = (struct nlattr *)data;
 
   na_data = (struct nlattr *)((char *)na_data + NLMSG_ALIGN(na_data->nla_len));
   na_data->nla_type =
@@ -1066,7 +1067,6 @@ int main(int argc, const char *argv[]) {
 
   ret = recv(fd, &ans, sizeof(ans), 0);
   na = (struct nlattr *)GENLMSG_DATA(&ans);
-  char *temp = na;
 
   struct nlattr *nla;
   int rem;

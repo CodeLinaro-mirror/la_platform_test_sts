@@ -39,17 +39,17 @@ int thread_ret[THREAD_NUM] = { 0 };
 int fd;
 struct itimerspec new_value;
 
+void* child_ioctl_0(void* no_use);
 void* child_ioctl_0(void* no_use)
 {
-    int ret = 1;
-
     while(1){
         timerfd_settime(fd, 0x3, &new_value, NULL);
         timerfd_settime(fd, 0x0, &new_value, NULL);
     }
+    return no_use;
 }
 
-int main(int argc, char *argv[])
+int main()
 {
     int i;
     new_value.it_value.tv_sec = 0;

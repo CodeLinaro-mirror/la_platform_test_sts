@@ -32,8 +32,7 @@
 
 static int subsystem_get(void) {
   int fd, ret;
-  unsigned long buf;
-  char *cmd[3] = {"get", "put", "restart"};
+  const char *cmd[3] = {"get", "put", "restart"};
 
   fd = open("/sys/kernel/debug/msm_subsys/adsp", O_RDWR);
   if (fd == -1) {
@@ -49,8 +48,7 @@ static int subsystem_get(void) {
 
 static int subsystem_put(void) {
   int fd, ret;
-  unsigned long buf;
-  char *cmd[3] = {"get", "put", "restart"};
+  const char *cmd[3] = {"get", "put", "restart"};
 
   fd = open("/sys/kernel/debug/msm_subsys/adsp", O_RDWR);
   if (fd == -1) {

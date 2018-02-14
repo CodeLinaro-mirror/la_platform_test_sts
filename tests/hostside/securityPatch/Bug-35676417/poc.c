@@ -40,8 +40,8 @@ int cmd;
 int status[MAX_THREAD];
 char *buf;
 
+void *threadEntry(void *arg);
 void *threadEntry(void *arg) {
-  int ret;
   int index = (int)(unsigned long)arg;
 
   if (index < 0 || index >= MAX_THREAD) goto failed;
@@ -61,8 +61,9 @@ failed:
   return NULL;
 }
 
-int main(int argc, char **argv) {
-  int ret, i;
+int main() {
+  int i;
+  int ret;
   pthread_t tid[MAX_THREAD];
   int pc = 2;
 

@@ -82,20 +82,20 @@ struct msm_audio_event32 {
   union msm_audio_event_payload32 event_payload;
 };
 
+void print_bytes(u32* buf, size_t size);
 void print_bytes(u32* buf, size_t size) {
   size_t i;
   for (i = 0; i < size; i++) {
-    printf("%08x", i, (unsigned int)buf[i]);
+    printf("%08x", buf[i]);
   }
   printf("\n");
 }
 
 #define AUDIO_IOCTL_MAGIC 'a'
 #define AUDIO_GET_EVENT_32 _IOR(AUDIO_IOCTL_MAGIC, 13, struct msm_audio_event32)
-int main(int argc, char* argv[]) {
+int main() {
   int trycount = 0;
   int fd;
-  pthread_t tid1, tid2;
   int ret = 0;
   struct msm_audio_event32 event32, event32_dup;
 

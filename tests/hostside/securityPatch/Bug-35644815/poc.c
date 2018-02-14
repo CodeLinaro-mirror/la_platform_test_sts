@@ -71,15 +71,14 @@ struct ion_debugfs_handle {
 };
 
 #define TARGET "/sys/kernel/debug/ion/clients/pids/"
-int main(int argc, char *argv[]) {
-  int i, ret, tmpfd;
+int main() {
+  int i, tmpfd;
   ssize_t rr;
   char buf[PAGE_SIZE] = {0}, *p;
   DIR *dir;
   struct dirent *ent;
   struct ion_debugfs_handle_header hdr = {0};
-  struct ion_debugfs_handle_entry entry = {0};
-  struct ion_debugfs_handle handle = {0};
+  struct ion_debugfs_handle_entry entry = {0,0,0,0,0};
 
   /* bind_cpu */
   set_affinity(0);
@@ -90,7 +89,7 @@ int main(int argc, char *argv[]) {
     return -1;
   }
 
-  while (ent = readdir(dir)) {
+  while ((ent = readdir(dir))) {
     if (ent->d_type != DT_REG) {
       continue;
     }
@@ -119,7 +118,7 @@ int main(int argc, char *argv[]) {
       p = (char *)&entry;
       p += sizeof(int);
       printf("INFO DISC FLAG: ");
-      for (i = 0; i < sizeof(int); i++) {
+      for (i = 0; (unsigned long)i < sizeof(int); i++) {
         printf("%x", p[i]);
       }
     }

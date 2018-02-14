@@ -43,7 +43,7 @@ public class Poc16_07 extends SecurityTestCase {
     // PoC causes kernel panic, wait for device to reboot
     Thread.sleep(12000);
   }
-  
+
   /**
    * b/29008188
    */
@@ -64,6 +64,30 @@ public class Poc16_07 extends SecurityTestCase {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/sysram"))
       AdbUtils.runCommandLine("cat /proc/sysram > /dev/null", getDevice());
+    // PoC causes kernel panic, wait for device to reboot
+    Thread.sleep(12000);
+  }
+
+  /**
+   * b/28346752
+   */
+  @RootPermissionTest
+  public void testPocCVE_2017_3770() throws Exception {
+    enableAdbRoot(getDevice());
+    if(containsDriver(getDevice(), "/proc/driver/camio_reg"))
+      AdbUtils.runCommandLine("cat /proc/driver/camio_reg > /dev/null", getDevice());
+    // PoC causes kernel panic, wait for device to reboot
+    Thread.sleep(12000);
+  }
+
+  /**
+   * b/29008363
+   */
+  @RootPermissionTest
+  public void testPocCVE_2017_3773() throws Exception {
+    enableAdbRoot(getDevice());
+    if(containsDriver(getDevice(), "/proc/mtkfb_size"))
+      AdbUtils.runCommandLine("cat /proc/mtkfb_size > /dev/null", getDevice());
     // PoC causes kernel panic, wait for device to reboot
     Thread.sleep(12000);
   }

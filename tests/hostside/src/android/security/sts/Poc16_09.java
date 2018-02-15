@@ -31,4 +31,15 @@ public class Poc16_09 extends SecurityTestCase {
             "echo '1 1 1 1 4702111234474983745' > /d/msm_core/ptable";
         AdbUtils.runCommandLine(command, getDevice());
     }
+
+    /**
+     *  b/28675151
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3858() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/venus")) {
+             AdbUtils.runPoc("CVE-2016-3858", getDevice(), 60);
+        }
+    }
 }

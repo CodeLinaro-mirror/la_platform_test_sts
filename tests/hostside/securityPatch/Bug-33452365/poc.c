@@ -30,6 +30,9 @@
 #define THREAD_NUM	600
 #define DEV "/dev/snd/pcmC0D16c"
 
+void* child_ioctl_0(void *arg);
+void* child_ioctl_1(void *arg);
+
 typedef _Bool bool;
 
 enum lsm_app_id {
@@ -159,7 +162,7 @@ static int set_affinity(int num)
     return ret;
 }
 
-void* child_ioctl_0()
+void* child_ioctl_0(void *arg)
 {
     set_affinity(1);
     snd_model_v2_1.data = snd_data;
@@ -172,9 +175,10 @@ void* child_ioctl_0()
     while(1){
 	ioctl(fd, SNDRV_LSM_REG_SND_MODEL_V2, &snd_model_v2_1);
     }
+    return arg;
 }
 
-void* child_ioctl_1()
+void* child_ioctl_1(void *arg)
 {
     set_affinity(2);
     snd_model_v2_2.data = snd_data;
@@ -193,6 +197,7 @@ void* child_ioctl_1()
 	nanosleep((const struct timespec[]){{0, 100000}}, NULL);
 	ioctl(fd, SNDRV_LSM_SET_PARAMS, &snd_params);
     }
+    return arg;
 }
 
 int main()

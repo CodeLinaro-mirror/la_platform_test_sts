@@ -393,8 +393,7 @@ enum qca_wlan_vendor_attr {
 #define GENL_ID_VFS_DQUOT (NLMSG_MIN_TYPE + 1)
 #define GENL_ID_PMCRAID (NLMSG_MIN_TYPE + 2)
 
-#define MYNLMSG_DATA(nlh) ((char *) (((char *) nlh) + NLMSG_LENGTH(0)))
-#define GENLMSG_DATA(glh) ((void *)(MYNLMSG_DATA(glh) + GENL_HDRLEN))
+#define GENLMSG_DATA(glh) ((void *)((char*)NLMSG_DATA(glh) + GENL_HDRLEN))
 #define NLA_DATA(na) ((void *)((char *)(na) + NLA_HDRLEN))
 #define QCA_NL80211_VENDOR_ID 0x001374
 
@@ -521,6 +520,7 @@ static int get_family_id(int sd) {
   return id;
 }
 
+int start_p2p(int id, int fd);
 int start_p2p(int id, int fd) {
   struct nlattr *na;
   struct sockaddr_nl nladdr;
@@ -561,6 +561,7 @@ int start_p2p(int id, int fd) {
   return ret;
 }
 
+unsigned if_nametoindex(const char *ifname);
 unsigned if_nametoindex(const char *ifname) {
   int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
   if (s == -1) return 0;
@@ -576,6 +577,7 @@ unsigned if_nametoindex(const char *ifname) {
   return (ret == -1) ? 0 : ifr.ifr_ifindex;
 }
 
+int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname);
 int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname) {
   struct nlattr *na;
   struct sockaddr_nl nladdr;

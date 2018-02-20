@@ -286,7 +286,8 @@ static void *normalfunc(void *param) {
   return param;
 }
 
-int function1(void) {
+int function1(void);
+int function1() {
   char filename[32] = {0};
   for (int i = 0; i < 32; i++) {
     if (snprintf(filename, sizeof(filename), "/dev/v4l-subdev%d", i) < 0) {
@@ -299,13 +300,13 @@ int function1(void) {
     }
 
     pthread_t raceConditionthread;
-    for (int i = 0; i < 1; i++) {
+    for (int j = 0; j < 1; j++) {
       if (pthread_create(&raceConditionthread, NULL, raceCondition, NULL))
         perror("raceConditionthread raceConditionthread()");
     }
 
     pthread_t normalthread;
-    for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
       if (pthread_create(&normalthread, NULL, normalfunc, NULL))
         perror("normalfunc normalfunc()");
     }

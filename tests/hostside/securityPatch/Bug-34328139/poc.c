@@ -25,6 +25,8 @@
 #include <string.h>
 #include "local_poc.h"
 
+void *threadForConfig(void *arg);
+void *threadForClose(void *arg);
 
 int fd;
 struct mdp_rotation_config config;
@@ -53,7 +55,7 @@ failed:
 
 }
 
-void *threadForClose()
+void *threadForClose(void* arg)
 {
     status[0] = 1;
 
@@ -68,7 +70,7 @@ void *threadForClose()
     ioctl(fd, MDSS_ROTATION_CLOSE, id);
 failed:
     status[0] = 2;
-    return NULL;
+    return arg;
 }
 
 int main()

@@ -36,7 +36,7 @@
 #define LOG(fmt, ...)
 #endif
 
-char *infopath = "/sys/kernel/debug/mdp/reg";
+const char *infopath = "/sys/kernel/debug/mdp/reg";
 int fd1 = -1;
 int fd2 = -1;
 

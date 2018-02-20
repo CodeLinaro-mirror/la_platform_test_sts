@@ -66,7 +66,7 @@ struct qcedev_sha_op_req {
 #define QCEDEV_IOCTL_SHA_FINAL_REQ \
   _IOWR(QCEDEV_IOC_MAGIC, 5, struct qcedev_sha_op_req)
 
-void main() {
+int main() {
   int f = open("/dev/qce", 0);
 
   struct qcedev_sha_op_req arg;
@@ -75,15 +75,17 @@ void main() {
   arg.entries = 1;
   arg.authklen = 16;
   char *key = malloc(arg.authklen);
-  arg.authkey = key;
+  arg.authkey = (uint8_t *)key;
   arg.data_len = 256;
 
   arg.data[0].len = arg.data_len;
   char *data = malloc(arg.data_len);
-  arg.data[0].vaddr = data;
+  arg.data[0].vaddr = (uint8_t *)data;
   int r = ioctl(f, QCEDEV_IOCTL_SHA_INIT_REQ, &arg);
 
   arg.diglen = 0x8000;
   r = ioctl(f, QCEDEV_IOCTL_SHA_UPDATE_REQ, &arg);
   r = ioctl(f, QCEDEV_IOCTL_SHA_FINAL_REQ, &arg);
+
+  return 0;
 }

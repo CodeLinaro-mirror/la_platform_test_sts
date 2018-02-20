@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-#define _GNU_SOURCE
 #include <binder/IServiceManager.h>
 #include <binder/MemoryBase.h>
 #include <binder/MemoryDealer.h>
@@ -32,12 +31,10 @@
 #include <system/audio.h>
 
 #include <cutils/log.h>
-#define LOG_TAG "c0reteam"
-#define LOG_NDEBUG 0
 
 using namespace android;
 
-int main(int argc, char **argv) {
+int main() {
   const sp<IAudioFlinger> &audioFlinger = AudioSystem::get_audio_flinger();
   if (audioFlinger == 0) {
     return NO_INIT;

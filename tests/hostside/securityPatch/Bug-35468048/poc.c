@@ -54,8 +54,8 @@ static int set_affinity(int num) {
 
 #define TARGET "/sys/devices/virtual/htc_sensorhub/sensor_hub/enable"
 #define DISABLE "/sys/module/CwMcuSensor/parameters/DEBUG_DISABLE"
-int main(int argc, char *argv[]) {
-  int i, ret, tmpfd;
+int main() {
+  int ret, tmpfd;
   char buf[PAGE_SIZE] = {0};
 
   /* bind_cpu */

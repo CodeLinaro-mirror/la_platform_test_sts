@@ -29,8 +29,8 @@
 #include <sys/types.h>
 #include "local_poc.h"
 
-int main(int argc, char **argv) {
-  int ret, i, count;
+int main() {
+  int ret;
   int fd;
   struct mdp_layer_commit commit;
   struct mdp_output_layer output_layer;

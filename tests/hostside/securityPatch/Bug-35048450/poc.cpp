@@ -14,13 +14,9 @@
  * limitations under the License.
 */
 
-
-#define _GNU_SOURCE
-
 #include <pthread.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <sys/ioctl.h>
@@ -41,14 +37,14 @@ int main() {
         struct ipa_ioc_query_intf query_intf;
         strlcpy(&(query_intf.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
 
-        int result = ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
+        ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
 
         ipa_ioc_query_intf_rx_props_2 rx_props_2;
         memset(&rx_props_2, 0, sizeof(rx_props_2));
         strlcpy(&(rx_props_2.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
         rx_props_2.num_rx_props = 2;
 
-        int result2 = ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props_2);
+        ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props_2);
 
         while (true) {
                 ipa_ioc_query_intf_rx_props rx_props;
@@ -56,7 +52,7 @@ int main() {
                 strlcpy(&(rx_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
                 rx_props.num_rx_props = 0;
 
-                int result3 = ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props);
+                ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props);
 
                 usleep(10000);
         }

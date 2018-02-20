@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#ifndef _UAPI_ASM_GENERIC_IOCTL_H
 #ifndef __CMD_H__
 #define __CMD_H__
 
@@ -78,4 +79,4 @@
 #define _IOWR(type,nr,size)     _IOC(_IOC_READ|_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
 
 #endif
-
+#endif

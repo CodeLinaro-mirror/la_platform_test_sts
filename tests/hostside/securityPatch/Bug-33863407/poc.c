@@ -36,11 +36,14 @@
 #define LOG(fmt, ...)
 #endif
 
-char *infopath = "/sys/kernel/debug/mdp/reg";
+const char *infopath = "/sys/kernel/debug/mdp/reg";
 int fd1 = -1;
 int fd2 = -1;
 
 #define SIZE 2048
+void Thread1(void);
+void Thread2(void);
+void trigger(void);
 
 void Thread1(void)
 {
@@ -49,14 +52,12 @@ void Thread1(void)
     fd1 = open(infopath, O_RDWR);
     while (1) {
         ret = read(fd1, buf, SIZE);
-        sleep(0.1);
     }
     close(fd1);
 }
 
 void Thread2(void)
 {
-    int i;
     while(1) {
         fd2 = open(infopath, O_RDWR);
         if(fd2 > 0)
@@ -64,7 +65,6 @@ void Thread2(void)
             close(fd2);
             fd2 = -1;
         }
-        sleep(0.1);
     }
 }
 

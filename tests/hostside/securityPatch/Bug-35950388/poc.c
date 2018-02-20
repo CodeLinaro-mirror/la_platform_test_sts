@@ -34,8 +34,8 @@
 int fd;
 int id;
 
-int main(int argc, char **argv) {
-  int ret, i, count;
+int main() {
+  int ret;
   struct mdp_rotation_request req;
   struct mdp_rotation_item item;
 

@@ -257,6 +257,7 @@ static void *raceCondition(void *param) {
     memset(&slave_info, 'A', sizeof(slave_info));
     usleep(50);
   }
+  return param;
 }
 
 static void *normalfunc(void *param) {
@@ -268,11 +269,8 @@ static void *normalfunc(void *param) {
     slave_info.camera_id = CAMERA_2;
     slave_info.power_setting_array.size = 1;
 
-    struct msm_sensor_power_setting power_setting;
-
     slave_info.power_setting_array.size_down = MAX_POWER_CONFIG;
 
-    struct msm_sensor_power_setting pd[MAX_POWER_CONFIG];
     slave_info.power_setting_array.power_down_setting = 0;
 
     slave_info.eeprom_name[31] = 0;
@@ -281,10 +279,12 @@ static void *normalfunc(void *param) {
     slave_info.sensor_name[31] = 0;
     slave_info.flash_name[31] = 0;
     slave_info.i2c_freq_mode = 0x0;
-    int ret = ioctl(fd, VIDIOC_MSM_SENSOR_INIT_CFG, &cfg);
+    ioctl(fd, VIDIOC_MSM_SENSOR_INIT_CFG, &cfg);
   }
+  return param;
 }
 
+int function1(void);
 int function1() {
   char filename[32] = {0};
   for (int i = 0; i < 32; i++) {
@@ -298,13 +298,13 @@ int function1() {
     }
 
     pthread_t raceConditionthread;
-    for (int i = 0; i < 1; i++) {
+    for (int j = 0; j < 1; j++) {
       if (pthread_create(&raceConditionthread, NULL, raceCondition, NULL))
         perror("raceConditionthread raceConditionthread()");
     }
 
     pthread_t normalthread;
-    for (int i = 0; i < 3; i++) {
+    for (int j = 0; j < 3; j++) {
       if (pthread_create(&normalthread, NULL, normalfunc, NULL))
         perror("normalfunc normalfunc()");
     }
@@ -312,4 +312,4 @@ int function1() {
   return 0;
 }
 
-int main(int argc, char **argv, char **env) { return function1(); }
+int main() { return function1(); }

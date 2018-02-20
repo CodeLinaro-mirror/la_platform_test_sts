@@ -127,9 +127,7 @@ struct ispif_cfg_data {
 #define VIDIOC_MSM_ISPIF_CFG \
   _IOWR('V', BASE_VIDIOC_PRIVATE, struct ispif_cfg_data)
 
-static const int is_bullhead = 0;
-
-char *path_table[] = {
+const char *path_table[] = {
     "/dev/v4l-subdev17",
     "/dev/v4l-subdev15",
 };
@@ -138,8 +136,8 @@ int main(void) {
   char subdev[32] = {0};
   int i, fd;
 
-  struct ispif_cfg_data pcdata = {0};
-  struct ispif_cfg_data pcdata1 = {0};
+  struct ispif_cfg_data pcdata = {0,{0}};
+  struct ispif_cfg_data pcdata1 = {0,{0}};
 
   pcdata1.cfg_type = ISPIF_INIT;
   pcdata1.csid_version = CSID_VERSION_V30;
@@ -147,7 +145,7 @@ int main(void) {
   pcdata.cfg_type = ISPIF_STOP_FRAME_BOUNDARY;
   pcdata.params.num = 1;
 
-  for (i = 0; i < pcdata.params.num; i++) {
+  for (i = 0; (unsigned int)i < pcdata.params.num; i++) {
     pcdata.params.entries[i].vfe_intf = 0x12345601;
     pcdata.params.entries[i].num_cids = 2;
   }

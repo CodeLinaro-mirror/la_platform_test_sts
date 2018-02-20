@@ -14,13 +14,9 @@
  * and limitations under the License.
  **/
 
-
-#define _GNU_SOURCE
-
 #include <pthread.h>
 #include <sys/types.h>
 #include <sys/wait.h>
-
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <fcntl.h>
@@ -43,14 +39,14 @@ int main() {
         struct ipa_ioc_query_intf query_intf;
         strlcpy(&(query_intf.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
 
-        int result = ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
+        ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
 
         ipa_ioc_query_intf_ext_props_2 ext_props_2;
         memset(&ext_props_2, 0, sizeof(ext_props_2));
         strlcpy(&(ext_props_2.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
         ext_props_2.num_ext_props = 23;
 
-        int result2 = ioctl(fd, IPA_IOC_QUERY_INTF_EXT_PROPS, &ext_props_2);
+        ioctl(fd, IPA_IOC_QUERY_INTF_EXT_PROPS, &ext_props_2);
 
         while (true) {
                 ipa_ioc_query_intf_ext_props ext_props;
@@ -58,7 +54,7 @@ int main() {
                 strlcpy(&(ext_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
                 ext_props.num_ext_props = 0;
 
-                int result3 = ioctl(fd, IPA_IOC_QUERY_INTF_EXT_PROPS, &ext_props);
+                ioctl(fd, IPA_IOC_QUERY_INTF_EXT_PROPS, &ext_props);
                 usleep(10000);
         }
         return 0;

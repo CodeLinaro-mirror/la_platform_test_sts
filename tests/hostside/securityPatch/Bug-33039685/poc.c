@@ -26,7 +26,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-char *pci_msm_path = "/sys/kernel/debug/pci-msm/";
+const char *pci_msm_path = "/sys/kernel/debug/pci-msm/";
 
 #define SIZE 64
 int write_file(int fd, char *str);
@@ -59,7 +59,7 @@ void set_aer_enable() {
   int fd;
   char buf[SIZE] = {0};
 
-  fd = open_file("aer_enable");
+  fd = open_file((char*)"aer_enable");
 
   write_file(fd, buf);
 
@@ -70,7 +70,7 @@ void set_wr_offset() {
   int fd;
   char buf[SIZE] = {0};
 
-  fd = open_file("wr_offset");
+  fd = open_file((char *)"wr_offset");
 
   sprintf(buf, "%s", "9999999");
 
@@ -85,7 +85,7 @@ void set_test_case() {
   buf[0] = '1';
   buf[1] = '2';
 
-  fd = open_file("case");
+  fd = open_file((char *)"case");
 
   write_file(fd, buf);
 
@@ -97,7 +97,7 @@ void set_base_sel() {
   char buf[SIZE] = {0};
   buf[0] = '1';
 
-  fd = open_file("base_sel");
+  fd = open_file((char *)"base_sel");
 
   write_file(fd, buf);
 

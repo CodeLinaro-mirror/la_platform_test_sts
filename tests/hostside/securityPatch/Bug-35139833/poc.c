@@ -177,7 +177,7 @@ struct v4l2_plane_pix_format {
   __u32 sizeimage;
   __u16 bytesperline;
   __u16 reserved[7];
-} __attribute__((packed));
+};
 
 struct v4l2_pix_format_mplane {
   __u32 width;

@@ -75,16 +75,17 @@ int main(void) {
   arg.entries = 1;
   arg.authklen = 16;
   char *key = malloc(arg.authklen);
-  arg.authkey = (unsigned char*)key;
+  arg.authkey = (uint8_t *)key;
   arg.data_len = 256;
 
   arg.data[0].len = arg.data_len;
   char *data = malloc(arg.data_len);
-  arg.data[0].vaddr = (unsigned char *)data;
+  arg.data[0].vaddr = (uint8_t *)data;
   int r = ioctl(f, QCEDEV_IOCTL_SHA_INIT_REQ, &arg);
 
   arg.diglen = 0x8000;
   r = ioctl(f, QCEDEV_IOCTL_SHA_UPDATE_REQ, &arg);
   r = ioctl(f, QCEDEV_IOCTL_SHA_FINAL_REQ, &arg);
+
   return 0;
 }

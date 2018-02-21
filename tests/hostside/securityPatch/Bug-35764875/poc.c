@@ -80,6 +80,7 @@ struct msm_audio_event32 {
   union msm_audio_event_payload32 event_payload;
 };
 
+void print_bytes(u32* buf, size_t size);
 void print_bytes(u32* buf, size_t size) {
   size_t i;
   for (i = 0; i < size; i++) {

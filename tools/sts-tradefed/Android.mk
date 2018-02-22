@@ -16,6 +16,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_SRC_FILES := $(call all-java-files-under, ../../../../cts/common/host-side/tradefed/src)
+LOCAL_SRC_FILES += $(call all-java-files-under, ../../harnesses/tradefed/src)
 
 LOCAL_JAVA_RESOURCE_DIRS := res
 LOCAL_JAVA_RESOURCE_DIRS += ../../../../cts/common/host-side/tradefed/res
@@ -28,7 +29,6 @@ LOCAL_SUITE_VERSION := 1.0
 
 
 LOCAL_MODULE := sts-tradefed
-LOCAL_STATIC_JAVA_LIBRARIES += sts-harness-tradefed
 
 include $(BUILD_COMPATIBILITY_SUITE)
 

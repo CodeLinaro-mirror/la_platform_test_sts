@@ -75,4 +75,17 @@ public class Poc17_05 extends SecurityTestCase {
         // sleep to allow time for device to reboot.
         Thread.sleep(60000);
     }
+
+    /*
+     *  b/32511682
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0634() throws Exception {
+        if(containsDriver(getDevice(), "/dev/touch_fwu")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2017-0634", getDevice(), 60);
+            //Device restarts up to 50s after PoC finishes running
+            Thread.sleep(60000);
+        }
+    }
 }

@@ -163,4 +163,20 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3934", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/30152182
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6681() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/msm_wmapro")) {
+            AdbUtils.runCommandLine("logcat -c", getDevice());
+            AdbUtils.runPoc("CVE-2016-6681", getDevice(), 60);
+            String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*CVE-2016-6681 No Kernel Information Leak" +
+                    "[\\s\\n\\S]*", logcat);
+        }
+    }
 }

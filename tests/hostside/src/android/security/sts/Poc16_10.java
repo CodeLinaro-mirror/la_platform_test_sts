@@ -16,20 +16,7 @@
 
 package android.security.sts;
 
-import com.android.tradefed.device.CollectingOutputReceiver;
-import com.android.tradefed.device.DeviceNotAvailableException;
-import com.android.tradefed.device.ITestDevice;
-import com.android.tradefed.testtype.DeviceTestCase;
-
 import android.platform.test.annotations.RootPermissionTest;
-
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.Scanner;
 
 @RootPermissionTest
 public class Poc16_10 extends SecurityTestCase {
@@ -98,6 +85,16 @@ public class Poc16_10 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mmc0/mmc0:0001/test")) {
             AdbUtils.runPoc("CVE-2016-3930", getDevice(), 60);
+        }
+    }
+   /**
+     *  b/30142668
+     */
+    @RootPermissionTest
+    public void testPocCVE_2015_8951() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), " /dev/snd/pcmC0D16c")) {
+            AdbUtils.runPoc("CVE-2015-8951", getDevice(), 60);
         }
     }
 }

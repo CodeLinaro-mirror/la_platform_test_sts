@@ -80,12 +80,20 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
     // This may require corrections for older versions of Android.
     // $(BRAND)/$(PRODUCT)/$(DEVICE):$(VERSION.RELEASE)/$(ID)/
     //    $(VERSION.INCREMENTAL):$(TYPE)/$(TAGS)
+
+    // Simple regex to verify the fingerprint matches expected formatting. Doesn't verify contents,
+    // just format.
+    if (!oldFingerprint.matches(".+/.+/.+:.+/.+/.+:.+/.+")) {
+      throw new TargetSetupError("Build fingerprint does not match CDD pattern!");
+    }
+
     int delimAfterIncremental = oldFingerprint.lastIndexOf(':');
     String unmodifiedSection = oldFingerprint.substring(0, delimAfterIncremental);
 
     String newFingerprint = unmodifiedSection + ":user/release-keys";
 
-    String logMsg = "Overriding build fingerprint to: " + newFingerprint + ", was " + oldFingerprint;
+    String logMsg =
+        "Overriding build fingerprint to: " + newFingerprint + ", was " + oldFingerprint;
     CLog.logAndDisplay(LogLevel.INFO, logMsg);
     return newFingerprint;
   }

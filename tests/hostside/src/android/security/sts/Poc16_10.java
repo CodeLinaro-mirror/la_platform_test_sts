@@ -113,4 +113,17 @@ public class Poc16_10 extends SecurityTestCase {
                 "[\\s\\n\\S]*>>> /system/bin/" +
                 "mediaserver <<<[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     *  b/29982678
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6680() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" , getDevice());
+        AdbUtils.runPoc("CVE-2016-6680", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatches("[\\s\\n\\S]*Calling CRDA for country[\\s\\n\\S]*", dmesgOut);
+    }
 }

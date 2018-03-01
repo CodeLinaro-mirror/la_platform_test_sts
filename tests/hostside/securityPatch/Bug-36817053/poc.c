@@ -869,6 +869,7 @@ static int get_family_id(int sd) {
   return id;
 }
 
+int start_p2p(int id, int fd);
 int start_p2p(int id, int fd) {
   struct nlattr *na;
   struct sockaddr_nl nladdr;
@@ -910,6 +911,7 @@ int start_p2p(int id, int fd) {
   return ret;
 }
 
+unsigned if_nametoindex(const char *ifname);
 unsigned if_nametoindex(const char *ifname) {
   int s = socket(AF_INET, SOCK_DGRAM | SOCK_CLOEXEC, 0);
   if (s == -1) return 0;
@@ -925,6 +927,7 @@ unsigned if_nametoindex(const char *ifname) {
   return (ret == -1) ? 0 : ifr.ifr_ifindex;
 }
 
+int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname);
 int get_wiphy_idx(int id, int fd, int *ifindex, int *wiphyid, char *ifname) {
   struct nlattr *na;
   struct sockaddr_nl nladdr;

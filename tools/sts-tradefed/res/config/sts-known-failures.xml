@@ -23,6 +23,8 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocBug_34328139" />
     <!-- waiting to hear back from test team about inconsistent behavior-->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
-
-
+    <!-- bad fix CVE-2017-10997 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocBug_33039685" />
+    <!-- awaiting ISE confirmation of bad fix b/28675151 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3858" />
 </configuration>

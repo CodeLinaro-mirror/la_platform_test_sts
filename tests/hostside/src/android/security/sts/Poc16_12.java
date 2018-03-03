@@ -298,4 +298,17 @@ public class Poc16_12 extends SecurityTestCase {
                     AdbUtils.runPocCheckExitCode("CVE-2016-8409", getDevice(), 60));
         }
     }
+
+    /**
+     *  b/30148242
+     */
+    @RootPermissionTest(minPatchLevel = "2016-12")
+    @Test
+    public void testPocCVE_2016_6757() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/buffers")) {
+            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/mdp/buffers", getDevice());
+            assertNotMatches("[\\s\\n\\S]*ihdl=0x(?!0{16})[a-fA-F0-9]{16}[\\s\\n\\S]*",result);
+        }
+    }
 }

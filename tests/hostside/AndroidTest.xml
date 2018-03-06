@@ -89,6 +89,7 @@
         <option name="push" value="CVE-2017-0445->/data/local/tmp/CVE-2017-0445" />
         <option name="push" value="CVE-2017-0437->/data/local/tmp/CVE-2017-0437" />
         <option name="push" value="CVE-2017-0447->/data/local/tmp/CVE-2017-0447" />
+        <option name="push" value="CVE-2017-0449->/data/local/tmp/CVE-2017-0449" />
 
         <!--__________________-->
         <!-- Bulletin 2017-03 -->

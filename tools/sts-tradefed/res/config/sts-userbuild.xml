@@ -17,10 +17,12 @@
 <configuration description="Run all non-elevated permissions security tests">
     <include name="everything" />
     <include name="sts-known-failures" />
+    <include name="exclude-future-security-bulletins" />
     <include name="sts-preconditions" />
 
     <!-- This plan should be run on an user (non-root-able) build -->
     <option name="plan" value="sts-userbuild" />
+    <option name="reboot-per-module" value="true" />
     <option name="enable-root" value="false" />
 
     <!-- Include CTS host side security tests -->
@@ -36,11 +38,7 @@
     <!-- Also run tests with legacy CTS @SecurityTest annotation. -->
     <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
 
-    <!-- Exclude list of CTS tests known to fail -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ConscryptIntermediateVerificationTest#testIntermediateVerification" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ListeningPortsTest#testNoRemotelyAccessibleListeningUdp6Ports" />
+    <!-- Exclude list of CTS tests known to fail on user builds -->
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <!-- Partner device build types may not be called user -->

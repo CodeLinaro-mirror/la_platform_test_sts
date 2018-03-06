@@ -115,4 +115,16 @@ public class Poc17_02 extends SecurityTestCase {
         TimeUnit.SECONDS.sleep(50);
       }
     }
- }
+
+    /**
+     *  b/31707079
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0449() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2017-0449", getDevice(), 60);
+    }
+}
+
+
+

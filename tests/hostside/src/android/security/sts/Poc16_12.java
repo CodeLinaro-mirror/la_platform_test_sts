@@ -181,4 +181,17 @@ public class Poc16_12 extends SecurityTestCase {
         }
     }
 
+    /**
+     *  b/31495348
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8403() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_data_xport/status")) {
+            String out = AdbUtils.runPoc("CVE-2016-8403", getDevice(), 60);
+            assertNotMatches("[\\s\\n\\S]*INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
+                             "[\\s\\n]*[0-9a-fA-F]+[\\s\\n\\S]*", out);
+        }
+    }
+
 }

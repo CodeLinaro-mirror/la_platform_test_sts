@@ -17,10 +17,12 @@
 <configuration description="Run all security tests">
     <include name="everything" />
     <include name="sts-known-failures" />
+    <include name="exclude-future-security-bulletins" />
     <include name="sts-preconditions" />
 
     <!-- This plan should be run on an engineering (root-able) build -->
     <option name="plan" value="sts-engbuild" />
+    <option name="reboot-per-module" value="true" />
     <option name="enable-root" value="true" />
 
     <!-- Include STS host side tests -->
@@ -42,10 +44,9 @@
     <!-- Exclude list of CTS tests known to fail on engineering builds -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSu" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSuInPath" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.CertBlacklistTest#testBlacklistedIntermediateFallback" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ConscryptIntermediateVerificationTest#testIntermediateVerification" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ListeningPortsTest#testNoRemotelyAccessibleListeningUdp6Ports" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testAvoidCrossSigned" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBasicChain" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBridgeCrossing" />

@@ -81,7 +81,9 @@ public class Poc17_07 extends SecurityTestCase {
     @RootPermissionTest
     public void testPocBug_35950388() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runPocNoOutput("Bug-35950388", getDevice(), 60);
+        if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
+          AdbUtils.runPocNoOutput("Bug-35950388", getDevice(), 60);
+        }
     }
 
     /**

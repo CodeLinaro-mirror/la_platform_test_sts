@@ -138,4 +138,19 @@ public class Poc17_07 extends SecurityTestCase {
         assertNotMatches("[\\s\\n\\S]*read succeeded: [0-9]+ bytes[\\s][\\S]" +
                          "{3} content: 0x[0-9]+. 0x[0-9]+[\\s\\n\\S]*", pocOut);
     }
-}
+
+   /**
+     *  b/72325758
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0326() throws Exception {
+      if(containsDriver(getDevice(), "/sys/devices/platform/host1x/tegradc.0/enable")
+        && containsDriver(getDevice(), "/sys/kernel/debug/tegra_dsi/read_panel")){
+      enableAdbRoot(getDevice());
+      AdbUtils.runPoc("CVE-2017-0326", getDevice(), 120);
+      // CTS begins the next test before device finishes rebooting,
+      // sleep to allow time for device to reboot.
+      Thread.sleep(60000);
+      }
+    }
+ }

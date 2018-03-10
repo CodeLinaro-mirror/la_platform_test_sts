@@ -456,7 +456,7 @@ struct msm_audio_eq_band {
   uint32_t filter_gain;    /* Filter band initial gain (dB) */
   /* Range is +12 dB to -12 dB with 1dB increments. */
   uint32_t q_factor;
-} __attribute__((packed));
+};
 
 struct msm_audio_eq_stream_config {
   uint32_t enable; /* Number of consequtive bands specified */

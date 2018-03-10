@@ -101,7 +101,7 @@ int main(void) {
 
     errno = 0;
     size = ioctl(fd, ASHMEM_GET_SIZE, 0);
-    if (size == (int)OVERFLOW_SIZE && addr != MAP_FAILED) break;
+    if ((unsigned int)size == (unsigned int)OVERFLOW_SIZE && addr != MAP_FAILED) break;
   }
 
   map_again = mmap(NULL, ORI_SIZE, PROT_READ | PROT_WRITE,

@@ -145,4 +145,53 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2015-7872", getDevice(), 60);
     }
+
+    /**
+     *  b/31095224
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6787() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2016-6787", getDevice(), 60);
+    }
+
+  /**
+  * b/31494725
+  */
+  @RootPermissionTest
+  public void testPocCVE_2016_8401() throws Exception {
+    enableAdbRoot(getDevice());
+    if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/qseecom-kernel-0")){
+      String out = AdbUtils.runPoc("CVE-2016-8401", getDevice());
+      assertNotMatches("[\\s\\n\\S]*qsecom:[\\s\\n]*[0-9a-fA-F]+ :[\\s\\n]*[0-9a-fA-F]+" +
+                       " : [a-f0-9A-F]{7,15}[^0][\\s\\n\\S]*", out);
+    }
+  }
+
+    /**
+     *  b/31496950
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8404() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_ctrl_xport/status")) {
+            String out = AdbUtils.runPoc("CVE-2016-8404", getDevice(), 60);
+            assertNotMatches("[\\s\\n\\S]*INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port:" +
+                             "[\\s\\n]*[0-9a-fA-F]+[\\s\\n\\S]*", out);
+        }
+    }
+
+    /**
+     *  b/31495348
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8403() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_data_xport/status")) {
+            String out = AdbUtils.runPoc("CVE-2016-8403", getDevice(), 60);
+            assertNotMatches("[\\s\\n\\S]*INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
+                             "[\\s\\n]*[0-9a-fA-F]+[\\s\\n\\S]*", out);
+        }
+    }
+
 }

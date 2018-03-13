@@ -116,4 +116,19 @@ public class Poc17_03 extends SecurityTestCase {
         // Device takes up to 90 seconds to crash after PoC run.
         Thread.sleep(90000);
     }
+
+    /**
+     *  b/32709702
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8413() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/v4l-subdev12")) {
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPoc("CVE-2016-8413", getDevice(), 60);
+            String out = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatches("[\\n\\s\\S]*error finding buffer queue entry " +
+                             "for identity:[0-9]+[\\n\\s\\S]*", out);
+        }
+    }
 }

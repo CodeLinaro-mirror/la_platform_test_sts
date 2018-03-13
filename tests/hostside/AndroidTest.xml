@@ -96,7 +96,7 @@
         <!--__________________-->
         <!-- Bulletin 2017-03 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
+        <option name="push" value="CVE-2016-8413->/data/local/tmp/CVE-2016-8413" />
         <option name="push" value="CVE-2017-0453->/data/local/tmp/CVE-2017-0453" />
         <option name="push" value="CVE-2017-0463->/data/local/tmp/CVE-2017-0463" />
         <option name="push" value="CVE-2017-0519->/data/local/tmp/CVE-2017-0519" />

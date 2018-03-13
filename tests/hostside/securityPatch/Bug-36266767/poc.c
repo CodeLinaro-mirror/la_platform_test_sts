@@ -39,6 +39,7 @@ int fd;
 struct itimerspec new_value;
 void* child_ioctl_0(void* no_use);
 
+void* child_ioctl_0(void* no_use);
 void* child_ioctl_0(void* no_use)
 {
     while(1){

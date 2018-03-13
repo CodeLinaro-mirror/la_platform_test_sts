@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,20 +16,7 @@
 
 package android.security.sts;
 
-import com.android.tradefed.device.CollectingOutputReceiver;
-import com.android.tradefed.device.DeviceNotAvailableException;
-import com.android.tradefed.device.ITestDevice;
-import com.android.tradefed.testtype.DeviceTestCase;
-
 import android.platform.test.annotations.RootPermissionTest;
-
-import java.io.BufferedOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.util.Scanner;
 
 @RootPermissionTest
 public class Poc16_12 extends SecurityTestCase {
@@ -137,5 +124,25 @@ public class Poc16_12 extends SecurityTestCase {
         // STS begins the next test before device finishes rebooting,
         // sleep to allow time for device to reboot.
         Thread.sleep(60000);
+    }
+
+    /*
+     *  b/28799389
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3865() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rmi0")) {
+            AdbUtils.runPoc("CVE-2016-3865", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/31253168
+     */
+    @RootPermissionTest
+    public void testPocCVE_2015_7872() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2015-7872", getDevice(), 60);
     }
 }

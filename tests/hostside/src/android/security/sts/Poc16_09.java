@@ -1,0 +1,45 @@
+/**
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.security.sts;
+
+import android.platform.test.annotations.RootPermissionTest;
+
+public class Poc16_09 extends SecurityTestCase {
+
+    //Highs
+    /**
+     *  b/31243641
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3868() throws Exception {
+        enableAdbRoot(getDevice());
+        String command =
+            "echo '1 1 1 1 4702111234474983745' > /d/msm_core/ptable";
+        AdbUtils.runCommandLine(command, getDevice());
+    }
+
+    /**
+     *  b/28675151
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3858() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/venus")) {
+             AdbUtils.runPoc("CVE-2016-3858", getDevice(), 60);
+        }
+    }
+}

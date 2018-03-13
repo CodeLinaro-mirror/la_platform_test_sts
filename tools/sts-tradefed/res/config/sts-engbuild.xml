@@ -16,10 +16,12 @@
 <configuration description="Run all security tests">
     <include name="everything" />
     <include name="sts-known-failures" />
+    <include name="exclude-future-security-bulletins" />
     <include name="sts-preconditions" />
 
     <!-- This plan should be run on an engineering (root-able) build -->
     <option name="plan" value="sts-engbuild" />
+    <option name="reboot-per-module" value="true" />
     <option name="enable-root" value="true" />
 
     <!-- Run STS hostside tests -->
@@ -41,26 +43,15 @@
     <!-- Exclude list of CTS tests known to fail on engineering builds -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSu" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSuInPath" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BitmapTest#test_33846679" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.CertBlacklistTest#testBlacklistedIntermediateFallback" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ConscryptIntermediateVerificationTest#testIntermediateVerification" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.EffectBundleTest#testPresetReverb_setParameter" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testBug_67737022" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_69478425" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testAvoidCrossSigned" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBasicChain" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBridgeCrossing" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testCrossSign" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testDigestOrdering" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testSelfIssuedPreferred" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2015_3862_b_22954006" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_0599" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_0643" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_0728" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testBug36895511" />
-
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <!-- Partner device build types may not be called userdebug -->
@@ -68,6 +59,5 @@
         <option name="expected-value" value="userdebug"/>
         <option name="throw-error" value="false"/>
     </target_preparer>
-
 
 </configuration>

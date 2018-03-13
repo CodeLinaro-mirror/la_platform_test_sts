@@ -52,6 +52,10 @@ int functionOne(void);
 
 int fd;
 
+void in_cpu(void);
+static void* overwrite(void* param);
+int functionOne(void);
+
 void in_cpu() {
   int num_processors = sysconf(_SC_NPROCESSORS_CONF);
   cpu_set_t get;

@@ -39,6 +39,7 @@ int cmd;
 int status[MAX_THREAD];
 char *buf;
 
+void *threadEntry(void *arg);
 void *threadEntry(void *arg) {
   int index = (int)(unsigned long)arg;
 
@@ -60,7 +61,8 @@ failed:
 }
 
 int main(void) {
-  int ret, i;
+  int i;
+  int ret;
   pthread_t tid[MAX_THREAD];
   int pc = 2;
 

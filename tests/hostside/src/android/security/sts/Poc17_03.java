@@ -205,4 +205,16 @@ public class Poc17_03 extends SecurityTestCase {
                         AdbUtils.runPocCheckExitCode("CVE-2017-0526", getDevice(), 30));
         }
     }
+
+    /*
+     *  b/32073794
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0461() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-0461", getDevice(), 60);
+        String out = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*__iw_set_genie Set UNKNOWN IE [a-fA-F0-9]{1,2}.*", out);
+    }
 }

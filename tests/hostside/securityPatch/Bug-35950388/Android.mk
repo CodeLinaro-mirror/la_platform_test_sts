@@ -21,18 +21,10 @@ LOCAL_MULTILIB := both
 LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 
-LOCAL_C_INCLUDES := \
-	$(TOP)/hardware/qcom/msm8996/kernel-headers/ \
-
 # Tag this module as a sts test artifact
 LOCAL_COMPATIBILITY_SUITE := sts
 LOCAL_CTS_TEST_PACKAGE := android.security.sts
 LOCAL_C_INCLUDES += include
 LOCAL_ARM_MODE := arm
-LOCAL_CFLAGS += -Wall -Werror -W -g -O2 -Wimplicit -D_FORTIFY_SOURCE=2 -D__linux__ -Wdeclaration-after-statement
-LOCAL_CFLAGS += -Wformat=2 -Winit-self -Wnested-externs -Wpacked -Wshadow -Wswitch-enum -Wundef
-LOCAL_CFLAGS += -Wwrite-strings -Wno-format-nonliteral -Wstrict-prototypes -Wmissing-prototypes
-LOCAL_CFLAGS += -Iinclude -fPIE
-LOCAL_LDFLAGS += -fPIE -pie
-LDFLAGS += -rdynamic
+LOCAL_CFLAGS =  -Wall -Werror -Wno-unused-parameter -Wno-unused-variable
 include $(BUILD_CTS_EXECUTABLE)

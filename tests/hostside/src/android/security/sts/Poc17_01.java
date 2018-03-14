@@ -63,4 +63,20 @@ public class Poc17_01 extends SecurityTestCase {
         // Device takes up to 60 seconds to crash after PoC run.
         Thread.sleep(60000);
     }
- }
+
+    /**
+     *  b/32591129
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8475() throws Exception {
+        if(containsDriver(getDevice(), "/dev/laser_stmvl53l0")) {
+            enableAdbRoot(getDevice());
+
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-8475", getDevice(), 60);
+
+            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*kernel stack information isn't leaked[\\s\\n\\S]*", logcat);
+	}
+    }
+}

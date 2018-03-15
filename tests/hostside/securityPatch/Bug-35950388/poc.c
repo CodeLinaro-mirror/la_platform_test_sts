@@ -27,8 +27,7 @@
 #include <sys/time.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <linux/mdss_rotator.h>
-#include <linux/msm_mdp.h>
+#include "local_poc.h"
 
 int fd;
 int id;

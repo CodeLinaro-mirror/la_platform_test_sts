@@ -204,6 +204,6 @@
     </target_preparer>
     <test class="com.android.compatibility.common.tradefed.testtype.JarHostTest" >
         <option name="jar" value="StsHostTestCases.jar" />
-        <option name="runtime-hint" value="32s" />
+        <option name="runtime-hint" value="1h1m32s" />
     </test>
 </configuration>

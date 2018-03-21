@@ -142,4 +142,15 @@ public class Poc17_03 extends SecurityTestCase {
         AdbUtils.runPocNoOutput("CVE-2016-8483", getDevice(), 30);
       }
     }
+
+    /**
+     * b/32877245
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0531() throws Exception {
+      enableAdbRoot(getDevice());
+      if(containsDriver(getDevice(), "/dev/snd/pcmC0D30c")){
+           AdbUtils.runPocNoOutput("CVE-2017-0531", getDevice(), 30);
+       }
+    }
 }

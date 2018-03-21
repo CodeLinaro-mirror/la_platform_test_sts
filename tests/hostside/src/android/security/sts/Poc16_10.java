@@ -52,4 +52,15 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3939", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/30204201
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6673() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/camera.pcl")) {
+            AdbUtils.runPoc("CVE-2016-6673", getDevice(), 300);
+        }
+    }
 }

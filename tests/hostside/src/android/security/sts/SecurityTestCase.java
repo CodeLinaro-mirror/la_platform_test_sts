@@ -85,12 +85,12 @@ public class SecurityTestCase extends DeviceTestCase {
      */
     @Override
     public void tearDown() throws Exception {
-        getDevice().waitForDeviceOnline(60 * 1000);
+        getDevice().waitForDeviceAvailable(120 * 1000);
         String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
         if(cmdOut.indexOf("Uptime: ") < 0) {
             // Device likely has not finished rebooting, sleep and try again.
             Thread.sleep(60000);
-            getDevice().waitForDeviceOnline(60 * 1000);
+            getDevice().waitForDeviceAvailable(120 * 1000);
             cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
         }
         long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
@@ -107,5 +107,11 @@ public class SecurityTestCase extends DeviceTestCase {
 
     public void assertNotMatches(String pattern, String input) throws Exception {
         assertFalse("Pattern found", Pattern.matches(pattern, input));
+    }
+
+    public void assertNotMatchesMultiLine(String pattern, String input) throws Exception {
+        assertFalse("Pattern found",
+                    Pattern.compile(pattern,
+                    Pattern.DOTALL).matcher(input).matches());
     }
 }

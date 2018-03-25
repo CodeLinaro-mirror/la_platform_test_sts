@@ -153,4 +153,17 @@ public class Poc17_03 extends SecurityTestCase {
            AdbUtils.runPocNoOutput("CVE-2017-0531", getDevice(), 30);
        }
     }
+
+    /*
+     *  b/33979145
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0533() throws Exception {
+      if(containsDriver(getDevice(), "/dev/graphics/fb1")){
+        enableAdbRoot(getDevice());
+        String out = AdbUtils.runPoc("CVE-2017-0533", getDevice(), 30);
+        assertNotMatchesMultiLine(".*data\\[\\d+\\]: 0x9{8,16}.*data\\[\\d+\\]: 0x(?!9{8,16})" +
+                                  "[0-9a-fA-F]{8,16}.*data\\[\\d+\\]: 0x9{8,16}.*",out);
+      }
+    }
 }

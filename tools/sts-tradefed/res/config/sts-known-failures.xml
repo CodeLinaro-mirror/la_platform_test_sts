@@ -21,4 +21,8 @@
     <!-- waiting to hear back from test team about inconsistent behavior-->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
 
+    <!-- b/77147272 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8475" />
+
+
 </configuration>

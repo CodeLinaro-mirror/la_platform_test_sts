@@ -27,4 +27,8 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocBug_33039685" />
     <!-- awaiting ISE confirmation of bad fix b/28675151 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3858" />
+
+    <!-- b/77147272 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8475" />
+
 </configuration>

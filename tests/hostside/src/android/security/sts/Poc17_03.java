@@ -154,7 +154,7 @@ public class Poc17_03 extends SecurityTestCase {
        }
     }
 
-    /*
+    /**
      *  b/33979145
      */
     @RootPermissionTest
@@ -165,5 +165,19 @@ public class Poc17_03 extends SecurityTestCase {
         assertNotMatchesMultiLine(".*data\\[\\d+\\]: 0x9{8,16}.*data\\[\\d+\\]: 0x(?!9{8,16})" +
                                   "[0-9a-fA-F]{8,16}.*data\\[\\d+\\]: 0x9{8,16}.*",out);
       }
+    }
+
+    /**
+     *  b/32644895
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0459() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/wwan_ioctl")) {
+            AdbUtils.runPocNoOutput("CVE-2017-0459", getDevice(), 30);
+            // CTS begins the next test before device finishes rebooting,
+            // Device takes longer than usual to reboot
+            getDevice().waitForDeviceAvailable(90000);
+        }
     }
 }

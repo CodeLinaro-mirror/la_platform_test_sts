@@ -35,10 +35,7 @@ public class SecurityTestCase extends DeviceTestCase {
     public void setUp() throws Exception {
         super.setUp();
 
-        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
-        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
-                      cmdOut.indexOf("Realtime: ") - 1))/1000;
-        kernelStartTime = System.currentTimeMillis()/1000 - uptime;
+        updateKernelStartTime();
         //TODO:(badash@): Watch for other things to track.
         //     Specifically time when app framework starts
     }
@@ -47,10 +44,7 @@ public class SecurityTestCase extends DeviceTestCase {
      * Allows a STS test to pass if called after a planned reboot.
      */
     public void updateKernelStartTime() throws Exception {
-        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
-        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
-                      cmdOut.indexOf("Realtime: ") - 1))/1000;
-        kernelStartTime = System.currentTimeMillis()/1000 - uptime;
+        kernelStartTime = System.currentTimeMillis()/1000 - getUptime();
     }
 
     /**
@@ -86,17 +80,9 @@ public class SecurityTestCase extends DeviceTestCase {
     @Override
     public void tearDown() throws Exception {
         getDevice().waitForDeviceAvailable(120 * 1000);
-        String cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
-        if(cmdOut.indexOf("Uptime: ") < 0) {
-            // Device likely has not finished rebooting, sleep and try again.
-            Thread.sleep(60000);
-            getDevice().waitForDeviceAvailable(120 * 1000);
-            cmdOut = getDevice().executeShellCommand("dumpsys meminfo");
-        }
-        long uptime = Long.parseLong(cmdOut.substring(cmdOut.indexOf("Uptime: ") + 8,
-                      cmdOut.indexOf("Realtime: ") - 1))/1000;
         assertTrue("Phone has had a hard reset",
-            (System.currentTimeMillis()/1000 - uptime - kernelStartTime < 2));
+            (System.currentTimeMillis()/1000 - getUptime()
+                    - kernelStartTime < 2));
         //TODO(badash@): add ability to catch runtime restart
         getDevice().disableAdbRoot();
     }
@@ -113,5 +99,30 @@ public class SecurityTestCase extends DeviceTestCase {
         assertFalse("Pattern found",
                     Pattern.compile(pattern,
                     Pattern.DOTALL).matcher(input).matches());
+    }
+
+    public long getUptime() throws Exception {
+        String cmdOut = getDevice().executeShellCommand("ps -p 1 -o ETIME");
+        if(cmdOut == null || cmdOut.indexOf("ELAPSED\n") < 0) {
+            getDevice().waitForDeviceAvailable(120 * 1000);
+            cmdOut = getDevice().executeShellCommand("ps -p 1 -o ETIME");
+        }
+
+        return parseUptime(cmdOut);
+    }
+
+    /**
+     * Expected uptime format: \tELAPSED\n\t[[[dd-]hh:]mm:]ss\n
+     */
+    public long parseUptime(String uptime) {
+        long result = 0L;
+        int[] mult = {86400, 3600, 60, 1};
+        String[] time = uptime.substring(uptime.indexOf("ELAPSED\n") + 8)
+                                .trim().split("-|:");
+
+        for(int i = time.length-1; i >= 0; i--) {
+            result += Long.parseLong(time[i]) * mult[(mult.length-time.length) + i];
+        }
+        return result;
     }
 }

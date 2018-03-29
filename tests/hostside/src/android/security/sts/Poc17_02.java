@@ -19,7 +19,7 @@ package android.security.sts;
 import android.platform.test.annotations.RootPermissionTest;
 import java.util.concurrent.TimeUnit;
 
-public class Poc17_02 extends SecurityTestCase {
+public class Poc17_02 extends JUnit3SecurityTestCase {
    /**
      *  b/32450647
      */

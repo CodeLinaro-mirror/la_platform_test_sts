@@ -198,6 +198,27 @@
         <option name="push" value="CVE-2017-6264->/data/local/tmp/CVE-2017-6264" />
 
         <!--__________________-->
+        <!-- Bulletin 2017-12 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+
+        <!--__________________-->
+        <!-- Bulletin 2018-01 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+
+        <!--__________________-->
+        <!-- Bulletin 2018-02 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+
+        <!--__________________-->
+        <!-- Bulletin 2018-03 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-6281->/data/local/tmp/CVE-2017-6281" />
+
+        <!--__________________-->
+        <!-- Bulletin 2018-04 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+
+        <!--__________________-->
         <!-- Bulletin 2018-05 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 

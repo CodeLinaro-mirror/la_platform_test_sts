@@ -117,25 +117,13 @@ public class SecurityTestCase implements IDeviceTest {
   }
 
   public long getUptime() throws Exception {
-    String cmdOut = getDevice().executeShellCommand("ps -p 1 -o ETIME");
-    if (cmdOut == null || cmdOut.indexOf("ELAPSED\n") < 0) {
+    String cmdOut = getDevice().executeShellCommand("cat /proc/uptime");
+    if (cmdOut == null || cmdOut.indexOf(".") < 0) {
       getDevice().waitForDeviceAvailable(120 * 1000);
-      cmdOut = getDevice().executeShellCommand("ps -p 1 -o ETIME");
+      cmdOut = getDevice().executeShellCommand("cat /proc/uptime");
     }
 
-    return parseUptime(cmdOut);
-  }
-
-  /** Expected uptime format: \tELAPSED\n\t[[[dd-]hh:]mm:]ss\n */
-  public long parseUptime(String uptime) {
-    long result = 0L;
-    int[] mult = {86400, 3600, 60, 1};
-    String[] time = uptime.substring(uptime.indexOf("ELAPSED\n") + 8).trim().split("-|:");
-
-    for (int i = time.length - 1; i >= 0; i--) {
-      result += Long.parseLong(time[i]) * mult[(mult.length - time.length) + i];
-    }
-    return result;
+    return Long.parseLong(cmdOut.substring(0, cmdOut.indexOf('.')));
   }
 
   /** Allows a STS test to pass if called after a planned reboot. */

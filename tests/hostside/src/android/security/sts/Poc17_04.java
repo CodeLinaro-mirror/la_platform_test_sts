@@ -177,4 +177,15 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
       // sleep to allow time for device to reboot.
       Thread.sleep(60000);
     }
+
+    /**
+     * b/32074353
+     */
+    public void testPocCVE_2017_0584() throws Exception {
+      enableAdbRoot(getDevice());
+      if(containsDriver(getDevice(), "/proc/cld/athdiagpfs")){
+        String out = AdbUtils.runPoc("CVE-2017-0584", getDevice());
+        assertNotMatches("[\\S\\s\\n]*INFO LEAK DETECTED[\\S\\s\\n]*", out);
+      }
+    }
  }

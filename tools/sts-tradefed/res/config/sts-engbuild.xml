@@ -54,11 +54,9 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testDigestOrdering" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testSelfIssuedPreferred" />
 
-    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
-        <!-- Partner device build types may not be called userdebug -->
+    <target_preparer class="com.android.tradefed.targetprep.ExclusionCriteriaCheck">
         <option name="property-name" value="ro.build.type" />
-        <option name="expected-value" value="userdebug"/>
-        <option name="throw-error" value="false"/>
+        <option name="exclusion-value" value="user"/>
     </target_preparer>
 
 </configuration>

@@ -24,4 +24,4 @@ JARS="
     sts-tradefed-tests\
     sts-tradefed"
 
-run_tests "com.android.compatibility.tradefed.StsTradefedTest" "${JARS}" "${@}"
+run_tests "com.android.tradefed.targetprep.UnitTests" "${JARS}" "${@}"

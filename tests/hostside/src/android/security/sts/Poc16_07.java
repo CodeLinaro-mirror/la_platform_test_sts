@@ -18,7 +18,7 @@ package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
 
-public class Poc16_07 extends SecurityTestCase {
+public class Poc16_07 extends JUnit3SecurityTestCase {
 
   /**
    * b/29007611

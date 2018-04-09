@@ -44,6 +44,7 @@ public class StsTradefedTest extends TestCase {
         CompatibilityBuildProvider provider = new CompatibilityBuildProvider();
         IBuildInfo info = provider.getBuild();
         CompatibilityBuildHelper helper = new CompatibilityBuildHelper(info);
+        helper.init(SUITE_NAME, "");
         assertEquals("Incorrect suite full name", SUITE_FULL_NAME, helper.getSuiteFullName());
         assertEquals("Incorrect suite name", SUITE_NAME, helper.getSuiteName());
         FileUtil.recursiveDelete(root);

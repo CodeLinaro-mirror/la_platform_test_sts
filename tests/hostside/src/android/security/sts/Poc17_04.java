@@ -69,4 +69,15 @@ public class Poc17_04 extends SecurityTestCase {
       // sleep to allow time for device to reboot.
       Thread.sleep(60000);
     }
+
+    /**
+     *  b/33040280
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0325() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/hidraw0")) {
+            AdbUtils.runPoc("CVE-2017-0325", getDevice(), 60);
+        }
+    }
  }

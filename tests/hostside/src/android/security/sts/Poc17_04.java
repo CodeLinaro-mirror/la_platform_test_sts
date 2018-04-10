@@ -164,20 +164,20 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
-      @RootPermissionTest
-      @Test
-      public void testPocCVE_2017_6423_2() throws Exception {
-          if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
-              enableAdbRoot(getDevice());
-              AdbUtils.runCommandLine("echo 0x0 > /sys/kernel/debug/l2_indirect/address",
-                  getDevice());
-              AdbUtils.runCommandLine("cat /sys/kernel/debug/l2_indirect/get",
-                  getDevice());
-              // CTS begins the next test before device finishes rebooting,
-              // sleep to allow time for device to reboot.
-              Thread.sleep(60000);
-          }
-      }
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_6423_2() throws Exception {
+        if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("echo 0x0 > /sys/kernel/debug/l2_indirect/address",
+                getDevice());
+            AdbUtils.runCommandLine("cat /sys/kernel/debug/l2_indirect/get",
+                getDevice());
+            // CTS begins the next test before device finishes rebooting,
+            // sleep to allow time for device to reboot.
+            Thread.sleep(60000);
+        }
+    }
 
     /**
      *  b/32761463

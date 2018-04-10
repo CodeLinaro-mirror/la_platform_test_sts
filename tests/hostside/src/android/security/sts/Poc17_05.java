@@ -102,6 +102,7 @@ public class Poc17_05 extends SecurityTestCase {
      *  b/32402303
      */
      @RootPermissionTest
+     @Test
       public void testPocCVE_2016_10284() throws Exception {
          if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
             enableAdbRoot(getDevice());

@@ -17,13 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-public class Poc16_07 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc16_07 extends SecurityTestCase {
 
   /**
    * b/29007611
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3771_1() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/emifreq/emifreq_debug"))
@@ -36,6 +41,7 @@ public class Poc16_07 extends JUnit3SecurityTestCase {
    * b/29007611
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3771_2() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/emifreq/emifreq_state"))
@@ -48,6 +54,7 @@ public class Poc16_07 extends JUnit3SecurityTestCase {
    * b/29008188
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3772() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/driver/isp_reg"))
@@ -60,6 +67,7 @@ public class Poc16_07 extends JUnit3SecurityTestCase {
    * b/29008609
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3774() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/sysram"))
@@ -72,6 +80,7 @@ public class Poc16_07 extends JUnit3SecurityTestCase {
    * b/28346752
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3770() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/driver/camio_reg"))
@@ -84,6 +93,7 @@ public class Poc16_07 extends JUnit3SecurityTestCase {
    * b/29008363
    */
   @RootPermissionTest
+  @Test
   public void testPocCVE_2017_3773() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/mtkfb_size"))

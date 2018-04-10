@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
-public class Poc17_09 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc17_09 extends SecurityTestCase {
 
     /**
      *  b/33039685
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_33039685() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/pci-msm/")) {
@@ -36,6 +40,7 @@ public class Poc17_09 extends JUnit3SecurityTestCase {
      *  b/35676417
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35676417() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/devices/soc/7544000.qcom,sps-dma/driver_override")) {
@@ -47,6 +52,7 @@ public class Poc17_09 extends JUnit3SecurityTestCase {
      *  b/35644812
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35644812() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/sg0")) {
@@ -58,6 +64,7 @@ public class Poc17_09 extends JUnit3SecurityTestCase {
      * b/36492827
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36492827() throws Exception {
      enableAdbRoot(getDevice());
       if (containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -69,6 +76,7 @@ public class Poc17_09 extends JUnit3SecurityTestCase {
      * b/38340117
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_38340117() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("logcat -c", getDevice());

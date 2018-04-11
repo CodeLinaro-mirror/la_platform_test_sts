@@ -32,7 +32,11 @@ import org.junit.Before;
 public class SecurityTestCase implements IDeviceTest {
 
   private long kernelStartTime;
-  private ITestDevice mDevice;
+  // JUnit requires @AfterClass methods to be static, so this can't be an instance variable.
+  // Tradefed runs one thread per shard, so a thread-local variable to store which device is
+  // being controlled at a time allows us to continue supporting device sharding while adding
+  // post-test-class reboots.
+  private static ThreadLocal<ITestDevice> sDevice = new ThreadLocal<ITestDevice>();
 
   /** Waits for device to be online, marks the most recent boottime of the device */
   @Before
@@ -63,21 +67,27 @@ public class SecurityTestCase implements IDeviceTest {
    */
   @AfterClass
   public static void postTestReboot() throws Exception {
-    // TODO(b/74410388): Implement reboot
     // TODO(b/74410388): Remove this once stability has improved
-    CLog.logAndDisplay(LogLevel.INFO, "TODO: Reboot the device");
+    // Unable to use getDevice here due to static scope
+    ITestDevice device = sDevice.get();
+    if (device != null) {
+      CLog.logAndDisplay(LogLevel.INFO, "Rebooting device " + device.getSerialNumber());
+      device.rebootUntilOnline();
+      device.waitForDeviceAvailable();
+      CLog.logAndDisplay(LogLevel.INFO, "Device " + device.getSerialNumber() + " back online.");
+    }
   }
 
   /** {@inheritDoc} */
   @Override
   public ITestDevice getDevice() {
-    return mDevice;
+    return sDevice.get();
   }
 
   /** {@inheritDoc} */
   @Override
   public void setDevice(ITestDevice device) {
-    mDevice = device;
+    sDevice.set(device);
   }
 
   public void assertMatches(String pattern, String input) throws Exception {
@@ -93,8 +103,8 @@ public class SecurityTestCase implements IDeviceTest {
   }
 
   /** Check if a driver is present on a machine */
-  protected boolean containsDriver(ITestDevice mDevice, String driver) throws Exception {
-    String result = mDevice.executeShellCommand("ls -Zl " + driver);
+  protected boolean containsDriver(ITestDevice device, String driver) throws Exception {
+    String result = device.executeShellCommand("ls -Zl " + driver);
     if (result.contains("No such file or directory")) {
       return false;
     }
@@ -107,8 +117,8 @@ public class SecurityTestCase implements IDeviceTest {
    * <p>The test methods calling this function should run even if enableAdbRoot fails, which is why
    * the return value is ignored. However, we may want to act on that data point in the future.
    */
-  protected boolean enableAdbRoot(ITestDevice mDevice) throws DeviceNotAvailableException {
-    if (mDevice.enableAdbRoot()) {
+  protected boolean enableAdbRoot(ITestDevice device) throws DeviceNotAvailableException {
+    if (device.enableAdbRoot()) {
       return true;
     } else {
       CLog.w("\"enable-root\" set to false! Root is required to check if device is vulnerable.");

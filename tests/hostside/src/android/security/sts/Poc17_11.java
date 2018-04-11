@@ -32,6 +32,7 @@ public class Poc17_11 extends SecurityTestCase {
   }
 
   /** b/36575870 */
+  @RootPermissionTest
   @Test
   public void testPocCVE_2017_9690() throws Exception {
     enableAdbRoot(getDevice());

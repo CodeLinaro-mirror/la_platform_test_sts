@@ -21,5 +21,6 @@ LOCAL_SRC_FILES := $(call all-java-files-under, src)
 LOCAL_MODULE := sts-tradefed-tests
 LOCAL_MODULE_TAGS := optional
 LOCAL_JAVA_LIBRARIES := tradefed-prebuilt sts-tradefed
+LOCAL_STATIC_JAVA_LIBRARIES := easymock
 
 include $(BUILD_HOST_JAVA_LIBRARY)

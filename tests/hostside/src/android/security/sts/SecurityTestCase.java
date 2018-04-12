@@ -136,7 +136,7 @@ public class SecurityTestCase implements IDeviceTest {
   }
 
   /** Allows a STS test to pass if called after a planned reboot. */
-  private void updateKernelStartTime() throws Exception {
+  protected void updateKernelStartTime() throws Exception {
     String uptime = getDevice().executeShellCommand("cat /proc/uptime");
     kernelStartTime =
         System.currentTimeMillis() / 1000

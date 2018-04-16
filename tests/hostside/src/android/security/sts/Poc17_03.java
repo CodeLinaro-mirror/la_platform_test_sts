@@ -180,4 +180,17 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
             getDevice().waitForDeviceAvailable(90000);
         }
     }
+
+    /**
+     *  b/32940193
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0464() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPoc("CVE-2017-0464", getDevice(), 60);
+        String out = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
+                                  "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
+    }
 }

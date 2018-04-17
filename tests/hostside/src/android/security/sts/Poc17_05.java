@@ -19,7 +19,7 @@ package android.security.sts;
 import android.platform.test.annotations.RootPermissionTest;
 
 @RootPermissionTest
-public class Poc17_05 extends SecurityTestCase {
+public class Poc17_05 extends JUnit3SecurityTestCase {
     /**
      * b/33863909
      */
@@ -88,4 +88,15 @@ public class Poc17_05 extends SecurityTestCase {
             Thread.sleep(60000);
         }
     }
+
+    /**
+     *  b/32402303
+     */
+     @RootPermissionTest
+      public void testPocCVE_2016_10284() throws Exception {
+         if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPocNoOutput("CVE-2016-10284", getDevice(), 60);
+         }
+     }
 }

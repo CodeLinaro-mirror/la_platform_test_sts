@@ -121,12 +121,14 @@
         <!--__________________-->
         <!-- Bulletin 2017-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-0584->/data/local/tmp/CVE-2017-0584" />
 
         <option name="push" value="Bug-32551280->/data/local/tmp/Bug-32551280" />
 
         <!--__________________-->
         <!-- Bulletin 2017-05 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2016-10284->/data/local/tmp/CVE-2016-10284" />
         <option name="push" value="CVE-2017-0634->/data/local/tmp/CVE-2017-0634" />
         <option name="push" value="CVE-2016-10283->/data/local/tmp/CVE-2016-10283" />
         <option name="push" value="CVE-2017-0624->/data/local/tmp/CVE-2017-0624" />

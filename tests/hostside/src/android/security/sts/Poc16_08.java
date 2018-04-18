@@ -16,12 +16,17 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-public class Poc16_08 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc16_08 extends SecurityTestCase {
     /**
      *  b/27424603
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_2474() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-2474", getDevice(), 60);

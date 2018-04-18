@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
-public class Poc16_11 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc16_11 extends SecurityTestCase {
 
    /**
      *  b/32636619
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_6745() throws Exception {
         if(containsDriver(getDevice(),
            "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0070/input/input0/imagesize")) {

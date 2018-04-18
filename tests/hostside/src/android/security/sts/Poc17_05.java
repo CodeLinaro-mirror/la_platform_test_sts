@@ -17,13 +17,17 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
-public class Poc17_05 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc17_05 extends SecurityTestCase {
     /**
      * b/33863909
      */
     @RootPermissionTest
+    @Test
     public void testPocCve_2016_10288() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/flashLED/strobe")) {
@@ -35,6 +39,7 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
      * b/33899710
      */
     @RootPermissionTest
+    @Test
     public void testPocCve_2016_10289() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/qcrypto/stats-1")) {
@@ -46,6 +51,7 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
      *  b/33898330
      */
     @RootPermissionTest
+    @Test
     public void testPocCve_2016_10290() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/rmt_storage/info")) {
@@ -57,6 +63,7 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
      *  b/34327795
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0624() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/proc/debugdriver/driverdump")) {
@@ -68,6 +75,7 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
      *  b/32094986
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_10283() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-10283", getDevice(), 60);
@@ -80,6 +88,7 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
      *  b/32511682
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0634() throws Exception {
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
             enableAdbRoot(getDevice());
@@ -92,11 +101,12 @@ public class Poc17_05 extends JUnit3SecurityTestCase {
     /**
      *  b/32402303
      */
-     @RootPermissionTest
-      public void testPocCVE_2016_10284() throws Exception {
-         if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_10284() throws Exception {
+        if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
             enableAdbRoot(getDevice());
             AdbUtils.runPocNoOutput("CVE-2016-10284", getDevice(), 60);
-         }
-     }
+        }
+    }
 }

@@ -207,15 +207,4 @@ public class Poc17_04 extends SecurityTestCase {
         assertNotMatches("[\\S\\s\\n]*INFO LEAK DETECTED[\\S\\s\\n]*", out);
       }
     }
-
-    /**
-     *  b/34390017
-     */
-    @RootPermissionTest
-    public void testPocCVE_2016_10234() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/ipa")) {
-            AdbUtils.runPocNoOutput("CVE-2016-10234", getDevice(), 60);
-        }
-    }
-}
+ }

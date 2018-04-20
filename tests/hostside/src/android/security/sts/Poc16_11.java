@@ -36,4 +36,17 @@ public class Poc16_11 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-6745", getDevice(), 60);
         }
     }
+
+   /**
+     *  b/30799828
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6742() throws Exception {
+        if(containsDriver(getDevice(),
+           "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0020/imagesize")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2016-6742", getDevice(), 60);
+        }
+    }
  }

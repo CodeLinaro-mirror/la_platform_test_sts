@@ -101,4 +101,16 @@ public class Poc16_07 extends SecurityTestCase {
     // PoC causes kernel panic, wait for device to reboot
     Thread.sleep(12000);
   }
+
+  /**
+   *  b/28402196
+   */
+  @RootPermissionTest
+  @Test
+  public void testPocCVE_2016_3807() throws Exception {
+    enableAdbRoot(getDevice());
+    if (containsDriver(getDevice(), "/dev/spich")) {
+        AdbUtils.runPoc("CVE-2016-3807", getDevice(), 60);
+    }
+  }
 }

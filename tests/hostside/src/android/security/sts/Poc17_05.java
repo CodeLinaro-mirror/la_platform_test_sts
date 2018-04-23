@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_05 extends SecurityTestCase {
@@ -107,6 +108,17 @@ public class Poc17_05 extends SecurityTestCase {
         if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
             enableAdbRoot(getDevice());
             AdbUtils.runPocNoOutput("CVE-2016-10284", getDevice(), 60);
-        }
-    }
+         }
+     }
+
+    /**
+     *  b/34515362
+     */
+     @RootPermissionTest
+     @Test
+      public void testPocCVE_2015_9004() throws Exception {
+           enableAdbRoot(getDevice());
+           assertFalse("VULNERABLE EXIT CODE FOUND",
+                       AdbUtils.runPocCheckExitCode("CVE-2015-9004", getDevice(), 60));
+     }
 }

@@ -41,4 +41,19 @@ public class Poc16_08 extends SecurityTestCase {
                         "[\\s\\n\\S]*", logcat);
         }
     }
+
+    /**
+     *  b/28814690
+     */
+    @RootPermissionTest
+    public void testPocCVE_2014_9898() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/usf1")) {
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2014-9898", getDevice(), 60);
+            String logcat = AdbUtils.runCommandLine("logcat -d",getDevice());
+            assertNotMatches("[\\s\\n\\S]*US_GET_VERSION MEM LEAK,NOT VALIDATED " +
+                             "INPUT LEN[\\s\\n\\S]*", logcat);
+        }
+    }
 }

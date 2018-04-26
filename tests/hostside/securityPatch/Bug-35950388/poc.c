@@ -18,7 +18,6 @@
 #define GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
-#include <linux/ion.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>

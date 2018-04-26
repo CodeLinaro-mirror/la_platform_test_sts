@@ -155,15 +155,4 @@ public class Poc17_07 extends SecurityTestCase {
       Thread.sleep(60000);
       }
     }
-
-    /**
-     *  b/32341313
-     */
-    @RootPermissionTest
-    public void testPocCVE_2017_8265() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/video33")) {
-          AdbUtils.runPocNoOutput("CVE-2017-8265", getDevice(), 60);
-        }
-    }
  }

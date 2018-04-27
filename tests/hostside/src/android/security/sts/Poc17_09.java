@@ -95,4 +95,14 @@ public class Poc17_09 extends SecurityTestCase {
                          "[\\s\\n\\S]*>>> /system/bin/" +
                          "mediaserver <<<[\\s\\n\\S]*", logcatOut);
     }
+
+    /**
+     *  b/37901268
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_6214() throws Exception {
+        enableAdbRoot(getDevice());
+        assertFalse("VULNERABLE EXIT CODE FOUND",
+                    AdbUtils.runPocCheckExitCode("CVE-2017-6214", getDevice(), 60));
+    }
 }

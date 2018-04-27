@@ -233,4 +233,23 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-6756", getDevice(), 60);
     }
+
+   /**
+     *  b/31252384
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6791() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" ,getDevice());
+        AdbUtils.runCommandLine("setenforce 0",getDevice());
+        if(containsDriver(getDevice(), "/dev/msm_multi_aac") &&
+           containsDriver(getDevice(), "/dev/ion")) {
+            AdbUtils.runPoc("CVE-2016-6791", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("cat /sys/fs/pstore/console-ramoops",
+                              getDevice());
+            assertNotMatches("[\\s\\n\\S]*CVE-2016-6791 Tainted" + "[\\s\\n\\S]*" +
+                             "Fatal exception", dmesgOut);
+        }
+    }
 }

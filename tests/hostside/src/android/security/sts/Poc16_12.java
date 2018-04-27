@@ -231,4 +231,15 @@ public class Poc16_12 extends SecurityTestCase {
                              "Fatal exception", dmesgOut);
         }
     }
+
+    /*
+     *  b/30740545
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6755() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/v4l-subdev8")) {
+            AdbUtils.runPoc("CVE-2016-6755", getDevice(), 60);
+        }
+    }
 }

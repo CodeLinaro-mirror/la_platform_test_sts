@@ -173,4 +173,38 @@ public class Poc16_10 extends SecurityTestCase {
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatches("[\\s\\n\\S]*Calling CRDA for country[\\s\\n\\S]*", dmesgOut);
     }
+
+    /**
+     *  b/29999161
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3901() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/qce")) {
+            AdbUtils.runPoc("CVE-2016-3901", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/30148243
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_6684() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
+            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/sync", getDevice());
+            assertNotMatches("[\\s\\n\\S]*\\[(?!0{16})[a-fA-F0-9]{16}\\][\\s\\n\\S]*",result);
+        }
+    }
+
+    /**
+     *  b/30102557
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3934() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/v4l-subdev12")) {
+            AdbUtils.runPoc("CVE-2016-3934", getDevice(), 60);
+        }
+    }
 }

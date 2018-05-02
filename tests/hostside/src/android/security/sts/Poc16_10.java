@@ -113,4 +113,42 @@ public class Poc16_10 extends SecurityTestCase {
                 "[\\s\\n\\S]*>>> /system/bin/" +
                 "mediaserver <<<[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     *  b/29982678
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6680() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" , getDevice());
+        AdbUtils.runPoc("CVE-2016-6680", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatches("[\\s\\n\\S]*Calling CRDA for country[\\s\\n\\S]*", dmesgOut);
+    }
+
+    /**
+     *  b/29999161
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3901() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/qce")) {
+            AdbUtils.runPoc("CVE-2016-3901", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/30148243
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6684() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
+            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/sync", getDevice());
+            assertNotMatches("[\\s\\n\\S]*\\[(?!0{16})[a-fA-F0-9]{16}\\][\\s\\n\\S]*",result);
+        }
+    }
 }

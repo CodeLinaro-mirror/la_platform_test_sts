@@ -87,4 +87,21 @@ public class Poc17_01 extends SecurityTestCase {
             assertMatches("[\\s\\n\\S]*kernel stack information isn't leaked[\\s\\n\\S]*", logcat);
 	}
     }
+
+   /**
+     *  b/31799972
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8474() throws Exception {
+        if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-8474", getDevice(), 60);
+
+            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatches("[\\s\\n\\S]*VL6180_IOCTL_SETOFFSET, information leak[\\s\\n\\S]*",
+                             logcat);
+        }
+    }
 }

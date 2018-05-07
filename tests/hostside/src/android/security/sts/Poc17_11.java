@@ -18,7 +18,6 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-@RootPermissionTest
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_11 extends SecurityTestCase {
 
@@ -33,6 +32,7 @@ public class Poc17_11 extends SecurityTestCase {
   }
 
   /** b/36575870 */
+  @RootPermissionTest
   @Test
   public void testPocCVE_2017_9690() throws Exception {
     enableAdbRoot(getDevice());

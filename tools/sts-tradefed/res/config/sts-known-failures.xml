@@ -33,4 +33,6 @@
     <!-- b/77147272 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocBug_35139833" />
 
+    <!-- Test causes device instability, b/77236577 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0533" />
 </configuration>

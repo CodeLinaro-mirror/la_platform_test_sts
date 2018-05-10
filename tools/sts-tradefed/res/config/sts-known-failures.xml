@@ -37,4 +37,6 @@
     <!-- b/77147272, b/77323849 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
 
+    <!-- Test causes device instability, b/77236577 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0533" />
 </configuration>

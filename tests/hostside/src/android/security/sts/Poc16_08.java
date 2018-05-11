@@ -16,14 +16,35 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_08 extends SecurityTestCase {
     /**
      *  b/27424603
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_2474() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-2474", getDevice(), 60);
+    }
+
+    /**
+     *  b/28751152
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2014_9874() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/msm_aac_in")) {
+            AdbUtils.runCommandLine("logcat -c" ,getDevice());
+            AdbUtils.runPoc("CVE-2014-9874", getDevice(), 60);
+            String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*CVE-2014-9874 write error" +
+                        "[\\s\\n\\S]*", logcat);
+        }
     }
 }

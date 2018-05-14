@@ -15,7 +15,7 @@
 
 # Helper script for running unit tests for compatibility libraries
 
-CTS_DIR=$(dirname ${0})/../../../../../../cts
+CTS_DIR=$(dirname ${0})/../../../../../cts
 source ${CTS_DIR}/test_defs.sh
 
 JARS="
@@ -24,4 +24,4 @@ JARS="
     sts-tradefed-tests\
     sts-tradefed"
 
-run_tests "com.android.compatibility.tradefed.StsTradefedTest" "${JARS}" "${@}"
+run_tests "com.android.tradefed.targetprep.UnitTests" "${JARS}" "${@}"

@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_10 extends SecurityTestCase {
 
     /**
      * b/37093119
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_37093119() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/graphics/fb*")) {
@@ -36,6 +40,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/62085265
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_62085265() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/system/bin/pktlogconf")) {
@@ -49,6 +54,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/36817053
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36817053() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -64,6 +70,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/36730104
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36730104() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());

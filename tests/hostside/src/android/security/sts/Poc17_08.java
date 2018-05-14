@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_08 extends SecurityTestCase {
 
     /**
      *  b/35258962
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_9678() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
@@ -36,6 +40,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  b/35764241
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_9680() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qbt1000")) {
@@ -47,6 +52,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  b/36266767
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36266767() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("Bug-36266767", getDevice(), 60);
@@ -56,6 +62,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  b/36591162
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36591162() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qce")) {
@@ -67,6 +74,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  b/35764875
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35764875() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/msm_aac")) {
@@ -81,6 +89,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  b/35644510
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35644510() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qbt1000")) {
@@ -99,6 +108,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  "hddLog(VOS_TRACE_LEVEL_ERROR, FL("attr mac address failed"));"
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36818198() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -C", getDevice());

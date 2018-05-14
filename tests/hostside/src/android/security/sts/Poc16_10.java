@@ -17,13 +17,17 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/32919560
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3935() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/qce")) {
@@ -34,6 +38,7 @@ public class Poc16_10 extends SecurityTestCase {
      *  b/30142668
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2015_8951() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), " /dev/snd/pcmC0D16c")) {
@@ -46,6 +51,7 @@ public class Poc16_10 extends SecurityTestCase {
      *  b/30874196
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3939() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
@@ -57,10 +63,39 @@ public class Poc16_10 extends SecurityTestCase {
      *  b/30204201
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_6673() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/camera.pcl")) {
             AdbUtils.runPoc("CVE-2016-6673", getDevice(), 300);
+        }
+    }
+
+    /**
+     *  b/29953313
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3902() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/wwan_ioctl")) {
+            AdbUtils.runPoc("CVE-2016-3902", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/30152501
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6682() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/msm_aac_in")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-6682", getDevice(), 60);
+            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*CVE-2016-6682 stack info: 0x0[\\s\\n\\S]*", logcat);
         }
     }
 }

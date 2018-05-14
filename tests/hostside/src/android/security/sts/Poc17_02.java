@@ -18,12 +18,17 @@ package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
 import java.util.concurrent.TimeUnit;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32450647
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0439() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0439", getDevice(), 60);
@@ -32,6 +37,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/31906415
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8481() throws Exception {
         if(containsDriver(getDevice(), "/dev/usf1")) {
             enableAdbRoot(getDevice());
@@ -45,6 +51,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32624661
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0436() throws Exception {
         if(containsDriver(getDevice(), "/dev/usf1")) {
             enableAdbRoot(getDevice());
@@ -55,6 +62,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32769717
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0445() throws Exception {
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
             enableAdbRoot(getDevice());
@@ -65,6 +73,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32402310
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0437() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0437", getDevice(), 60);
@@ -73,6 +82,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32402604
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0438() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0438", getDevice(), 60);
@@ -81,6 +91,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32872662
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0441() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0441", getDevice(), 60);
@@ -89,6 +100,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32879283
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8476() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8476", getDevice(), 60);
@@ -97,6 +109,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32451171
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8420() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8420", getDevice(), 60);
@@ -107,6 +120,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/31796345
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0451() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/voice_svc")) {
@@ -117,6 +131,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/32919560
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0447() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -130,6 +145,7 @@ public class Poc17_02 extends SecurityTestCase {
      *  b/31707079
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0449() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0449", getDevice(), 60);

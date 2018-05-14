@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_06 extends SecurityTestCase {
 
     /**
      *  b/33751424
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_7369() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
@@ -35,6 +39,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/34328139
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_34328139() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
@@ -46,6 +51,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/33452365
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_33452365() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/pcmC0D16c")) {
@@ -57,6 +63,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/34125463
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0579() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
@@ -68,6 +75,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/35047780
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35047780() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
@@ -79,6 +87,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/35048450
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35048450() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
@@ -90,6 +99,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/35047217
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35047217() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
@@ -101,6 +111,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/35644815
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35644815() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/pids")) {
@@ -113,6 +124,7 @@ public class Poc17_06 extends SecurityTestCase {
      * b/35216793
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35216793() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {

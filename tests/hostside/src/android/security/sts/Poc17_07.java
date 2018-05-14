@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_07 extends SecurityTestCase {
 
     /**
      *  b/34126808
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_8263() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
@@ -35,6 +39,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/33863407
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_33863407() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/reg")) {
@@ -46,6 +51,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/36604779
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_36604779() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/port")) {
@@ -57,6 +63,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/34973477
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0705() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/proc/net/psched")) {
@@ -68,6 +75,7 @@ public class Poc17_07 extends SecurityTestCase {
      * b/34173755
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_34173755() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
@@ -79,6 +87,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/35950388
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35950388() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
@@ -90,6 +99,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/34624155
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_34624155() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -101,6 +111,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/33299365
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_33299365() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -112,6 +123,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/35950805
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35950805() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb2")) {
@@ -123,6 +135,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/35139833
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35139833() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -134,6 +147,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/35468048
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_35468048() throws Exception {
         enableAdbRoot(getDevice());
         String pocOut = AdbUtils.runPoc("Bug-35468048", getDevice(), 60);
@@ -145,6 +159,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/72325758
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0326() throws Exception {
       if(containsDriver(getDevice(), "/sys/devices/platform/host1x/tegradc.0/enable")
         && containsDriver(getDevice(), "/sys/kernel/debug/tegra_dsi/read_panel")){

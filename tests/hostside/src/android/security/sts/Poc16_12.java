@@ -286,4 +286,13 @@ public class Poc16_12 extends SecurityTestCase {
                                        output);
         }
     }
+
+    /*
+     * b/31495231
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8402() throws Exception {
+        enableAdbRoot(getDevice());
+        assertFalse(AdbUtils.runPocCheckExitCode("CVE-2016-8402", getDevice(), 60));
+    }
 }

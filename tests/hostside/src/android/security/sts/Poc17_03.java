@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_03 extends SecurityTestCase {
@@ -208,5 +209,18 @@ public class Poc17_03 extends SecurityTestCase {
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
                                   "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
+    }
+
+    /**
+     *  b/33897738
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0526() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/devices/virtual/htc_sensorhub/sensor_hub/enable")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                        AdbUtils.runPocCheckExitCode("CVE-2017-0526", getDevice(), 30));
+        }
     }
 }

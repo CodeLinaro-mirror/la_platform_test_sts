@@ -209,4 +209,16 @@ public class Poc17_03 extends SecurityTestCase {
         assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
                                   "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
     }
+
+    /**
+     *  b/33897738
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0526() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/devices/virtual/htc_sensorhub/sensor_hub/enable")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                        AdbUtils.runPocCheckExitCode("CVE-2017-0526", getDevice(), 30));
+        }
+    }
 }

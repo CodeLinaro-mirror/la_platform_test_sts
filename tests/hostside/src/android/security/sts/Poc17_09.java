@@ -71,4 +71,16 @@ public class Poc17_09 extends SecurityTestCase {
         AdbUtils.runPocNoOutput("Bug-36492827", getDevice(), 60);
       }
     }
+
+    /**
+     * b/62379475
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocBug_62379475() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/snd/pcmC0D19c")) {
+          AdbUtils.runPocNoOutput("Bug-62379475", getDevice(), 60);
+        }
+    }
 }

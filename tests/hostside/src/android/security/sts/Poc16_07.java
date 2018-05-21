@@ -133,4 +133,18 @@ public class Poc16_07 extends SecurityTestCase {
     enableAdbRoot(getDevice());
     AdbUtils.runPoc("CVE-2016-3768", getDevice(), 60);
   }
+
+    /**
+     *  b/28172322
+     */
+    @RootPermissionTest(minPatchLevel = "2016-07")
+    @Test
+    public void testPocCVE_2016_3813() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/d/f9200000.dwc3")){
+           AdbUtils.runCommandLine("echo 0 9999999 > /d/f9200000.dwc3/requests", getDevice());
+           String result = AdbUtils.runCommandLine("cat /d/f9200000.dwc3/requests", getDevice());
+           assertNotMatches("ep0out request list: flags: 0x11",result);
+        }
+    }
 }

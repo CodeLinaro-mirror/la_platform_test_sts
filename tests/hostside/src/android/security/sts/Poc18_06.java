@@ -34,4 +34,22 @@ public class Poc18_06 extends SecurityTestCase {
         String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
         assertNotMatches("[\\s\\n\\S]*77486542[\\s\\n\\S]*", output);
     }
+
+    /**
+     *  b/63144992
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2018_9409() throws Exception {
+        enableAdbRoot(getDevice());
+        int exitCode = AdbUtils.runCommandGetExitCode("vndservice", getDevice());
+        if(exitCode == 0){
+          AdbUtils.runCommandLine("logcat -c" , getDevice());
+          AdbUtils.runCommandLine("vndservice call display.qservice 36 s16 sdlkfjsadlfkjasdf",
+                                  getDevice());
+          String output = AdbUtils.runCommandLine("logcat -d", getDevice());
+          assertNotMatchesMultiLine(".*>>> /vendor/bin/hw/android.hardware.graphics.composer@.* " +
+                                    "<<<[^\\n]*\\n[^\\n]*signal 11 \\(SIGSEGV\\).*", output);
+        }
+    }
 }

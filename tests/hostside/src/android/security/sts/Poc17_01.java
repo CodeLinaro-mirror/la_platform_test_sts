@@ -95,4 +95,24 @@ public class Poc17_01 extends SecurityTestCase {
                              logcat);
         }
     }
+
+    /**
+     *  b/31795790
+     */
+    @RootPermissionTest(minPatchLevel = "2017-01")
+    public void testPocCVE_2016_8473() throws Exception {
+        if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2016-8473", getDevice(), 60);
+
+            // Wait for the result
+            Thread.sleep(1);
+            String result = AdbUtils.runCommandLine("cat /persist/calibration/xtalk", getDevice());
+            if(result.trim().equals("65")) {
+                assertTrue(true);
+            } else {
+                assertTrue(false);
+            }
+        }
+    }
 }

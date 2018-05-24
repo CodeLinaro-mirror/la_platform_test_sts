@@ -202,6 +202,7 @@ public class Poc17_03 extends SecurityTestCase {
      *  b/32940193
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0464() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());

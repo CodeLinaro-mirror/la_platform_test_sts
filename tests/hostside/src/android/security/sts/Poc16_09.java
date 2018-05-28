@@ -81,4 +81,16 @@ public class Poc16_09 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-3874", getDevice(), 60);
     }
+
+    /**
+     *  b/28815326
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    @Test
+    public void testPocCVE_2016_3859() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/v4l-subdev15")) {
+            AdbUtils.runPoc("CVE-2016-3859", getDevice(), 60);
+        }
+    }
 }

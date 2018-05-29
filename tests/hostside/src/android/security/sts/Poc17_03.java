@@ -17,14 +17,19 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
-@RootPermissionTest
-public class Poc17_03 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc17_03 extends SecurityTestCase {
 
     /**
      *  b/33277611
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0463() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-0463", getDevice(), 30);
@@ -37,6 +42,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/32372915
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0519() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/qbt1000")) {
@@ -48,6 +54,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/31750232
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0520() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/qce")) {
@@ -62,6 +69,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/31695439
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0457() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/adsprpc-smd")) {
@@ -76,6 +84,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/31252965
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0460() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-0460", getDevice(), 60);
@@ -85,6 +94,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/33106520
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0456() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/ipa")) {
@@ -99,6 +109,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/32919951
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0521() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/ion")) {
@@ -110,6 +121,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/33979145
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0453() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-0453", getDevice(), 30);
@@ -121,6 +133,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/32709702
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8413() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev12")) {
@@ -136,6 +149,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      * b/33745862
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8483() throws Exception {
       if(containsDriver(getDevice(), "/dev/pta")){
         enableAdbRoot(getDevice());
@@ -147,6 +161,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      * b/32877245
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0531() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/snd/pcmC0D30c")){
@@ -158,6 +173,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/33979145
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0533() throws Exception {
       if(containsDriver(getDevice(), "/dev/graphics/fb1")){
         enableAdbRoot(getDevice());
@@ -171,6 +187,7 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
      *  b/32644895
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0459() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/wwan_ioctl")) {
@@ -178,6 +195,33 @@ public class Poc17_03 extends JUnit3SecurityTestCase {
             // CTS begins the next test before device finishes rebooting,
             // Device takes longer than usual to reboot
             getDevice().waitForDeviceAvailable(90000);
+        }
+    }
+
+    /**
+     *  b/32940193
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0464() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPoc("CVE-2017-0464", getDevice(), 60);
+        String out = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
+                                  "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
+    }
+
+    /**
+     *  b/33897738
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0526() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/devices/virtual/htc_sensorhub/sensor_hub/enable")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                        AdbUtils.runPocCheckExitCode("CVE-2017-0526", getDevice(), 30));
         }
     }
 }

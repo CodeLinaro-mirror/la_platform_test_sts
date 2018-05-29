@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
-public class Poc17_04 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc17_04 extends SecurityTestCase {
 
     /**
      *  b/33544431
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0576() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qce")) {
@@ -36,6 +40,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/34325986
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0580() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -47,6 +52,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/33353601
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0462() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/seemplog")) {
@@ -58,6 +64,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/33842951
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0577() throws Exception {
       enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -69,6 +76,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/33966912
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_10231() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
@@ -80,6 +88,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/34276203
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0564() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ion")) {
@@ -91,6 +100,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/33649808
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0586() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
@@ -102,6 +112,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      *  b/32551280
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_32551280() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/adsp")) {
@@ -119,6 +130,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      * b/32591350
      */
     @RootPermissionTest
+    @Test
     public void testPocCve_2017_0545() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.enableLibcMallocDebug("audioserver", getDevice());
@@ -133,6 +145,7 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
        *  b/32831370
        */
       @RootPermissionTest
+      @Test
       public void testPocCVE_2017_6423_1() throws Exception {
           if(containsDriver(getDevice(), "/sys/kernel/debug/spmi/spmi-0")) {
               enableAdbRoot(getDevice());
@@ -151,22 +164,26 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
      /**
        *  b/32831370
        */
-      public void testPocCVE_2017_6423_2() throws Exception {
-          if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
-              enableAdbRoot(getDevice());
-              AdbUtils.runCommandLine("echo 0x0 > /sys/kernel/debug/l2_indirect/address",
-                  getDevice());
-              AdbUtils.runCommandLine("cat /sys/kernel/debug/l2_indirect/get",
-                  getDevice());
-              // CTS begins the next test before device finishes rebooting,
-              // sleep to allow time for device to reboot.
-              Thread.sleep(60000);
-          }
-      }
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_6423_2() throws Exception {
+        if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("echo 0x0 > /sys/kernel/debug/l2_indirect/address",
+                getDevice());
+            AdbUtils.runCommandLine("cat /sys/kernel/debug/l2_indirect/get",
+                getDevice());
+            // CTS begins the next test before device finishes rebooting,
+            // sleep to allow time for device to reboot.
+            Thread.sleep(60000);
+        }
+    }
 
     /**
      *  b/32761463
      */
+    @RootPermissionTest
+    @Test
     public void testPocCVE_2014_9922() throws Exception {
       enableAdbRoot(getDevice());
       AdbUtils.runCommandLine(
@@ -181,6 +198,8 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
     /**
      * b/32074353
      */
+    @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0584() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/proc/cld/athdiagpfs")){
@@ -188,4 +207,28 @@ public class Poc17_04 extends JUnit3SecurityTestCase {
         assertNotMatches("[\\S\\s\\n]*INFO LEAK DETECTED[\\S\\s\\n]*", out);
       }
     }
- }
+
+    /**
+     *  b/34390017
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_10234() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/ipa")) {
+            AdbUtils.runPocNoOutput("CVE-2016-10234", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/33040280
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0325() throws Exception {
+      enableAdbRoot(getDevice());
+      if(containsDriver(getDevice(), "/dev/hidraw0")) {
+        AdbUtils.runPoc("CVE-2017-0325", getDevice(), 60);
+      }
+    }
+}

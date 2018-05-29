@@ -17,14 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-@RootPermissionTest
-public class Poc17_01 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc17_01 extends SecurityTestCase {
 
    /**
      *  b/32636619
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2017_0429() throws Exception {
         if(containsDriver(getDevice(), "/dev/nvhost-as-gpu")) {
             enableAdbRoot(getDevice());
@@ -36,6 +40,7 @@ public class Poc17_01 extends JUnit3SecurityTestCase {
      *  b/32219121
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8455() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8455", getDevice(), 60);
@@ -45,6 +50,7 @@ public class Poc17_01 extends JUnit3SecurityTestCase {
      *  b/32219255
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8456() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8456", getDevice(), 60);
@@ -57,6 +63,7 @@ public class Poc17_01 extends JUnit3SecurityTestCase {
      *  b/32219453
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8457() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8457", getDevice(), 60);
@@ -68,6 +75,7 @@ public class Poc17_01 extends JUnit3SecurityTestCase {
      *  b/32591129
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_8475() throws Exception {
         if(containsDriver(getDevice(), "/dev/laser_stmvl53l0")) {
             enableAdbRoot(getDevice());
@@ -78,5 +86,22 @@ public class Poc17_01 extends JUnit3SecurityTestCase {
             String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
             assertMatches("[\\s\\n\\S]*kernel stack information isn't leaked[\\s\\n\\S]*", logcat);
 	}
+    }
+
+   /**
+     *  b/31799972
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8474() throws Exception {
+        if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-8474", getDevice(), 60);
+
+            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatches("[\\s\\n\\S]*VL6180_IOCTL_SETOFFSET, information leak[\\s\\n\\S]*",
+                             logcat);
+        }
     }
 }

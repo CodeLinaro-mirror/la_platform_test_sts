@@ -17,14 +17,19 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
-public class Poc16_09 extends JUnit3SecurityTestCase {
+@RunWith(DeviceJUnit4ClassRunner.class)
+public class Poc16_09 extends SecurityTestCase {
 
     //Highs
     /**
      *  b/31243641
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3868() throws Exception {
         enableAdbRoot(getDevice());
         String command =
@@ -36,6 +41,7 @@ public class Poc16_09 extends JUnit3SecurityTestCase {
      *  b/28675151
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3858() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/venus")) {
@@ -47,6 +53,7 @@ public class Poc16_09 extends JUnit3SecurityTestCase {
      *  b/29009982
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3869() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-3869", getDevice(), 60);
@@ -57,6 +64,7 @@ public class Poc16_09 extends JUnit3SecurityTestCase {
      *  b/28919863
      */
     @RootPermissionTest
+    @Test
     public void testPocCVE_2016_3867() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {

@@ -95,4 +95,18 @@ public class Poc16_09 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3866", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/29618014
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_3894() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/msmdma")) {
+           AdbUtils.runCommandLine("logcat -c" , getDevice());
+           AdbUtils.runPoc("CVE-2016-3894", getDevice(), 60);
+           String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+           assertNotMatches("[\\s\\n\\S]*CVE-2016-3894 Failed[\\s\\n\\S]*", logcat);
+        }
+    }
 }

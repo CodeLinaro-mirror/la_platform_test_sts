@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import static org.junit.Assert.*;
+
 import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
@@ -35,5 +36,15 @@ public class Poc18_08 extends SecurityTestCase {
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
           AdbUtils.runPocNoOutput("Bug-35139833", getDevice(), 60);
         }
+    }
+
+    /**
+     * b/79376389
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocBug_79376389() throws Exception {
+        enableAdbRoot(getDevice());
+        assertFalse(AdbUtils.runPocCheckExitCode("Bug-79376389", getDevice(), 30));
     }
 }

@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_07 extends SecurityTestCase {
@@ -169,5 +170,16 @@ public class Poc17_07 extends SecurityTestCase {
       // sleep to allow time for device to reboot.
       Thread.sleep(60000);
       }
+    }
+
+    /**
+     *  b/34951864
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0710() throws Exception {
+        enableAdbRoot(getDevice());
+        assertFalse("VULNERABLE EXIT CODE FOUND",
+                    AdbUtils.runPocCheckExitCode("CVE-2017-0710", getDevice(), 60));
     }
  }

@@ -232,4 +232,16 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2014-9909", getDevice(), 60);
     }
+
+    /**
+     *  b/31495687
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_8409() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/maps")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                    AdbUtils.runPocCheckExitCode("CVE-2016-8409", getDevice(), 60));
+        }
+    }
 }

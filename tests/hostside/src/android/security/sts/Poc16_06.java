@@ -30,4 +30,15 @@ public class Poc16_06 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-2465", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/27407629
+     */
+    @RootPermissionTest
+    public void testPocCVE_2016_2489() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/perf/disable_panic")) {
+            AdbUtils.runPoc("CVE-2016-2489", getDevice(), 60);
+        }
+    }
 }

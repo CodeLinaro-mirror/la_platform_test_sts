@@ -25,6 +25,24 @@ import org.junit.runner.RunWith;
 public class Poc16_11 extends SecurityTestCase {
 
    /**
+     *  b/30149174
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6753() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(),"/sys/fs/cgroup")) {
+            String mount_cmd =
+            "mount -t cgroup -o debug debug /sys/fs/cgroup";
+            AdbUtils.runCommandLine(mount_cmd, getDevice());
+            String run_cmd =
+            "cat /sys/fs/cgroup/debug.cgroup_css_links";
+            String result = AdbUtils.runCommandLine(run_cmd, getDevice());
+            assertNotMatches("[\\s\\n\\S]*[\\s](?!0{16})[a-fA-F0-9]{16}[\\s][\\s\\n\\S]*",result);
+        }
+    }
+
+   /**
      *  b/32636619
      */
     @RootPermissionTest

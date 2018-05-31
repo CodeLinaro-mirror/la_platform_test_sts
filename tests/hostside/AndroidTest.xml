@@ -46,6 +46,7 @@
         <!--__________________-->
         <!-- Bulletin 2016-07 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2016-3768->/data/local/tmp/CVE-2016-3768" />
         <option name="push" value="CVE-2016-3807->/data/local/tmp/CVE-2016-3807" />
 
         <!-- Bulletin 2016-08 -->
@@ -53,6 +54,11 @@
         <option name="push" value="CVE-2014-9874->/data/local/tmp/CVE-2014-9874" />
         <option name="push" value="CVE-2014-9898->/data/local/tmp/CVE-2014-9898" />
         <option name="push" value="CVE-2016-2474->/data/local/tmp/CVE-2016-2474" />
+
+        <!--__________________-->
+        <!-- Bulletin 2016-07 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2016-3797->/data/local/tmp/CVE-2016-3797" />
 
         <!--__________________-->
         <!-- Bulletin 2016-09 -->
@@ -130,6 +136,7 @@
         <!--__________________-->
         <!-- Bulletin 2017-03 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-0526->/data/local/tmp/CVE-2017-0526" />
         <option name="push" value="CVE-2017-0464->/data/local/tmp/CVE-2017-0464" />
         <option name="push" value="CVE-2017-0459->/data/local/tmp/CVE-2017-0459" />
         <option name="push" value="CVE-2017-0533->/data/local/tmp/CVE-2017-0533" />
@@ -222,7 +229,6 @@
         <!-- Bulletin 2017-11 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-9690->/data/local/tmp/CVE-2017-9690" />
-
         <option name="push" value="CVE-2017-6264->/data/local/tmp/CVE-2017-6264" />
 
         <!--__________________-->
@@ -236,6 +242,11 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 
         <option name="push" value="Bug-77486542->/data/local/tmp/Bug-77486542" />
+
+        <!-- Bulletin 2018-07 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+
+        <option name="push" value="Bug-77238656->/data/local/tmp/Bug-77238656" />
 
         <option name="append-bitness" value="true" />
     </target_preparer>

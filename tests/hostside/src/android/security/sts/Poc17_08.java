@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import java.util.Scanner;
 
 @RootPermissionTest
 public class Poc17_08 extends SecurityTestCase {
@@ -107,5 +108,26 @@ public class Poc17_08 extends SecurityTestCase {
         assertNotMatches("[\\s\\n\\S]*wlan: \\[[0-9]+:E :HDD\\] " +
                          "__wlan_hdd_cfg80211_extscan_set_bssid_hotlist: " +
                          "2775: attr mac address failed[\\s\\n\\S]*", pocOut);
+    }
+
+    /**
+     * b/32524214
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0747() throws Exception {
+        enableAdbRoot(getDevice());
+        Scanner ps = new Scanner(
+            // Android O and newer require -A, N and older don't understand it
+            AdbUtils.runCommandLine("( ps -A || ps ) | grep qseecomd", getDevice()));
+        while(ps.hasNext()){
+            ps.next();
+            int pid = ps.nextInt();
+            Scanner capEff = new Scanner(AdbUtils.runCommandLine(
+                "cat /proc/"+pid+"/status | grep CapEff", getDevice()));
+            ps.nextLine();
+            capEff.next();
+            int capabilities = capEff.nextInt(16);
+            assertTrue(0 == (capabilities & (1 << 21)));
+        }
     }
 }

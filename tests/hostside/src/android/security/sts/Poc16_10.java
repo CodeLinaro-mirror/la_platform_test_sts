@@ -179,4 +179,17 @@ public class Poc16_10 extends SecurityTestCase {
                     "[\\s\\n\\S]*", logcat);
         }
     }
+
+    /**
+     *  b/29508816
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    @Test
+    public void testPocCVE_2015_8955() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" ,getDevice());
+        AdbUtils.runPoc("CVE-2015-8955", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatches("[\\s\\n\\S]*CVE-2015-8955 Tainted" + "[\\s\\n\\S]*", dmesgOut);
+    }
 }

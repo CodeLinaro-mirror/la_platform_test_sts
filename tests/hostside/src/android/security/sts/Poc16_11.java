@@ -82,4 +82,25 @@ public class Poc16_11 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-6743", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/30311977
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_3904() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2016-3904", getDevice(), 60);
+    }
+
+    /**
+     *  b/30312054
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_6750() throws Exception {
+        enableAdbRoot(getDevice());
+        String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/smp2p/int_stats" , getDevice());
+        assertMatches("[\\s\\n\\S]*ffffff8001472008[\\s\\n\\S]*", result);
+    }
 }

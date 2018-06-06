@@ -237,4 +237,23 @@ public class Poc17_03 extends SecurityTestCase {
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(".*__iw_set_genie Set UNKNOWN IE [a-fA-F0-9]{1,2}.*", out);
     }
+
+    /**
+     *  b/33547247
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0535() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rt5506")) {
+          //All vulnerable devices have this audio file
+          String command1 = "am start -a android.intent.action.VIEW -d " +
+                            "file:///system/media/audio/ringtones/Atria.ogg " +
+                            "-t audio/ogg";
+          String command2 = "input keyevent 4";
+          AdbUtils.runCommandLine(command1, getDevice());
+          AdbUtils.runPocNoOutput("CVE-2017-0535", getDevice(), 60);
+          AdbUtils.runCommandLine(command2, getDevice());
+        }
+    }
 }

@@ -24,7 +24,7 @@ public class ExclusionCriteriaCheckTest extends TestCase {
         super.setUp();
         mExclusionCriteriaCheck = new ExclusionCriteriaCheck();
         mMockDevice = EasyMock.createMock(ITestDevice.class);
-        mMockBuildInfo = new DeviceBuildInfo("0", "", "");
+        mMockBuildInfo = new DeviceBuildInfo("0", "");
         mOptionSetter = new OptionSetter(mExclusionCriteriaCheck);
         EasyMock.expect(mMockDevice.getSerialNumber()).andReturn("12345").anyTimes();
     }

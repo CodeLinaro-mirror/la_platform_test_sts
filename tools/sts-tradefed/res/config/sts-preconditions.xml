@@ -20,4 +20,9 @@
     <!-- Include and override device properties for APFE reporting -->
     <target_preparer class="com.android.tradefed.targetprep.StsDeviceInfoCollector" />
 
+    <!-- Only run the primary ABI for a device. Otherwise, incompatible tests
+         may execute and cause false failures (e.g. 32-bit tests on 64-bit
+         phone) -->
+    <option name="primary-abi-only" value="true" />
+
 </configuration>

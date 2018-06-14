@@ -182,4 +182,14 @@ public class Poc17_07 extends SecurityTestCase {
         assertFalse("VULNERABLE EXIT CODE FOUND",
                     AdbUtils.runPocCheckExitCode("CVE-2017-0710", getDevice(), 60));
     }
+
+    /**
+     *  b/35805460
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_5970() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-5970", getDevice(), 90);
+    }
  }

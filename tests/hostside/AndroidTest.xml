@@ -203,6 +203,7 @@
         <!--__________________-->
         <!-- Bulletin 2017-07 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-5970->/data/local/tmp/CVE-2017-5970" />
         <option name="push" value="CVE-2017-0710->/data/local/tmp/CVE-2017-0710" />
         <option name="push" value="CVE-2017-0326->/data/local/tmp/CVE-2017-0326" />
         <option name="push" value="Bug-33863407->/data/local/tmp/Bug-33863407" />

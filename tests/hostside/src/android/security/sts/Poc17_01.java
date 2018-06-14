@@ -16,6 +16,9 @@
 
 package android.security.sts;
 
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
+
 import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
@@ -86,5 +89,43 @@ public class Poc17_01 extends SecurityTestCase {
             String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
             assertMatches("[\\s\\n\\S]*kernel stack information isn't leaked[\\s\\n\\S]*", logcat);
 	}
+    }
+
+   /**
+     *  b/31799972
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8474() throws Exception {
+        if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-8474", getDevice(), 60);
+
+            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatches("[\\s\\n\\S]*VL6180_IOCTL_SETOFFSET, information leak[\\s\\n\\S]*",
+                             logcat);
+        }
+    }
+
+    /**
+     *  b/31795790
+     */
+    @RootPermissionTest(minPatchLevel = "2017-01")
+    @Test
+    public void testPocCVE_2016_8473() throws Exception {
+        if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2016-8473", getDevice(), 60);
+
+            // Wait for the result
+            Thread.sleep(1);
+            String result = AdbUtils.runCommandLine("cat /persist/calibration/xtalk", getDevice());
+            if(result.trim().equals("65")) {
+                assertTrue(true);
+            } else {
+                assertTrue(false);
+            }
+        }
     }
 }

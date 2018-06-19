@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_03 extends SecurityTestCase {
@@ -209,5 +210,50 @@ public class Poc17_03 extends SecurityTestCase {
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
                                   "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
+    }
+
+    /**
+     *  b/33897738
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0526() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/devices/virtual/htc_sensorhub/sensor_hub/enable")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                        AdbUtils.runPocCheckExitCode("CVE-2017-0526", getDevice(), 30));
+        }
+    }
+
+    /*
+     *  b/32073794
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0461() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-0461", getDevice(), 60);
+        String out = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*__iw_set_genie Set UNKNOWN IE [a-fA-F0-9]{1,2}.*", out);
+    }
+
+    /**
+     *  b/33547247
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0535() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rt5506")) {
+          //All vulnerable devices have this audio file
+          String command1 = "am start -a android.intent.action.VIEW -d " +
+                            "file:///system/media/audio/ringtones/Atria.ogg " +
+                            "-t audio/ogg";
+          String command2 = "input keyevent 4";
+          AdbUtils.runCommandLine(command1, getDevice());
+          AdbUtils.runPocNoOutput("CVE-2017-0535", getDevice(), 60);
+          AdbUtils.runCommandLine(command2, getDevice());
+        }
     }
 }

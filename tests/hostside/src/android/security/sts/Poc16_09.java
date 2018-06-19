@@ -71,4 +71,54 @@ public class Poc16_09 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3867", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/29944562
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    @Test
+    public void testPocCVE_2016_3874() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2016-3874", getDevice(), 60);
+    }
+
+    /**
+     *  b/28815326
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    @Test
+    public void testPocCVE_2016_3859() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/v4l-subdev15")) {
+            AdbUtils.runPoc("CVE-2016-3859", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/28868303
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    @Test
+    public void testPocCVE_2016_3866() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/snd/pcmC0D19c") ||
+           containsDriver(getDevice(), "dev/snd/pcmC0D19p")) {
+            AdbUtils.runPoc("CVE-2016-3866", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/29618014
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    @Test
+    public void testPocCVE_2016_3894() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/msmdma")) {
+           AdbUtils.runCommandLine("logcat -c" , getDevice());
+           AdbUtils.runPoc("CVE-2016-3894", getDevice(), 60);
+           String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+           assertNotMatches("[\\s\\n\\S]*CVE-2016-3894 Failed[\\s\\n\\S]*", logcat);
+        }
+    }
 }

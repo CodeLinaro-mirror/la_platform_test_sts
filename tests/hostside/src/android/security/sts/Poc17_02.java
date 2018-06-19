@@ -28,4 +28,17 @@ public class Poc17_02 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0449", getDevice(), 60);
     }
- }
+
+    /**
+     *  b/32871330
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0442() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" , getDevice());
+        AdbUtils.runPoc("CVE-2017-0442", getDevice(), 60);
+        Thread.sleep(1);
+        String dmesg = AdbUtils.runCommandLine("dmesg",getDevice());
+        assertNotMatches("[\\s\\n\\S]*Tainted[\\s\\n\\S]*", dmesg);
+    }
+}

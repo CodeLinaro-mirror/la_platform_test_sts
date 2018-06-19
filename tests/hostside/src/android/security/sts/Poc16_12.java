@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_12 extends SecurityTestCase {
@@ -283,5 +284,18 @@ public class Poc16_12 extends SecurityTestCase {
     public void testPocCVE_2014_9909() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2014-9909", getDevice(), 60);
+    }
+
+    /**
+     *  b/31495687
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8409() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/maps")) {
+            assertFalse("VULNERABLE EXIT CODE FOUND",
+                    AdbUtils.runPocCheckExitCode("CVE-2016-8409", getDevice(), 60));
+        }
     }
 }

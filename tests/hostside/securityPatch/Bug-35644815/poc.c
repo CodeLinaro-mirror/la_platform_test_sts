@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
@@ -35,12 +34,11 @@
 #include <sys/time.h>
 // for opendir / readdir
 #include <dirent.h>
-
+#define VULNERABLE 113
 #define LOG(fmt, ...) printf(fmt "\n", ##__VA_ARGS__)
 #define ERR(fmt, ...) \
   printf(fmt ": %d(%s)\n", ##__VA_ARGS__, errno, strerror(errno))
 #define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
-
 static int set_affinity(int num) {
   int ret = 0;
   cpu_set_t mask;
@@ -52,11 +50,9 @@ static int set_affinity(int num) {
   }
   return ret;
 }
-
 struct ion_debugfs_handle_header {
   unsigned int version;
 };
-
 struct ion_debugfs_handle_entry {
   unsigned int heap_id;
   size_t size;
@@ -64,14 +60,12 @@ struct ion_debugfs_handle_entry {
   unsigned int handle_count;
   size_t mapped_size;
 };
-
 struct ion_debugfs_handle {
   struct ion_debugfs_handle_header hdr;
   struct ion_debugfs_handle_entry entry;
 };
-
 #define TARGET "/sys/kernel/debug/ion/clients/pids/"
-int main() {
+int main(void) {
   int i, tmpfd;
   ssize_t rr;
   char buf[PAGE_SIZE] = {0}, *p;
@@ -79,47 +73,38 @@ int main() {
   struct dirent *ent;
   struct ion_debugfs_handle_header hdr = {0};
   struct ion_debugfs_handle_entry entry = {0,0,0,0,0};
-
   /* bind_cpu */
   set_affinity(0);
-
   dir = opendir(TARGET);
   if (dir == NULL) {
     ERR("[-] opendir %s failed", TARGET);
     return -1;
   }
-
   while ((ent = readdir(dir))) {
     if (ent->d_type != DT_REG) {
       continue;
     }
-
     memset(buf, 0, PAGE_SIZE);
     snprintf(buf, PAGE_SIZE, "%s%s", TARGET, ent->d_name);
-
     tmpfd = open(buf, O_RDWR);
-
     if (tmpfd == -1) {
       continue;
     }
-
     rr = read(tmpfd, &hdr, sizeof(hdr));
-
     for (;;) {
       rr = read(tmpfd, &entry, sizeof(entry));
       if (rr == 0) {
         break;
       }
-
       if (rr != sizeof(entry)) {
         break;
       }
-
       p = (char *)&entry;
       p += sizeof(int);
-      printf("INFO DISC FLAG: ");
-      for (i = 0; (unsigned long)i < sizeof(int); i++) {
-        printf("%x", p[i]);
+      for (i = 0; i < (int)sizeof(int); i++) {
+        if(p[i] != 0) {
+          return VULNERABLE;
+        }
       }
     }
     close(tmpfd);

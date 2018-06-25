@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_06 extends SecurityTestCase {
@@ -115,8 +116,8 @@ public class Poc17_06 extends SecurityTestCase {
     public void testPocBug_35644815() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/pids")) {
-          String pocOut = AdbUtils.runPoc("Bug-35644815", getDevice(), 60);
-          assertMatches("[\\s\\n\\S]*INFO DISC FLAG: 0000[\\s\\n\\S]*", pocOut);
+          assertFalse("VULNERABLE EXIT CODE FOUND", AdbUtils.runPocCheckExitCode("Bug-35644815",
+                      getDevice(), 60));
         }
     }
 

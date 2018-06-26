@@ -234,4 +234,17 @@ public class Poc16_10 extends SecurityTestCase {
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatches("[\\s\\n\\S]*CVE-2015-8955 Tainted" + "[\\s\\n\\S]*", dmesgOut);
     }
+
+    /**
+     *  b/30143283
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    public void testPocCVE_2016_6683() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/binder/state")) {
+            String sysPath="cat /sys/kernel/debug/binder/state";
+            String result = AdbUtils.runCommandLine(sysPath, getDevice());
+            assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
+        }
+    }
 }

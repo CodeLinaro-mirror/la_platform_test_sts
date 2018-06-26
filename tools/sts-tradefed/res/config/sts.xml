@@ -25,8 +25,12 @@
 
     <option name="enable-root" value="true" />
 
-    <!-- Include STS hostside tests -->
-    <option name="compatibility:include-filter" value="StsHostTestCases" />
+    <!-- This (development-only) test plan runs security tests from
+         platform/test/sts only. It does not run any tests from platform/cts.
+         For compatibility with retry, we explicitly exclude CTS tests instead
+         of including STS tests. -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases" />
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <option name="property-name" value="ro.build.type" />

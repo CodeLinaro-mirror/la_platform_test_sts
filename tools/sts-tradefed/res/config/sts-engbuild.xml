@@ -25,15 +25,6 @@
     <option name="reboot-per-module" value="true" />
     <option name="enable-root" value="true" />
 
-    <!-- Include STS host side tests -->
-    <option name="compatibility:include-filter" value="StsHostTestCases" />
-
-    <!-- Include CTS host side security tests -->
-    <option name="compatibility:include-filter" value="CtsSecurityHostTestCases" />
-
-    <!-- Include CTS device side security tests -->
-    <option name="compatibility:include-filter" value="CtsSecurityTestCases" />
-
     <!-- Run CTS tests with @SecurityTest annotation. -->
     <option name="compatibility:module-arg" value="CtsSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
     <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>

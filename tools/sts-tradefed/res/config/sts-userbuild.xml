@@ -24,11 +24,11 @@
     <option name="reboot-per-module" value="true" />
     <option name="enable-root" value="false" />
 
-    <!-- Include CTS host side security tests -->
-    <option name="compatibility:include-filter" value="CtsSecurityHostTestCases" />
-
-    <!-- Include CTS device side security tests -->
-    <option name="compatibility:include-filter" value="CtsSecurityTestCases" />
+    <!-- userbuild runs all security tests from platform/cts. It does not run
+         any tests from platform/test/sts. For compatibility with retry, we
+         explicitly exclude elevated tests instead of including non-elevated
+         ones. -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases" />
 
     <!-- Run CTS tests with @SecurityTest annotation. -->
     <option name="compatibility:module-arg" value="CtsSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>

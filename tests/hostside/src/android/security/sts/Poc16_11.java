@@ -25,6 +25,19 @@ import org.junit.runner.RunWith;
 public class Poc16_11 extends SecurityTestCase {
 
    /**
+     *  b/30034511
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_6738() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c" , getDevice());
+        AdbUtils.runPoc("CVE-2016-6738", getDevice(), 60);
+        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertNotMatches("[\\s\\n\\S]*CVE-2016-6738 ioctl fail [\\s\\n\\S]*", logcat);
+    }
+
+   /**
      *  b/30149174
      */
     @RootPermissionTest

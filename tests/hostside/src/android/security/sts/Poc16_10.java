@@ -204,4 +204,18 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3930", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/30143283
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    @Test
+    public void testPocCVE_2016_6683() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/binder/state")) {
+            String sysPath="cat /sys/kernel/debug/binder/state";
+            String result = AdbUtils.runCommandLine(sysPath, getDevice());
+            assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
+        }
+    }
 }

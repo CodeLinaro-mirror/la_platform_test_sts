@@ -23,7 +23,6 @@ import org.junit.runner.RunWith;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc18_03 extends SecurityTestCase {
-
     /**
      * b/70526702
      */
@@ -39,6 +38,32 @@ public class Poc18_03 extends SecurityTestCase {
         // CTS begins the next test before device finishes rebooting,
         // Wait for device to reboot
         getDevice().waitForDeviceAvailable(60000);
+    }
+
+    /**
+     * b/64893247
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_6286() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableLibcMallocDebug("mediaserver", getDevice());
+
+        // This PoC does not hit consistently on newly flashed devices; to
+        // overcome this the researcher PoC wrapped the exploit function in a
+        // for loop. Putting it in java allows us to exit as soon as the PoC is
+        // hit. This will not add a significant amount of time to tests on most
+        // devices as the first thing the PoC does is load the
+        // OMX.Nvidia.jpeg.encoder codec (the vulnerable component) and exits if
+        // it is not found. The fix for this bug was to remove that codec.
+        for (int i = 0; i < 16; ++i) {
+            AdbUtils.runCommandLine("logcat -c", getDevice());
+            AdbUtils.runPoc("CVE-2017-6286", getDevice());
+            String out = AdbUtils.runCommandLine("logcat -d", getDevice());
+            String offendingExpr = ".*malloc_debug:.*ALLOCATION 0x[0-9a-f]+" +
+                " SIZE [0-9]+ HAS A CORRUPTED REAR GUARD.*";
+            assertNotMatchesMultiLine(offendingExpr, out);
+        }
     }
 }
 

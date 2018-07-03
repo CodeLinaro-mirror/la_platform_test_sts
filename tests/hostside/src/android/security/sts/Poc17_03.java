@@ -38,4 +38,16 @@ public class Poc17_03 extends SecurityTestCase {
           AdbUtils.runCommandLine(command2, getDevice());
         }
     }
+
+    /**
+     * b/63852675
+     */
+    @RootPermissionTest
+    public void testPocCve_2016_8477() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/v4l-subdev0")) {
+            assertFalse(
+                AdbUtils.runPocCheckExitCode("CVE-2016-8477", getDevice(), 60));
+        }
+    }
 }

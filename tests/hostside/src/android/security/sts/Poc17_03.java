@@ -283,6 +283,7 @@ public class Poc17_03 extends SecurityTestCase {
      * b/63852675
      */
     @RootPermissionTest
+    @Test
     public void testPocCve_2016_8477() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/v4l-subdev0")) {

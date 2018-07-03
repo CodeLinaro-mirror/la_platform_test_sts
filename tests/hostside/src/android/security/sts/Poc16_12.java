@@ -328,4 +328,19 @@ public class Poc16_12 extends SecurityTestCase {
                              "(null\\)[\\s\\n\\S]*",result);
         }
     }
+
+    /**
+     *  b/31496571
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8408() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/allocations")){
+            String output = AdbUtils.runPoc("CVE-2016-8408", getDevice(), 60);
+            assertNotMatchesMultiLine(".*Match file=/sys/kernel/debug/nvmap/"+
+                                      "iovmm/allocations.*buf=.*[a-fA-F0-9]{16}.*",
+                                       output);
+        }
+    }
 }

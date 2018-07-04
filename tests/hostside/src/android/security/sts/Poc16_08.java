@@ -63,4 +63,19 @@ public class Poc16_08 extends SecurityTestCase {
                              "INPUT LEN[\\s\\n\\S]*", logcat);
         }
     }
+
+    /**
+     *  b/28592402
+     */
+    @RootPermissionTest(minPatchLevel = "2016-08")
+    @Test
+    public void testPocCVE_2016_3836() throws Exception {
+        enableAdbRoot(getDevice());
+
+        AdbUtils.runCommandLine("logcat -c" , getDevice());
+        AdbUtils.runPoc("CVE-2016-3836", getDevice(), 60);
+
+        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertMatches("[\\s\\n\\S]*leaked stats2: 0x0[\\s\\n\\S]*", logcat);
+    }
 }

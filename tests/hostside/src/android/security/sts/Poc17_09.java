@@ -95,4 +95,22 @@ public class Poc17_09 extends SecurityTestCase {
         assertFalse("VULNERABLE EXIT CODE FOUND",
                     AdbUtils.runPocCheckExitCode("CVE-2017-6214", getDevice(), 60));
     }
+
+    /**
+     * b/37567102
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocBug_37567102() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/devices/virtual/graphics/fb1/edid")){
+          boolean out = AdbUtils.runPocCheckExitCode("Bug-37567102", getDevice(), 60);
+          // Poc corrupts a device node, reboot to repair
+          AdbUtils.runCommandLine("reboot", getDevice());
+          // Wait for device to come up before continuing
+          getDevice().waitForDeviceAvailable(60*1000);
+          updateKernelStartTime();
+          assertFalse("VULNERABLE EXIT CODE FOUND", out);
+        }
+    }
 }

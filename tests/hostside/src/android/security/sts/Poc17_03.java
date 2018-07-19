@@ -256,4 +256,39 @@ public class Poc17_03 extends SecurityTestCase {
           AdbUtils.runCommandLine(command2, getDevice());
         }
     }
+
+    /*
+     * b/32873615
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0452() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/video33")) {
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            for (int i = 0; i < 10; i++) {
+                AdbUtils.runCommandLine("cat /dev/video33", getDevice());
+                Thread.sleep(1000); // Seems to be more consistent if delayed between runs
+            }
+            for (int i = 0; i < 20; i++){
+              Thread.sleep(1000); // Poc still doesn't hit immediately, wait to be sure
+              String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
+              assertNotMatchesMultiLine(
+                    ".*WARNING: at \\S+venus_hfi\\.c:[0-9]+ " +
+                      "venus_hfi_acquire_regulator.+Call trace:\n.*", dmesg);
+            }
+        }
+    }
+    /**
+     * b/63852675
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCve_2016_8477() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/v4l-subdev0")) {
+            assertFalse(
+                AdbUtils.runPocCheckExitCode("CVE-2016-8477", getDevice(), 60));
+        }
+    }
 }

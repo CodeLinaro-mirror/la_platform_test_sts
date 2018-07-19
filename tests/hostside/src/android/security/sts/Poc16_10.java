@@ -192,4 +192,43 @@ public class Poc16_10 extends SecurityTestCase {
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatches("[\\s\\n\\S]*CVE-2015-8955 Tainted" + "[\\s\\n\\S]*", dmesgOut);
     }
+
+    /*
+     *  b/28760138
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3930() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/mmc0/mmc0:0001/test")) {
+            AdbUtils.runPoc("CVE-2016-3930", getDevice(), 60);
+        }
+    }
+
+    /**
+     *  b/30143283
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    @Test
+    public void testPocCVE_2016_6683() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/binder/state")) {
+            String sysPath="cat /sys/kernel/debug/binder/state";
+            String result = AdbUtils.runCommandLine(sysPath, getDevice());
+            assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
+        }
+    }
+
+    //High
+    /**
+     *  b/30141991
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3940() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/rmi0")) {
+            AdbUtils.runPoc("CVE-2016-3940", getDevice(), 60);
+        }
+    }
 }

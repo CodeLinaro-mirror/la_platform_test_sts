@@ -298,4 +298,49 @@ public class Poc16_12 extends SecurityTestCase {
                     AdbUtils.runPocCheckExitCode("CVE-2016-8409", getDevice(), 60));
         }
     }
+
+    /**
+     *  b/30148242
+     */
+    @RootPermissionTest(minPatchLevel = "2016-12")
+    @Test
+    public void testPocCVE_2016_6757() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/buffers")) {
+            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/mdp/buffers", getDevice());
+            assertNotMatches("[\\s\\n\\S]*ihdl=0x(?!0{16})[a-fA-F0-9]{16}[\\s\\n\\S]*",result);
+        }
+    }
+
+    /**
+     *  b/31802656
+     */
+    @RootPermissionTest(minPatchLevel = "2016-12")
+    @Test
+    public void testPocCVE_2016_8407() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/android_mbim")) {
+            AdbUtils.runCommandLine("dmesg -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-8407", getDevice(), 60);
+            String result = AdbUtils.runCommandLine("dmesg" , getDevice());
+            assertNotMatches("[\\s\\n\\S]*dev (?!0{16})[a-zA-Z0-9]{16} "+
+                             "req [\\s]* \\(null\\) req->buf [\\s]*\\"+
+                             "(null\\)[\\s\\n\\S]*",result);
+        }
+    }
+
+    /**
+     *  b/31496571
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_8408() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/allocations")){
+            String output = AdbUtils.runPoc("CVE-2016-8408", getDevice(), 60);
+            assertNotMatchesMultiLine(".*Match file=/sys/kernel/debug/nvmap/"+
+                                      "iovmm/allocations.*buf=.*[a-fA-F0-9]{16}.*",
+                                       output);
+        }
+    }
 }

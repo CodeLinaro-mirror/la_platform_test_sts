@@ -25,6 +25,19 @@ import org.junit.runner.RunWith;
 public class Poc16_11 extends SecurityTestCase {
 
    /**
+     *  b/30034511
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_6738() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c" , getDevice());
+        AdbUtils.runPoc("CVE-2016-6738", getDevice(), 60);
+        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertNotMatches("[\\s\\n\\S]*CVE-2016-6738 ioctl fail [\\s\\n\\S]*", logcat);
+    }
+
+   /**
      *  b/30149174
      */
     @RootPermissionTest
@@ -102,5 +115,20 @@ public class Poc16_11 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/smp2p/int_stats" , getDevice());
         assertMatches("[\\s\\n\\S]*ffffff8001472008[\\s\\n\\S]*", result);
+    }
+
+    /**
+     *  b/30074605
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_6739() throws Exception {
+        if(containsDriver(getDevice(), "/dev/v4l-subdev14")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-6739", getDevice(), 60);
+            String logcatOut =  AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatches("[\\s\\n\\S]*Fatal signal[\\s\\n\\S]*", logcatOut);
+        }
     }
 }

@@ -164,6 +164,16 @@ public class Poc17_02 extends SecurityTestCase {
         String dmesg = AdbUtils.runCommandLine("dmesg",getDevice());
         assertNotMatches("[\\s\\n\\S]*Tainted[\\s\\n\\S]*", dmesg);
     }
+
+   /**
+    *  b/32454494
+    */
+    @RootPermissionTest(minPatchLevel = "2017-02")
+    @Test
+    public void testPocCVE_2016_8419() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2016-8419", getDevice(), 60);
+    }
 }
 
 

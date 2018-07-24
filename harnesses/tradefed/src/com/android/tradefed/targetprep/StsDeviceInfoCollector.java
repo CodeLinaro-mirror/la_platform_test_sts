@@ -49,7 +49,7 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
     BUILD_KEYS.put("cts:build_brand", "ro.product.brand");
     BUILD_KEYS.put("cts:build_device", "ro.product.device");
     BUILD_KEYS.put(FINGERPRINT_KEY, "ro.build.fingerprint");
-    BUILD_KEYS.put("cts:build_fingerprint_unaltered", "ro.vendor.build.fingerprint");
+    BUILD_KEYS.put("cts:build_fingerprint_unaltered", "ro.build.fingerprint");
     BUILD_KEYS.put("cts:build_id", "ro.build.id");
     BUILD_KEYS.put("cts:build_manufacturer", "ro.product.manufacturer");
     BUILD_KEYS.put("cts:build_model", "ro.product.model");

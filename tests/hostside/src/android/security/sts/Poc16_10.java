@@ -23,6 +23,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_10 extends SecurityTestCase {
+
     /**
      *  b/32919560
      */
@@ -34,7 +35,8 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2016-3935", getDevice(), 120);
       }
     }
-   /**
+
+    /**
      *  b/30142668
      */
     @RootPermissionTest
@@ -229,6 +231,18 @@ public class Poc16_10 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/rmi0")) {
             AdbUtils.runPoc("CVE-2016-3940", getDevice(), 60);
+        }
+    }
+    /*
+     *  b/30537088
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_6672() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(),
+              "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0020/input/input0/rmidev")) {
+            AdbUtils.runPoc("CVE-2016-6672", getDevice(), 60);
         }
     }
 }

@@ -131,4 +131,19 @@ public class Poc16_11 extends SecurityTestCase {
             assertNotMatches("[\\s\\n\\S]*Fatal signal[\\s\\n\\S]*", logcatOut);
         }
     }
+
+    /**
+     *  b/30593266
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    @Test
+    public void testPocCVE_2016_3907() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(),"/dev/msm_wma")){
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-3907", getDevice(), 60);
+            String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*data is not leaking[\\s\\n\\S]*", logcat);
+        }
+    }
 }

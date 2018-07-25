@@ -43,6 +43,8 @@ public class SecurityTestCase extends DeviceTestCase {
     public void setUp() throws Exception {
         super.setUp();
 
+        // Force a reconnect to make sure nothing is lingering from previous tests.
+        getDevice().executeAdbCommand("reconnect");
         String uptime = getDevice().executeShellCommand("cat /proc/uptime");
         kernelStartTime = System.currentTimeMillis()/1000 -
             Integer.parseInt(uptime.substring(0, uptime.indexOf('.')));
@@ -85,7 +87,13 @@ public class SecurityTestCase extends DeviceTestCase {
      */
     @Override
     public void tearDown() throws Exception {
-        getDevice().waitForDeviceAvailable(120 * 1000);
+        try {
+            getDevice().waitForDeviceAvailable(90 * 1000);
+        } catch (DeviceNotAvailableException e) {
+            // Force a disconnection of all existing sessions to see if that unsticks adbd.
+            getDevice().executeAdbCommand("reconnect");
+            getDevice().waitForDeviceAvailable(30 * 1000);
+        }
         String uptime = getDevice().executeShellCommand("cat /proc/uptime");
         if(uptime.indexOf(".") < 0) {
             // Device likely has not finished rebooting, sleep and try again.

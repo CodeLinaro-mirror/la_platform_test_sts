@@ -233,6 +233,7 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-3940", getDevice(), 60);
         }
     }
+
     /*
      *  b/30537088
      */
@@ -257,5 +258,17 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2016-3860", getDevice(), 60);
         String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
         assertNotMatches("[\\s\\n\\S]*CVE-2016-3860 Kernel Leaks Data[\\s\\n\\S]*", logcat);
+    }
+
+    /*
+     *  b/29157595
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2016_3931() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/qseecom")) {
+            AdbUtils.runPoc("CVE-2016-3931", getDevice(), 60);
+        }
     }
 }

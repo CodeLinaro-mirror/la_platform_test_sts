@@ -247,4 +247,16 @@ public class Poc16_10 extends SecurityTestCase {
             assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
         }
     }
+
+    /**
+     *  b/29323142
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    public void testPocCVE_2016_3860() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        AdbUtils.runPoc("CVE-2016-3860", getDevice(), 60);
+        String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertNotMatches("[\\s\\n\\S]*CVE-2016-3860 Kernel Leaks Data[\\s\\n\\S]*", logcat);
+    }
 }

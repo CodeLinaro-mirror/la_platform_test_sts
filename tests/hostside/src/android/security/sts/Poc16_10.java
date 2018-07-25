@@ -245,4 +245,17 @@ public class Poc16_10 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-6672", getDevice(), 60);
         }
     }
+
+    /**
+     *  b/29323142
+     */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    @Test
+    public void testPocCVE_2016_3860() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        AdbUtils.runPoc("CVE-2016-3860", getDevice(), 60);
+        String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertNotMatches("[\\s\\n\\S]*CVE-2016-3860 Kernel Leaks Data[\\s\\n\\S]*", logcat);
+    }
 }

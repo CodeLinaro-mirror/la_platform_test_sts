@@ -41,6 +41,8 @@ public class SecurityTestCase implements IDeviceTest {
   /** Waits for device to be online, marks the most recent boottime of the device */
   @Before
   public void setUp() throws Exception {
+    // Force a reconnect to make sure nothing is lingering from previous tests.
+    getDevice().executeAdbCommand("reconnect");
     updateKernelStartTime();
     // TODO:(badash@): Watch for other things to track.
     //     Specifically time when app framework starts
@@ -52,7 +54,13 @@ public class SecurityTestCase implements IDeviceTest {
    */
   @After
   public void tearDown() throws Exception {
-    getDevice().waitForDeviceAvailable(120 * 1000);
+    try {
+      getDevice().waitForDeviceAvailable(90 * 1000);
+    } catch (DeviceNotAvailableException e) {
+      // Force a disconnection of all existing sessions to see if that unsticks adbd.
+      getDevice().executeAdbCommand("reconnect");
+      getDevice().waitForDeviceAvailable(30 * 1000);
+    }
     assertTrue(
         "Phone has had a hard reset",
         (System.currentTimeMillis() / 1000 - getUptime() - kernelStartTime < 2));

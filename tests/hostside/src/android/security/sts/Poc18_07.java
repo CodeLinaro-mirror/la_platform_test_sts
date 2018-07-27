@@ -46,4 +46,15 @@ public class Poc18_07 extends SecurityTestCase {
         }
         assertFalse("Metadata padding is not empty", retCode);
     }
+
+    /**
+     * b/77237570
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2018_9421() throws Exception {
+        enableAdbRoot(getDevice());
+        boolean retCode = AdbUtils.runPocCheckExitCode("CVE-2018-9421", getDevice(), 30);
+        assertFalse("Heap leak in flattenable binder parcel", retCode);
+    }
 }

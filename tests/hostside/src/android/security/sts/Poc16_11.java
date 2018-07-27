@@ -134,4 +134,17 @@ public class Poc16_11 extends SecurityTestCase {
             assertMatches("[\\s\\n\\S]*data is not leaking[\\s\\n\\S]*", logcat);
         }
     }
+
+    /**
+     *  b/30445973
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    public void testPocCVE_2016_3906() throws Exception {
+        enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c", getDevice());
+            AdbUtils.runPoc("CVE-2016-3906", getDevice(), 60);
+            String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatches("[\\s\\n\\S]*No Information Leak" +
+                    "[\\s\\n\\S]*", logcat);
+    }
 }

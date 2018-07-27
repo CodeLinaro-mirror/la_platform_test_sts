@@ -109,4 +109,16 @@ public class Poc16_09 extends SecurityTestCase {
            assertNotMatches("[\\s\\n\\S]*CVE-2016-3894 Failed[\\s\\n\\S]*", logcat);
         }
     }
+
+    /**
+     *  b/29512527
+     */
+    @RootPermissionTest(minPatchLevel = "2016-09")
+    public void testPocCVE_2016_3893() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/snd/hwC0D1000")) {
+            // kernel crashes and device reboots in vulnerable build
+            AdbUtils.runPoc("CVE-2016-3893", getDevice(), 60);
+        }
+    }
 }

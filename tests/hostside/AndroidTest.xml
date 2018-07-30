@@ -290,7 +290,7 @@
         <!--__________________-->
         <!-- Bulletin 2018-05 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
+        <option name="push" value="CVE-2017-18153->/data/local/tmp/CVE-2017-18153" />
         <option name="push" value="Bug-70986337->/data/local/tmp/Bug-70986337" />
 
         <!--__________________-->

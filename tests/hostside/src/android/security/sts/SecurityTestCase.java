@@ -27,6 +27,8 @@ import com.android.tradefed.testtype.IDeviceTest;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
 import java.util.Map;
@@ -134,6 +136,9 @@ public class SecurityTestCase implements IDeviceTest {
                 - Integer.parseInt(uptime.substring(0, uptime.indexOf('.')))
                 - kernelStartTime
             < 2));
+
+    logAndTerminateTestProcesses();
+
     // TODO(badash@): add ability to catch runtime restart
     getDevice().disableAdbRoot();
 
@@ -226,6 +231,65 @@ public class SecurityTestCase implements IDeviceTest {
     kernelStartTime =
         System.currentTimeMillis() / 1000
             - Integer.parseInt(uptime.substring(0, uptime.indexOf('.')));
+  }
+
+  /**
+   * Queries the device for any test binaries which are still running. Those found will be dumped
+   * to stdout, then killed.
+   */
+  private void logAndTerminateTestProcesses() {
+    ITestDevice device = getDevice();
+
+    Set<String> danglingPgids = new HashSet<String>();
+
+    try {
+      // Get all pid, command pairs.
+      String rawProcessList = device.executeShellCommand("ps -Ao pid,name,pgid");
+      String[] processLines = rawProcessList.split("\n");
+
+      // Extract all PIDs and commands. Format of line is "PID COMMAND"
+      for (int i=0; i<processLines.length; ++i) {
+        String[] tokens = processLines[i].trim().split("\\s+");
+        assertTrue("Expected line to split into three tokens, got " + tokens.length,
+            3 == tokens.length);
+        String pid = tokens[0];
+        // Strip any brackets from the process name
+        String name = tokens[1].replaceAll("\\[|\\]", "");
+        String pgid = tokens[2];
+        // All STS poc binaries are stored in /data/local/tmp
+        if (name.startsWith("Bug") || name.startsWith("CVE")) {
+          danglingPgids.add(pgid);
+          CLog.w("Found dangling test process %s with PID %s, PGID %s", name, pid, pgid);
+        }
+      }
+    } catch (DeviceNotAvailableException e) {
+      CLog.logAndDisplay(LogLevel.ERROR,
+          "DeviceNotAvailableException encountered while querying device for dangling test " +
+          "processes.");
+      return;
+    }
+
+    try {
+      if (danglingPgids.size() > 0) {
+        CLog.logAndDisplay(LogLevel.WARN, "Found " + danglingPgids.size() +
+            " dangling test process group(s). Terminating...");
+
+        for (String pgid : danglingPgids) {
+          if (Long.parseLong(pgid) <= 1) {
+            CLog.e("PGID %s allegedly a dangling STS group, ignoring.", pgid);
+            continue;
+          }
+          String killCommand = "kill -9 -" + pgid;
+          CLog.i(killCommand);
+          String killOutput = device.executeShellCommand(killCommand);
+          CLog.i(killOutput);
+        }
+      }
+    } catch (DeviceNotAvailableException e) {
+      CLog.logAndDisplay(LogLevel.ERROR,
+          "DeviceNotAvailableException encountered while attempting to terminate dangling " +
+          "test processes.");
+    }
   }
 
   // Flag meaning the test will likely fail on devices with low memory.

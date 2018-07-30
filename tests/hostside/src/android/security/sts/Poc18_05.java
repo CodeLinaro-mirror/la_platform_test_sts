@@ -38,4 +38,19 @@ public class Poc18_05 extends SecurityTestCase {
         assertNotMatches("[\\s\\n\\S]*Ashmem direct channel size 70986337 greater than shared " +
                          "memory size[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     * b/35470735
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_18153() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/proc/ath_pktlog/cld") &&
+                containsDriver(getDevice(), "/proc/sys/ath_pktlog/cld/enable") &&
+                containsDriver(getDevice(), "/proc/sys/ath_pktlog/cld/size")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2017-18153", getDevice(), 60);
+        }
+    }
 }

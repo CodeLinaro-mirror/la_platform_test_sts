@@ -123,10 +123,10 @@ public class SecurityTestCase implements IDeviceTest {
       getDevice().executeAdbCommand("reconnect");
       getDevice().waitForDeviceAvailable(30 * 1000);
     }
+    long uptime = getUptime();
     assertTrue(
         "Phone has had a hard reset",
-        (System.currentTimeMillis() / 1000 - getUptime() - kernelStartTime < 2));
-
+        (System.currentTimeMillis() / 1000 - uptime - kernelStartTime < 2));
     logAndTerminateTestProcesses();
 
     // TODO(badash@): add ability to catch runtime restart
@@ -216,6 +216,7 @@ public class SecurityTestCase implements IDeviceTest {
     }
   }
 
+  /** Get phone uptime.  Note, the call to this could take up to 120 seconds to return.. */
   public long getUptime() throws Exception {
     String cmdOut = getDevice().executeShellCommand("cat /proc/uptime");
     if (cmdOut == null || cmdOut.indexOf(".") < 0) {
@@ -228,7 +229,8 @@ public class SecurityTestCase implements IDeviceTest {
 
   /** Allows a STS test to pass if called after a planned reboot. */
   protected void updateKernelStartTime() throws Exception {
-    kernelStartTime = System.currentTimeMillis() / 1000 - getUptime();
+    long uptime = getUptime();
+    kernelStartTime = System.currentTimeMillis() / 1000 - uptime;
   }
 
   /**

@@ -224,8 +224,10 @@ public class SecurityTestCase extends DeviceTestCase {
       // Extract all PIDs and commands. Format of line is "PID COMMAND"
       for (int i=0; i<processLines.length; ++i) {
         String[] tokens = processLines[i].trim().split("\\s+");
-        assertTrue("Expected line to split into three tokens, got " + tokens.length,
-            3 == tokens.length);
+        if (3 != tokens.length) {
+          CLog.i("process entry doesn't tokenize as expected, skipping: " + processLines[i]);
+          continue;
+        }
         String pid = tokens[0];
         // Strip any brackets from the process name
         String name = tokens[1].replaceAll("\\[|\\]", "");

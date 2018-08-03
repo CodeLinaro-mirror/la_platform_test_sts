@@ -18,15 +18,18 @@ package android.security.sts;
 
 import static org.junit.Assert.*;
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc18_07 extends SecurityTestCase {
 
     /**
      * b/77238656
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_77238656() throws Exception {
         final String PROPERTY_GET = "getprop libc.debug.malloc.options";
         final String PROPERTY_SET = "setprop libc.debug.malloc.options ";
@@ -42,5 +45,16 @@ public class Poc18_07 extends SecurityTestCase {
             AdbUtils.runCommandLine(PROPERTY_SET + "\"" + oldProperty + "\"", getDevice());
         }
         assertFalse("Metadata padding is not empty", retCode);
+    }
+
+    /**
+     * b/77237570
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2018_9421() throws Exception {
+        enableAdbRoot(getDevice());
+        boolean retCode = AdbUtils.runPocCheckExitCode("CVE-2018-9421", getDevice(), 30);
+        assertFalse("Heap leak in flattenable binder parcel", retCode);
     }
 }

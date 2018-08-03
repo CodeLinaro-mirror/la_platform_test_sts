@@ -18,15 +18,18 @@ package android.security.sts;
 
 import static org.junit.Assert.*;
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc18_07 extends SecurityTestCase {
 
     /**
      * b/77238656
      */
     @RootPermissionTest
+    @Test
     public void testPocBug_77238656() throws Exception {
         final String PROPERTY_GET = "getprop libc.debug.malloc.options";
         final String PROPERTY_SET = "setprop libc.debug.malloc.options ";

@@ -69,4 +69,16 @@ public class Poc17_04 extends SecurityTestCase {
       // sleep to allow time for device to reboot.
       Thread.sleep(60000);
     }
+
+    /**
+     * b/32068683
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    public void testPocCVE_2017_0583() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        AdbUtils.runPoc("CVE-2017-0583", getDevice(), 60);
+        String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertMatches("[\\s\\n\\S]*Disabled CONFIG_CP_ACCESS in kernelconfig[\\s\\n\\S]*", logcatOut);
+    }
  }

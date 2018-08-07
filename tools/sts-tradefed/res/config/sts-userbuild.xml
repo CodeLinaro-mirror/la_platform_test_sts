@@ -43,7 +43,7 @@
         <!-- Partner device build types may not be called user -->
         <option name="property-name" value="ro.build.type" />
         <option name="expected-value" value="user"/>
-        <option name="throw-error" value="false"/>
+        <option name="throw-error" value="true"/>
     </target_preparer>
 
 </configuration>

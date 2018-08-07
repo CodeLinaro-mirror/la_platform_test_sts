@@ -47,6 +47,7 @@
     <target_preparer class="com.android.tradefed.targetprep.ExclusionCriteriaCheck">
         <option name="property-name" value="ro.build.type" />
         <option name="exclusion-value" value="user"/>
+        <option name="throw-error" value="true"/>
     </target_preparer>
 
 </configuration>

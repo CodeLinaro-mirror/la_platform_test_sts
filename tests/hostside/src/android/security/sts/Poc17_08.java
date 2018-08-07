@@ -56,7 +56,7 @@ public class Poc17_08 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_36266767() throws Exception {
+    public void testPocCVE_2017_10661() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("Bug-36266767", getDevice(), 300);
     }
@@ -66,7 +66,7 @@ public class Poc17_08 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_36591162() throws Exception {
+    public void testPocCVE_2017_0751() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qce")) {
             AdbUtils.runPoc("Bug-36591162", getDevice(), 60);
@@ -78,7 +78,7 @@ public class Poc17_08 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35764875() throws Exception {
+    public void testPocCVE_2017_0748() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/msm_aac")) {
             String pocOut = AdbUtils.runPoc("Bug-35764875", getDevice(), 60);
@@ -93,7 +93,7 @@ public class Poc17_08 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35644510() throws Exception {
+    public void testPocCVE_2017_9679() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qbt1000")) {
             String pocOut = AdbUtils.runPoc("Bug-35644510", getDevice(), 60);
@@ -112,7 +112,7 @@ public class Poc17_08 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_36818198() throws Exception {
+    public void testPocCVE_2017_9694() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPoc("Bug-36818198", getDevice(), 60);

@@ -25,7 +25,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/37093119
      */
     @RootPermissionTest
-    public void testPocBug_37093119() throws Exception {
+    public void testPocCVE_2017_11048() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/graphics/fb*")) {
           AdbUtils.runPocNoOutput("Bug-37093119", getDevice(), 60);
@@ -36,7 +36,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/62085265
      */
     @RootPermissionTest
-    public void testPocBug_62085265() throws Exception {
+    public void testPocCVE_2017_11050() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/system/bin/pktlogconf")) {
             AdbUtils.runCommandLine("pktlogconf -a cld -erx,tx -s 1", getDevice());
@@ -49,7 +49,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/36817053
      */
     @RootPermissionTest
-    public void testPocBug_36817053() throws Exception {
+    public void testPocCVE_2017_9717() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPocNoOutput("Bug-36817053", getDevice(), 60);
@@ -64,7 +64,7 @@ public class Poc17_10 extends SecurityTestCase {
      * b/36730104
      */
     @RootPermissionTest
-    public void testPocBug_36730104() throws Exception {
+    public void testPocCVE_2017_9715() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPocNoOutput("Bug-36730104", getDevice(), 60);

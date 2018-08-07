@@ -41,7 +41,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_33863407() throws Exception {
+    public void testPocCVE_2017_8266() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/reg")) {
             AdbUtils.runPoc("Bug-33863407", getDevice(), 60);
@@ -77,7 +77,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_34173755() throws Exception {
+    public void testPocCVE_2017_8267() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
            AdbUtils.runPoc("Bug-34173755", getDevice(), 300);
@@ -89,7 +89,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35950388() throws Exception {
+    public void testPocCVE_2017_8271() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
           AdbUtils.runPocNoOutput("Bug-35950388", getDevice(), 60);
@@ -101,7 +101,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_34624155() throws Exception {
+    public void testCVE_2017_8260() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
            AdbUtils.runPocNoOutput("Bug-34624155", getDevice(), 60);
@@ -113,7 +113,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_33299365() throws Exception {
+    public void testPocCVE_2017_8264() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
            AdbUtils.runPocNoOutput("Bug-33299365", getDevice(), 60);
@@ -125,7 +125,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35950805() throws Exception {
+    public void testPocCVE_2017_8272() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb2")) {
           AdbUtils.runPocNoOutput("Bug-35950805", getDevice(), 60);
@@ -137,7 +137,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35139833() throws Exception {
+    public void testPocCVE_2017_8261() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
           AdbUtils.runPocNoOutput("Bug-35139833", getDevice(), 60);
@@ -149,7 +149,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35468048() throws Exception {
+    public void testPocCVE_2017_0709() throws Exception {
         enableAdbRoot(getDevice());
         String pocOut = AdbUtils.runPoc("Bug-35468048", getDevice(), 60);
         assertNotMatches("[\\s\\n\\S]*read succeeded: [0-9]+ bytes[\\s][\\S]" +

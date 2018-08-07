@@ -30,7 +30,7 @@ public class Poc18_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_77238656() throws Exception {
+    public void testPocCVE_2018_9420() throws Exception {
         final String PROPERTY_GET = "getprop libc.debug.malloc.options";
         final String PROPERTY_SET = "setprop libc.debug.malloc.options ";
         enableAdbRoot(getDevice());

@@ -29,7 +29,7 @@ public class Poc18_05 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_70986337() throws Exception {
+    public void testPocCVE_2017_13321() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("logcat -c", getDevice());
         AdbUtils.runPocNoOutput("Bug-70986337", getDevice(), 30);

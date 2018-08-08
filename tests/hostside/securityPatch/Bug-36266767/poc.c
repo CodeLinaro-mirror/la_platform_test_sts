@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2017 The Android Open Source Project
+ * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #define _GNU_SOURCE
 #include <sys/types.h>
 #include <sys/wait.h>
@@ -38,35 +37,42 @@ pthread_t thread_id[THREAD_NUM+1] = { 0 };
 int thread_ret[THREAD_NUM] = { 0 };
 int fd;
 struct itimerspec new_value;
+struct ioctl_args {
+  void* no_use;
+  time_t deadline;
+};
 
-void* child_ioctl_0(void* no_use);
-void* child_ioctl_0(void* no_use)
+void* child_ioctl_0(void* arg_struct);
+void* child_ioctl_0(void* arg_struct)
 {
-    while(1){
-        timerfd_settime(fd, 0x3, &new_value, NULL);
-        timerfd_settime(fd, 0x0, &new_value, NULL);
-    }
-    return no_use;
+  struct ioctl_args *args = arg_struct;
+  while(time(NULL) < args->deadline){
+    timerfd_settime(fd, 0x3, &new_value, NULL);
+    timerfd_settime(fd, 0x0, &new_value, NULL);
+  }
+  return args->no_use;
 }
 
 int main()
 {
-    int i;
-    new_value.it_value.tv_sec = 0;
-    new_value.it_value.tv_nsec = 0;
-    new_value.it_interval.tv_sec = 0;
-    new_value.it_interval.tv_nsec = 0;
+  int i;
+  struct ioctl_args args;
+  args.no_use = NULL;
+  args.deadline = time(NULL)+300;
+  new_value.it_value.tv_sec = 0;
+  new_value.it_value.tv_nsec = 0;
+  new_value.it_interval.tv_sec = 0;
+  new_value.it_interval.tv_nsec = 0;
 
+  fd = timerfd_create(CLOCK_REALTIME, 0);
+
+  for(i = 0; i < THREAD_NUM; i++) {
+    thread_ret[i] = pthread_create(thread_id + i, NULL, child_ioctl_0, (void *)&args);
+  }
+  
+  while(time(NULL) < args.deadline) {
     fd = timerfd_create(CLOCK_REALTIME, 0);
-
-    /* create thread */
-    for(i = 0; i < THREAD_NUM; i = i+1) {
-        thread_ret[i] = pthread_create(thread_id + i, NULL, child_ioctl_0, NULL);
-    }
-
-    while(1) {
-        fd = timerfd_create(CLOCK_REALTIME, 0);
-        usleep(5);
-        close(fd);
-    }
+    usleep(5);
+    close(fd);
+  }
 }

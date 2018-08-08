@@ -102,7 +102,7 @@ public class Poc17_08 extends SecurityTestCase {
     @RootPermissionTest
     public void testPocBug_36818198() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("dmesg -C", getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPoc("Bug-36818198", getDevice(), 60);
         String pocOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatches("[\\s\\n\\S]*wlan: \\[[0-9]+:E :HDD\\] " +

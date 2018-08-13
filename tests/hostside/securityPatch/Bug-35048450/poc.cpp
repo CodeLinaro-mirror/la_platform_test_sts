@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2018 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,37 +24,40 @@
 #include "local_poc.h"
 #include <unistd.h>
 #include <stdio.h>
+#include <time.h>
 
 struct ipa_ioc_query_intf_rx_props_2 {
-        char name[IPA_RESOURCE_NAME_MAX];
-        uint32_t num_rx_props;
-        struct ipa_ioc_rx_intf_prop rx[2];
+  char name[IPA_RESOURCE_NAME_MAX];
+  uint32_t num_rx_props;
+  struct ipa_ioc_rx_intf_prop rx[2];
 };
-int main(void) {
 
-        int fd = open("/dev/ipa", O_RDWR);
+int main() {
+  time_t deadline = time(NULL) + 300;
+  int fd = open("/dev/ipa", O_RDWR);
 
-        struct ipa_ioc_query_intf query_intf;
-        strlcpy(&(query_intf.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
+  struct ipa_ioc_query_intf query_intf;
+  strlcpy(&(query_intf.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
 
-        ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
+  ioctl(fd, IPA_IOC_QUERY_INTF, &query_intf);
 
-        ipa_ioc_query_intf_rx_props_2 rx_props_2;
-        memset(&rx_props_2, 0, sizeof(rx_props_2));
-        strlcpy(&(rx_props_2.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
-        rx_props_2.num_rx_props = 2;
+  ipa_ioc_query_intf_rx_props_2 rx_props_2;
+  memset(&rx_props_2, 0, sizeof(rx_props_2));
+  strlcpy(&(rx_props_2.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
+  rx_props_2.num_rx_props = 2;
 
-        ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props_2);
+  ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props_2);
 
-        while (true) {
-                ipa_ioc_query_intf_rx_props rx_props;
-                memset(&rx_props, 0, sizeof(rx_props));
-                strlcpy(&(rx_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
-                rx_props.num_rx_props = 0;
+  while (time(NULL) < deadline) {
+    ipa_ioc_query_intf_rx_props rx_props;
+    memset(&rx_props, 0, sizeof(rx_props));
+    strlcpy(&(rx_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);
+    rx_props.num_rx_props = 0;
 
-                ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props);
+    ioctl(fd, IPA_IOC_QUERY_INTF_RX_PROPS, &rx_props);
 
-                usleep(10000);
-        }
-        return 0;
+    usleep(10000);
+  }
+  close(fd);
+  return 0;
 }

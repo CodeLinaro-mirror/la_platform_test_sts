@@ -179,4 +179,7 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.os.cts.SecurityPatchTest#testSecurityPatchesFormat" />
     <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.os.cts.SecurityPatchTest#testVendorSecurityPatchFound" />
 
+    <!-- b/72314764 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_63522067" />
+
 </configuration>

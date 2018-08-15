@@ -82,4 +82,19 @@ public class Poc16_08 extends SecurityTestCase {
         String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
         assertMatches("[\\s\\n\\S]*leaked stats2: 0x0[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     *  b/28814213
+     */
+    @RootPermissionTest(minPatchLevel = "2016-08")
+    public void testPocCVE_2015_8944() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("setenforce 0" , getDevice());
+        AdbUtils.runCommandLine("logcat -c" , getDevice());
+        AdbUtils.runPoc("CVE-2015-8944", getDevice(), 60);
+
+        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
+        AdbUtils.runCommandLine("setenforce 1" , getDevice());
+        assertNotMatches("[\\s\\n\\S]*permission exposed to world[\\s\\n\\S]*", logcat);
+    }
 }

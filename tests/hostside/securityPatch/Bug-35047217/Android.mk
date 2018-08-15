@@ -21,7 +21,6 @@ LOCAL_MULTILIB := both
 LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 
-# Tag this module as a sts test artifact
 LOCAL_COMPATIBILITY_SUITE := sts
 LOCAL_CTS_TEST_PACKAGE := android.security.sts
 

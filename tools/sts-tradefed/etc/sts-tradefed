@@ -33,6 +33,7 @@ checkPath() {
 
 checkPath adb
 checkPath java
+checkPath aapt
 
 # check java version
 JAVA_VERSION=$(java -version 2>&1 | head -n 1 | grep '[ "]1\.8[\. "$$]')

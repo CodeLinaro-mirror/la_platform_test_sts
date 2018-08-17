@@ -35,7 +35,7 @@ int main()
   lseek(edid, 0, SEEK_SET);
   int outchrs = read(edid, outbuf, 4096);
   if (outchrs < 0)
-    perror("READ FAILED");
+    return 0;
   else
     return VULNERABLE;
 }

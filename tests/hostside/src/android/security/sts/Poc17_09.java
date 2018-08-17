@@ -122,8 +122,7 @@ public class Poc17_09 extends SecurityTestCase {
           boolean out = AdbUtils.runPocCheckExitCode("Bug-37567102", getDevice(), 60);
           // Poc corrupts a device node, reboot to repair
           AdbUtils.runCommandLine("reboot", getDevice());
-          // Wait for device to come up before continuing
-          getDevice().waitForDeviceAvailable(60*1000);
+          getDevice().waitForDeviceAvailable(120*1000);
           updateKernelStartTime();
           assertFalse("VULNERABLE EXIT CODE FOUND", out);
         }

@@ -151,6 +151,7 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
+      @RootPermissionTest
       public void testPocCVE_2017_6423_2() throws Exception {
           if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
               enableAdbRoot(getDevice());
@@ -167,6 +168,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/32761463
      */
+    @RootPermissionTest
     public void testPocCVE_2014_9922() throws Exception {
       enableAdbRoot(getDevice());
       AdbUtils.runCommandLine(

@@ -5,6 +5,6 @@ time_t start_timer(){
   return time(NULL);
 }
 
-bool time_left(time_t timer_started){
+int is_timer_expired(time_t timer_started){
   return time(NULL) < (timer_started + MAX_TEST_DURATION);
 }

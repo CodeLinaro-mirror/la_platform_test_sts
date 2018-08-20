@@ -75,6 +75,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32074353
      */
+    @RootPermissionTest
     public void testPocCVE_2017_0584() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/proc/cld/athdiagpfs")){

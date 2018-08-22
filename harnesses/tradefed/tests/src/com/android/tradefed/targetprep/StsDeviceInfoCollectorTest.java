@@ -25,11 +25,15 @@ import org.junit.runners.JUnit4;
 @RunWith(JUnit4.class)
 public class StsDeviceInfoCollectorTest {
 
+  private static final String BUILD_FP = "brand/product/device:release/id/build_number:type/tags";
+  private static final String OVERRIDDEN_BUILD_FP =
+      "brand/product/device:release/id/build_number:user/release-keys";
+
   @Test
   public void testEmptyFingerprint() throws Exception {
     String overrideFingerprint;
     try {
-      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("");
+      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("", null);
     } catch (TargetSetupError e) {
       return;
     }
@@ -41,7 +45,7 @@ public class StsDeviceInfoCollectorTest {
   public void testInvalidFingerprint() throws Exception {
     String overrideFingerprint;
     try {
-      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("a malformed string");
+      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("a malformed string", null);
     } catch (TargetSetupError e) {
       return;
     }
@@ -49,13 +53,26 @@ public class StsDeviceInfoCollectorTest {
         "Got fingerprint " + overrideFingerprint + " when there should have been an exception!");
   }
 
-
   @Test
-  public void testValidFingerprint() throws Exception {
+  public void testValidFingerprint_withoutBuildNumberOverride() throws Exception {
     String overrideFingerprint =
         StsDeviceInfoCollector.overrideBuildFingerprint(
-            "brand/product/device:release/id/incremental:type/tags");
-    Assert.assertEquals(
-        "brand/product/device:release/id/incremental:user/release-keys", overrideFingerprint);
+            BUILD_FP, null);
+    Assert.assertEquals(OVERRIDDEN_BUILD_FP, overrideFingerprint);
+  }
+
+  @Test
+  public void testValidFingerprint_withBuildNumberOverride() throws Exception {
+    String overrideFingerprint =
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "new_build_number");
+    Assert.assertEquals("brand/product/device:release/id/new_build_number:user/release-keys",
+        overrideFingerprint);
+  }
+
+  @Test
+  public void testValidFingerprint_withInvalidBuildNumberOverride() throws Exception {
+    String overrideFingerprint =
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "");
+    Assert.assertEquals(OVERRIDDEN_BUILD_FP, overrideFingerprint);
   }
 }

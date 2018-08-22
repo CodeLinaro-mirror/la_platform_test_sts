@@ -18,6 +18,7 @@ package com.android.tradefed.targetprep;
 
 import com.android.ddmlib.Log.LogLevel;
 import com.android.tradefed.build.IBuildInfo;
+import com.android.tradefed.config.Option;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.log.LogUtil.CLog;
@@ -25,6 +26,8 @@ import com.android.tradefed.util.ArrayUtil;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Collects device info. This is a fork of VtsDeviceInfoCollector in order to associate user and
@@ -71,32 +74,43 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
   }
 
   /** Generate a new build fingerprint by replacing the tags and type with user/release-keys. */
-  public static String overrideBuildFingerprint(String oldFingerprint) throws TargetSetupError {
+  protected static String overrideBuildFingerprint(String oldFingerprint, String newBuildNumber)
+      throws TargetSetupError {
     if (isEmptyProperty(oldFingerprint)) {
       throw new TargetSetupError("Build fingerprint not found!");
     }
     // Extract and override values from build fingerprint.
     // Format from: https://source.android.com/compatibility/android-cdd
     // This may require corrections for older versions of Android.
-    // $(BRAND)/$(PRODUCT)/$(DEVICE):$(VERSION.RELEASE)/$(ID)/
-    //    $(VERSION.INCREMENTAL):$(TYPE)/$(TAGS)
+    // $(BRAND)/$(PRODUCT)/$(DEVICE):$(VERSION.RELEASE)/$(BUILD.ID)/
+    //    $(BUILD.NUMBER):$(TYPE)/$(TAGS)
 
     // Simple regex to verify the fingerprint matches expected formatting. Doesn't verify contents,
     // just format.
-    if (!oldFingerprint.matches(".+/.+/.+:.+/.+/.+:.+/.+")) {
+    Pattern fpPattern = Pattern.compile("\\w+/\\w+/\\w+:\\w+/\\w+/(\\w+):(\\w+/\\w+)");
+    Matcher fpMatcher = fpPattern.matcher(oldFingerprint);
+
+    if(!fpMatcher.matches()) {
       throw new TargetSetupError("Build fingerprint does not match CDD pattern!");
     }
 
-    int delimAfterIncremental = oldFingerprint.lastIndexOf(':');
-    String unmodifiedSection = oldFingerprint.substring(0, delimAfterIncremental);
-
-    String newFingerprint = unmodifiedSection + ":user/release-keys";
-
+    String newFp = oldFingerprint;
+    if (!isEmptyProperty(newBuildNumber)) {
+      newFp = oldFingerprint.replace(fpMatcher.group(1), newBuildNumber);
+    }
+    // replace 'TYPE' and 'TAGS'
+    newFp = newFp.replace(fpMatcher.group(2), "user/release-keys");
     String logMsg =
-        "Overriding build fingerprint to: " + newFingerprint + ", was " + oldFingerprint;
+        "Overriding build fingerprint to: " + newFp + ", was " + oldFingerprint;
     CLog.logAndDisplay(LogLevel.INFO, logMsg);
-    return newFingerprint;
+    return newFp;
   }
+
+  @Option(
+      name = "override-build-number",
+      description = "Build Number to use when generating the STS report"
+  )
+  private String mBuildNumberOverride = null;
 
   /** {@inheritDoc} */
   @Override
@@ -105,7 +119,7 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
     for (Entry<String, String> entry : BUILD_KEYS.entrySet()) {
       String propertyValue = device.getProperty(entry.getValue());
       if (entry.getKey() == FINGERPRINT_KEY) {
-        propertyValue = overrideBuildFingerprint(propertyValue);
+        propertyValue = overrideBuildFingerprint(propertyValue, mBuildNumberOverride);
       }
       buildInfo.addBuildAttribute(entry.getKey(), ArrayUtil.join(",", propertyValue));
     }

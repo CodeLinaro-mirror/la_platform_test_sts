@@ -138,13 +138,9 @@ public class Poc16_10 extends SecurityTestCase {
      */
     @RootPermissionTest
     public void testPocCVE_2016_6682() throws Exception {
-        enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/msm_aac_in")) {
             enableAdbRoot(getDevice());
-            AdbUtils.runCommandLine("logcat -c" , getDevice());
-            AdbUtils.runPoc("CVE-2016-6682", getDevice(), 60);
-            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertMatches("[\\s\\n\\S]*CVE-2016-6682 stack info: 0x0[\\s\\n\\S]*", logcat);
+            assertFalse(AdbUtils.runPocCheckExitCode("CVE-2016-6682", getDevice(), 30));
         }
     }
 

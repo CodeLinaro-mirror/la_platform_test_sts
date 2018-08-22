@@ -41,4 +41,21 @@ public class Poc16_06 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-2489", getDevice(), 60);
         }
     }
+
+    /**
+     *  26876409
+     */
+    @RootPermissionTest(minPatchLevel = "2016-06")
+    public void testPocCVE_2016_2066() throws Exception {
+        if(containsDriver(getDevice(),"/dev/msm_hweffects")){
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("dmesg -c" ,getDevice());
+            AdbUtils.runPoc("CVE-2016-2066", getDevice(), 60);
+            String result = AdbUtils.runCommandLine("dmesg", getDevice());
+
+            // relying on dmesg output since we don't have any other signal or error code
+            // to distinguish pass/fail scenarios
+            assertMatches("[\\s\\n\\S]*out of boundary[\\s\\n\\S]*",result);
+        }
+    }
 }

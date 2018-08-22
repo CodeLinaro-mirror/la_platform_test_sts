@@ -50,7 +50,7 @@ public class Poc17_08 extends SecurityTestCase {
     @RootPermissionTest
     public void testPocBug_36266767() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runPoc("Bug-36266767", getDevice(), 60);
+        AdbUtils.runPoc("Bug-36266767", getDevice(), 300);
     }
 
     /**

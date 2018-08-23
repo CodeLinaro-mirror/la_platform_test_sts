@@ -77,8 +77,6 @@ public class SecurityTestCase extends DeviceTestCase {
     public void setUp() throws Exception {
         super.setUp();
 
-        // Force a reconnect to make sure nothing is lingering from previous tests.
-        getDevice().executeAdbCommand("reconnect");
         String uptime = getDevice().executeShellCommand("cat /proc/uptime");
         kernelStartTime = System.currentTimeMillis()/1000 -
             Integer.parseInt(uptime.substring(0, uptime.indexOf('.')));

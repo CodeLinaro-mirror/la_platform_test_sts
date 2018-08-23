@@ -24,7 +24,8 @@
 #include "local_poc.h"
 #include <unistd.h>
 #include <stdio.h>
-#include <time.h>
+#include "../includes/common.h"
+
 
 struct ipa_ioc_query_intf_tx_props_2 {
   char name[IPA_RESOURCE_NAME_MAX];
@@ -34,7 +35,7 @@ struct ipa_ioc_query_intf_tx_props_2 {
 
 int main(void) {
 
-  time_t deadline = time(NULL) + 300;
+  time_t test_started = start_timer();
   int fd = open("/dev/ipa", O_RDWR);
 
   struct ipa_ioc_query_intf query_intf;
@@ -49,7 +50,7 @@ int main(void) {
 
   ioctl(fd, IPA_IOC_QUERY_INTF_TX_PROPS, &tx_props_2);
 
-  while (time(NULL) < deadline) {
+  while (is_timer_expired(test_started)) {
     ipa_ioc_query_intf_tx_props tx_props;
     memset(&tx_props, 0, sizeof(tx_props));
     strlcpy(&(tx_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);

@@ -37,6 +37,7 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSuInPath" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.CertBlacklistTest#testBlacklistedIntermediateFallback" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ConscryptIntermediateVerificationTest#testIntermediateVerification" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.KernelSettingsTest#testNoConfigGz" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testAvoidCrossSigned" />
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.X509CertChainBuildingTest#testBasicChain" />

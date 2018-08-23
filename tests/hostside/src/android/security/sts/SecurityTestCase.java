@@ -73,8 +73,6 @@ public class SecurityTestCase implements IDeviceTest {
   /** Waits for device to be online, marks the most recent boottime of the device */
   @Before
   public void setUp() throws Exception {
-    // Force a reconnect to make sure nothing is lingering from previous tests.
-    getDevice().executeAdbCommand("reconnect");
     updateKernelStartTime();
     // TODO:(badash@): Watch for other things to track.
     //     Specifically time when app framework starts

@@ -17,9 +17,6 @@
 
     <option name="compatibility:plan" value="sts-preconditions" />
 
-    <!-- Add special recovery handler for offline devices -->
-    <device_recovery class="com.android.tradefed.device.OfflineRecovery" />
-
     <!-- Include and override device properties for APFE reporting -->
     <target_preparer class="com.android.tradefed.targetprep.StsDeviceInfoCollector" />
 

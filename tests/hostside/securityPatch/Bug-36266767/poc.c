@@ -30,6 +30,7 @@
 #include <fcntl.h>
 #include <sched.h>
 #include <signal.h>
+#include "../includes/common.h"
 
 #define THREAD_NUM    2
 
@@ -39,14 +40,14 @@ int fd;
 struct itimerspec new_value;
 struct ioctl_args {
   void* no_use;
-  time_t deadline;
+  time_t test_started;
 };
 
 void* child_ioctl_0(void* arg_struct);
 void* child_ioctl_0(void* arg_struct)
 {
   struct ioctl_args *args = arg_struct;
-  while(time(NULL) < args->deadline){
+  while (is_timer_expired(args->test_started)) {
     timerfd_settime(fd, 0x3, &new_value, NULL);
     timerfd_settime(fd, 0x0, &new_value, NULL);
   }
@@ -58,7 +59,7 @@ int main(void)
   int i;
   struct ioctl_args args;
   args.no_use = NULL;
-  args.deadline = time(NULL)+300;
+  args.test_started = start_timer();
   new_value.it_value.tv_sec = 0;
   new_value.it_value.tv_nsec = 0;
   new_value.it_interval.tv_sec = 0;
@@ -70,7 +71,7 @@ int main(void)
     thread_ret[i] = pthread_create(thread_id + i, NULL, child_ioctl_0, (void *)&args);
   }
 
-  while(time(NULL) < args.deadline) {
+  while (is_timer_expired(args.test_started)) {
     fd = timerfd_create(CLOCK_REALTIME, 0);
     usleep(5);
     close(fd);

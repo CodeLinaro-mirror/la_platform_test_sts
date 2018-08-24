@@ -71,7 +71,7 @@ public class Poc17_07 extends SecurityTestCase {
     public void testPocBug_34173755() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
-           AdbUtils.runPoc("Bug-34173755", getDevice(), 60);
+           AdbUtils.runPoc("Bug-34173755", getDevice(), 300);
         }
     }
 

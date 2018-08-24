@@ -59,7 +59,7 @@ public class Poc16_12 extends SecurityTestCase {
     public void testPocCVE_2016_8444() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev17")) {
-            AdbUtils.runPoc("CVE-2016-8444", getDevice(), 60);
+            AdbUtils.runPoc("CVE-2016-8444", getDevice(), 300);
         }
     }
 

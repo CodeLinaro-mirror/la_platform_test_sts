@@ -30,6 +30,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "../includes/common.h"
 
 #define ASHMEM_CACHE_CLEAN_RANGE _IO(__ASHMEMIOC, 12)
 #define ASHMEM_CACHE_FLUSH_RANGE _IO(__ASHMEMIOC, 11)
@@ -57,6 +58,8 @@ int main(void) {
   void *map_again;
   void *map_buf[100];
   pid_t pid;
+  time_t test_started = start_timer();
+
 
   for (i = 0; i < 10; i++) {
     map_buf[i] =
@@ -65,7 +68,7 @@ int main(void) {
     memset((char *)map_buf[i], 0x0, 4096 * 99);
   }
 
-  while (1) {
+  while (is_timer_expired(test_started)) {
     pthread_barrier_init(&barr, NULL, 2);
     thread_mmap_status = 0;
     thread_set_size_status = 0;
@@ -101,7 +104,9 @@ int main(void) {
 
     errno = 0;
     size = ioctl(fd, ASHMEM_GET_SIZE, 0);
-    if ((unsigned int)size == (unsigned int)OVERFLOW_SIZE && addr != MAP_FAILED) break;
+    if ((unsigned int)size == (unsigned int)OVERFLOW_SIZE && addr != MAP_FAILED) {
+      break;
+    }
   }
 
   map_again = mmap(NULL, ORI_SIZE, PROT_READ | PROT_WRITE,

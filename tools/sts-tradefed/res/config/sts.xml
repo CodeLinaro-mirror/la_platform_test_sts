@@ -15,7 +15,7 @@
 -->
 <configuration description="Run all STS tests">
 
-    <include name="everything" />
+    <include name="sts-common" />
     <include name="sts-known-failures" />
     <include name="exclude-future-security-bulletins" />
     <include name="sts-preconditions" />

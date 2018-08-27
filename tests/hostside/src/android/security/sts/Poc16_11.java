@@ -147,4 +147,19 @@ public class Poc16_11 extends SecurityTestCase {
             assertMatches("[\\s\\n\\S]*No Information Leak" +
                     "[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     *  b/30400942
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    public void testPocCVE_2016_6728() throws Exception {
+        if(containsDriver(getDevice(), "/dev/ion")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("logcat -c" , getDevice());
+            AdbUtils.runPoc("CVE-2016-6728", getDevice(), 60);
+            String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertMatchesMultiLine("failed to allocate ION memory - Errno 19",
+                           logcatOut);
+        }
+    }
 }

@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 
 @RootPermissionTest
 public class Poc17_05 extends SecurityTestCase {
@@ -59,12 +60,17 @@ public class Poc17_05 extends SecurityTestCase {
     @RootPermissionTest
     public void testPocCve_2017_0594() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.enableLibcMallocDebug("mediaserver", getDevice());
-        AdbUtils.runCommandLine("logcat -c" , getDevice());
-        AdbUtils.runPocNoOutput("CVE-2017-0594", getDevice(), 60);
-        String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatches("[\\s\\n\\S]*HAS A CORRUPTED REAR GUARD" +
-                         "[\\s\\n\\S]*", logcatOut);
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withLibcMallocDebug("mediaserver", "backtrace guard", getDevice())) {
+            if (mallocDebug == null) {
+                CLog.e("Could not restart the media server!");
+            } else {
+                AdbUtils.runCommandLine("logcat -c" , getDevice());
+                AdbUtils.runPocNoOutput("CVE-2017-0594", getDevice(), 60);
+                String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+                assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
+            }
+        }
      }
 
     /**

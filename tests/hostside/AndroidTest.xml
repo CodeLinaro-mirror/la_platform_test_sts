@@ -284,7 +284,7 @@
         <!-- Bulletin 2017-12 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-9716->/data/local/tmp/CVE-2017-9716" />
-        
+
         <!--__________________-->
         <!-- Bulletin 2017-12 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
@@ -307,6 +307,10 @@
         <!-- Bulletin 2018-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 
+        <!-- Bulletin 2018-04 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-8269->/data/local/tmp/CVE-2017-8269" />
+
         <!--__________________-->
         <!-- Bulletin 2018-05 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
@@ -318,7 +322,8 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 
         <option name="push" value="Bug-77486542->/data/local/tmp/Bug-77486542" />
-
+        
+        <!--__________________-->
         <!-- Bulletin 2018-07 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 

@@ -18,14 +18,14 @@
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME" /> Excludes whole package -->
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME.CLASS_NAME" /> Excludes whole class -->
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME.CLASS_NAME#TEST_NAME" /> Excludes individual test -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocBug_36492827" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_9702" />
     <!-- b/71648630 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocBug_34328139" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocCVE_2017_7370" />
     <!-- waiting to hear back from test team about inconsistent behavior-->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
 
     <!-- bad fix CVE-2017-10997 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocBug_33039685" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_10997" />
     <!-- awaiting ISE confirmation of bad fix b/28675151 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3858" />
     <!-- awaiting ISE confirmation of bad fix b/32831370 -->
@@ -34,7 +34,7 @@
     <!-- b/77147272 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8475" />
     <!-- b/77147272 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocBug_35139833" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_8261" />
     <!-- b/77147272, b/77323849 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
 
@@ -81,15 +81,15 @@
     <!-- b/72496166 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_6756" />
     <!-- b/72389035 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocBug_35644815" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocCVE-2017-0651" />
     <!-- b/72385705 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocBug_34624155" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_8260" />
     <!-- b/72385618 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocBug_33299365" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_8264" />
     <!-- b/72494589 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_02#testPocCVE_2016_8420" />
     <!-- b/72389036 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocBug_35216793" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocCVE_2017_0628" />
     <!-- b/72114461 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_08#testPocCVE_2014_9898" />
 
@@ -126,13 +126,13 @@
 
     <!-- Tests that don't clean up -->
     <!-- b/72385798 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocBug_34173755" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_8267" />
     <!-- b/72115759 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3894" />
     <!-- b/71909443 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3859" />
     <!-- b/72389153 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocBug_35047780" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocCVE_2017_8236_2" />
     <!-- b/71914335 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_08#testPocCVE_2016_2474" />
     <!-- b/72495635 -->

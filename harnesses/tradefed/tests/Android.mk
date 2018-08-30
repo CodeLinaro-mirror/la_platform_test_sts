@@ -17,7 +17,8 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE := sts-harness-tradefed-tests
 LOCAL_SRC_FILES := $(call all-java-files-under, src)
-LOCAL_JAVA_LIBRARIES := tradefed
+LOCAL_JAVA_LIBRARIES := tradefed sts-tradefed compatibility-host-util
+LOCAL_JAVA_RESOURCE_DIRS := res
 
-LOCAL_STATIC_JAVA_LIBRARIES += sts-harness-tradefed junit-host
+LOCAL_STATIC_JAVA_LIBRARIES += junit-host
 include $(BUILD_HOST_JAVA_LIBRARY)

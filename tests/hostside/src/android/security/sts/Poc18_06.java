@@ -29,7 +29,7 @@ public class Poc18_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_77486542() throws Exception {
+    public void testPocCVE_2018_9427() throws Exception {
         enableAdbRoot(getDevice());
         String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
         assertNotMatches("[\\s\\n\\S]*77486542[\\s\\n\\S]*", output);

@@ -18,7 +18,7 @@
     <option name="disable-strict-sharding" value="true" />
 
     <build_provider class="com.android.compatibility.common.tradefed.build.CompatibilityBuildProvider" />
-    <test class="com.android.compatibility.common.tradefed.testtype.retry.RetryFactoryTest" />
+    <test class="com.android.compatibility.common.tradefed.testtype.retry.StsRetryFactoryTest" />
 
     <logger class="com.android.tradefed.log.FileLogger">
         <option name="log-level-display" value="WARN" />

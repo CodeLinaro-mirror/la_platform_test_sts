@@ -19,9 +19,11 @@
 JAR_DIR=${ANDROID_HOST_OUT}/framework
 
 NEEDED_JARS="
-    junit-host\
-    tradefed\
-    sts-harness-tradefed-tests"
+    junit-host \
+    tradefed \
+    sts-tradefed \
+    sts-harness-tradefed-tests \
+    compatibility-host-util"
 
 checkFile() {
     if [ ! -f "$1" ]; then
@@ -40,4 +42,5 @@ build_jar_path() {
 
 build_jar_path "${JAR_DIR}"
 java -cp ${JAR_PATH} org.junit.runner.JUnitCore \
-  com.android.tradefed.targetprep.StsDeviceInfoCollectorTest
+  com.android.tradefed.targetprep.StsDeviceInfoCollectorTest \
+  com.android.compatibility.common.tradefed.util.StsRetryFilterHelperTest

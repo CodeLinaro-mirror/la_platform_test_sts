@@ -41,7 +41,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_34328139() throws Exception {
+    public void testPocCVE_2017_7370() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
             AdbUtils.runPocNoOutput("Bug-34328139", getDevice(), 60);
@@ -53,7 +53,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_33452365() throws Exception {
+    public void testPocCVE_2017_7368() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/pcmC0D16c")) {
             AdbUtils.runPoc("Bug-33452365", getDevice(), 60);
@@ -77,7 +77,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35047780() throws Exception {
+    public void testPocCVE_2017_8236_1() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
             AdbUtils.runPoc("Bug-35047780", getDevice(), 300);
@@ -101,7 +101,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35047217() throws Exception {
+    public void testPocCVE_2017_8236_2() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
           AdbUtils.runPoc("Bug-35047217", getDevice(), 300);
@@ -113,7 +113,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35644815() throws Exception {
+    public void testPocCVE_2017_0651() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/pids")) {
           assertFalse("VULNERABLE EXIT CODE FOUND", AdbUtils.runPocCheckExitCode("Bug-35644815",
@@ -126,7 +126,7 @@ public class Poc17_06 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_35216793() throws Exception {
+    public void testPocCVE_2017_0628() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
           AdbUtils.runPocNoOutput("Bug-35216793", getDevice(), 60);

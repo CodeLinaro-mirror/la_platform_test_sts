@@ -113,7 +113,7 @@ public class Poc17_04 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_32551280() throws Exception {
+    public void testPocCVE_2016_5346() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/adsp")) {
             String pocOut = AdbUtils.runPoc("Bug-32551280", getDevice(), 60);

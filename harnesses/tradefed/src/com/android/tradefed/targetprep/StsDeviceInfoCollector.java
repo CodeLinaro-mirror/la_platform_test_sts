@@ -87,7 +87,7 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
 
     // Simple regex to verify the fingerprint matches expected formatting. Doesn't verify contents,
     // just format.
-    Pattern fpPattern = Pattern.compile("\\w+/\\w+/\\w+:[\\.\\w]+/[-\\.\\w]+/(\\w+):(\\w+/[-\\w]+)");
+    Pattern fpPattern = Pattern.compile(".+/.+/.+:.+/.+/(.+):(.+/.+)");
     Matcher fpMatcher = fpPattern.matcher(oldFingerprint);
 
     if(!fpMatcher.matches()) {

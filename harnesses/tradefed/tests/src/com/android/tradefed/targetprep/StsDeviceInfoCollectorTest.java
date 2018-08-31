@@ -26,7 +26,7 @@ import org.junit.runners.JUnit4;
 public class StsDeviceInfoCollectorTest {
 
   private static final String BUILD_FP =
-      "brand/product/device:rel.ease/id-enti.fier/build_number:type/tag1-tag2";
+      "brand/product/device:rel.ease/id-enti.fier/build_number:type/tag1-tag2,tag3";
   private static final String DEFAULT_OVERRIDDEN_BUILD_FP =
       "brand/product/device:rel.ease/id-enti.fier/build_number:user/release-keys";
 

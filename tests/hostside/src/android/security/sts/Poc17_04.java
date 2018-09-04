@@ -218,4 +218,19 @@ public class Poc17_04 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         assertFalse(containsDriver(getDevice(), "/sys/devices/cpaccess/cpaccess0/cp_rw"));
     }
+
+    /**
+     * b/32475556
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    public void testPocCVE_2017_0585() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/system/lib64/libwifi-service.so") ||
+                containsDriver(getDevice(), "/system/lib/libwifi-service.so")) {
+            AdbUtils.runCommandLine("logcat -c", getDevice());
+            AdbUtils.runPoc("CVE-2017-0585", getDevice(), 60);
+            String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatchesMultiLine("SSID AAAAAAAAAAAAAAAAAAAAAAAAA", logcatOut);
+        }
+    }
 }

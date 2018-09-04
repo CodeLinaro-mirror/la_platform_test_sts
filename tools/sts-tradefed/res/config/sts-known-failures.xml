@@ -186,6 +186,6 @@
     <!--b/72334318 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_8251" />
     <!--b/71909578 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.security.cts.Poc16_06#testPocCVE_2016_2062" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.security.cts.Poc16_09#testPocCVE_2015_8839" />
 
 </configuration>

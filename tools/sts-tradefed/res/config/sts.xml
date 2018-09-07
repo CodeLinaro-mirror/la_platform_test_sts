@@ -30,7 +30,7 @@
          For compatibility with retry, we explicitly exclude CTS tests instead
          of including STS tests. -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases" />
-    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases" />
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <option name="property-name" value="ro.build.type" />

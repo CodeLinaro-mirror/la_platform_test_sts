@@ -79,7 +79,7 @@ public class Poc17_06 extends SecurityTestCase {
      *  b/35048450
      */
     @RootPermissionTest
-    public void testPocBug_35048450() throws Exception {
+    public void testPocCVE_2017_8236_3() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
           AdbUtils.runPoc("Bug-35048450", getDevice(), 300);

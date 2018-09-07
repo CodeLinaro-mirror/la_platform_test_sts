@@ -31,7 +31,7 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases" />
 
     <!-- Run CTS tests with @SecurityTest annotation. -->
-    <option name="compatibility:module-arg" value="CtsSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
+    <option name="compatibility:module-arg" value="CtsSecurityBulletinHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
     <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
 
     <!-- Also run tests with legacy CTS @SecurityTest annotation. -->

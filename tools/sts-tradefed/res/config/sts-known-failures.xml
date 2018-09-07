@@ -139,6 +139,12 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_08#testPocCVE_2016_2474" />
     <!-- b/72495635 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8412" />
+    <!-- b/72334313 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.security.cts.testPocCVE_2017_0770" />
+    <!-- b/72495598 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.security.cts.Poc16_12#testPocCVE_2016_8424" />
+    <!-- b/72461881 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityHostTestCases android.security.cts.Poc17_03#testPocCVE_2016_8479" />
 
     <!-- Flaky tests moved over from CTS -->
     <!-- b/74439929 -->

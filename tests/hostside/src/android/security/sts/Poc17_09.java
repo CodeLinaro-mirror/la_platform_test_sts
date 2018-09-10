@@ -101,7 +101,7 @@ public class Poc17_09 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testPocBug_37567102() throws Exception {
+    public void testPocCVE_2017_11040() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/devices/virtual/graphics/fb1/edid")){
           boolean out = AdbUtils.runPocCheckExitCode("Bug-37567102", getDevice(), 60);

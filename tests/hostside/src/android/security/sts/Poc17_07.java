@@ -46,7 +46,7 @@ public class Poc17_07 extends SecurityTestCase {
      *  b/36604779
      */
     @RootPermissionTest
-    public void testPocBug_36604779() throws Exception {
+    public void testPocCVE_2017_0675() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/port")) {
           AdbUtils.runCommandLine("cat /dev/port", getDevice());

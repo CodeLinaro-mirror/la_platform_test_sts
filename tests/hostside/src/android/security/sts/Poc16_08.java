@@ -107,4 +107,17 @@ public class Poc16_08 extends SecurityTestCase {
         AdbUtils.runCommandLine("setenforce 1" , getDevice());
         assertNotMatches("[\\s\\n\\S]*permission exposed to world[\\s\\n\\S]*", logcat);
     }
+
+    /**
+     *  b/28377352
+     */
+    @RootPermissionTest(minPatchLevel = "2016-08")
+    @Test
+    public void testPocCVE_2016_3842() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/kgsl-3d0")) {
+            // CVE - kernel crash due to kgsl-3d0 driver vulnerability
+            AdbUtils.runPocNoOutput("CVE-2016-3842", getDevice(), 300);
+        }
+    }
 }

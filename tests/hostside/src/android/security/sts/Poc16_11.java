@@ -141,11 +141,13 @@ public class Poc16_11 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2016_3906() throws Exception {
         enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(),"/d/msm_core/enable")){
             AdbUtils.runCommandLine("logcat -c", getDevice());
             AdbUtils.runPoc("CVE-2016-3906", getDevice(), 60);
             String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
             assertMatches("[\\s\\n\\S]*No Information Leak" +
                     "[\\s\\n\\S]*", logcat);
+        }
     }
 
     /**

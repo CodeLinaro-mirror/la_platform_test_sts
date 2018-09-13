@@ -37,4 +37,13 @@ public class Poc17_12 extends SecurityTestCase {
         String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(".*qbt1000.{0,50}failed to load.*", dmesg);
     }
+    /**
+     *  b/37240993
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_13167() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPoc("CVE-2017-13167", getDevice(), 300);
+    }
 }

@@ -28,20 +28,12 @@ public class Poc18_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     public void testPocBug_77238656() throws Exception {
-        final String PROPERTY_GET = "getprop libc.debug.malloc.options";
-        final String PROPERTY_SET = "setprop libc.debug.malloc.options ";
         enableAdbRoot(getDevice());
-        String oldProperty = AdbUtils.runCommandLine(PROPERTY_GET, getDevice());
-        AdbUtils.runCommandLine(PROPERTY_SET + "fill", getDevice());
-        AdbUtils.runCommandLine("logcat -c", getDevice());
-        boolean retCode = AdbUtils.runPocCheckExitCode("Bug-77238656", getDevice(), 30);
-        String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-        if ((oldProperty == null) || (oldProperty.isEmpty())) {
-            AdbUtils.runCommandLine(PROPERTY_SET + "\"\"", getDevice());
-        } else {
-            AdbUtils.runCommandLine(PROPERTY_SET + "\"" + oldProperty + "\"", getDevice());
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withProperty("libc.debug.malloc.options", "fill", getDevice())) {
+            boolean retCode = AdbUtils.runPocCheckExitCode("Bug-77238656", getDevice(), 30);
+            assertFalse("Metadata padding is not empty", retCode);
         }
-        assertFalse("Metadata padding is not empty", retCode);
     }
 
     /**

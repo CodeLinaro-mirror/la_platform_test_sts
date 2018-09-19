@@ -58,4 +58,16 @@ public class Poc16_06 extends SecurityTestCase {
             assertMatches("[\\s\\n\\S]*out of boundary[\\s\\n\\S]*",result);
         }
     }
+
+    /**
+     * b/27531992
+     */
+    @RootPermissionTest(minPatchLevel = "2016-06")
+    public void testPocCVE_2016_2469() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/snd/hwC0D10")) {
+            // device reboots in vulnerable build
+            AdbUtils.runPocNoOutput("CVE-2016-2469", getDevice(), 60);
+        }
+    }
 }

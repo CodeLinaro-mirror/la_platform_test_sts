@@ -36,7 +36,7 @@ if [ ! -z ${ANDROID_BUILD_TOP} ]; then
 fi;
 
 BUILD_TARGETS="
-    sts-harness-tradefed-tests"
+    sts-harness-tradefed-tests adb-utils-test"
 
 pushd ${STS_DIR}/../..
 make ${BUILD_TARGETS} -j32
@@ -53,5 +53,6 @@ echo "---- FRAMEWORK TESTS ---- "
 echo
 
 ${STS_DIR}/harnesses/tradefed/tests/run_tests.sh
+${STS_DIR}/tests/hostside/tests/run_tests.sh
 
 

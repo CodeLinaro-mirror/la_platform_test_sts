@@ -27,7 +27,7 @@ public class Poc18_07 extends SecurityTestCase {
      * b/77238656
      */
     @RootPermissionTest
-    public void testPocBug_77238656() throws Exception {
+    public void testPocCVE_2018_9420() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =
                 AdbUtils.withProperty("libc.debug.malloc.options", "fill", getDevice())) {

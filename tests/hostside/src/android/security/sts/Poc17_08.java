@@ -38,7 +38,7 @@ public class Poc17_08 extends SecurityTestCase {
                 "cat /proc/"+pid+"/status | grep CapEff", getDevice()));
             ps.nextLine();
             capEff.next();
-            int capabilities = capEff.nextInt(16);
+            long capabilities = capEff.nextInt(16);
             assertTrue(0 == (capabilities & (1 << 21)));
         }
     }

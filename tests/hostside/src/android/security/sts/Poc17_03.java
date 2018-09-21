@@ -252,8 +252,8 @@ public class Poc17_03 extends SecurityTestCase {
               Thread.sleep(1000); // Poc still doesn't hit immediately, wait to be sure
               String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
               assertNotMatchesMultiLine(
-                    ".*WARNING: at \\S+venus_hfi\\.c:[0-9]+ " +
-                      "venus_hfi_acquire_regulator.+Call trace:\n.*", dmesg);
+                    "WARNING: at \\S+venus_hfi\\.c:[0-9]{0,10}" +
+                      " venus_hfi_acquire_regulator", dmesg);
             }
         }
     }

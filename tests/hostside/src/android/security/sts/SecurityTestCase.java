@@ -35,10 +35,18 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Scanner;
 import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.util.Map;
+import java.util.HashMap;
+import com.android.ddmlib.Log;
 
 public class SecurityTestCase extends DeviceTestCase {
 
+    private static final String LOG_TAG = "SecurityTestCase";
+
     private long kernelStartTime;
+
+    private HostsideOomCatcher oomCatcher = new HostsideOomCatcher(this);
 
     /**
      * Waits for device to be online, marks the most recent boottime of the device
@@ -52,6 +60,8 @@ public class SecurityTestCase extends DeviceTestCase {
             Integer.parseInt(uptime.substring(0, uptime.indexOf('.')));
         //TODO:(badash@): Watch for other things to track.
         //     Specifically time when app framework starts
+
+        oomCatcher.start();
     }
 
     /**
@@ -112,6 +122,22 @@ public class SecurityTestCase extends DeviceTestCase {
 
         //TODO(badash@): add ability to catch runtime restart
         getDevice().executeAdbCommand("unroot");
+
+        if (oomCatcher.isOomDetected()) {
+            switch (oomCatcher.getOomBehavior()) {
+                case FAIL_AND_LOG:
+                    fail("The device ran out of memory.");
+                    return;
+                case PASS_AND_LOG:
+                    Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
+                    return;
+                case FAIL_NO_LOG:
+                    fail();
+                    return;
+            }
+        }
+
+        oomCatcher.stop(getDevice().getSerialNumber());
     }
 
     public void assertMatches(String pattern, String input) throws Exception {

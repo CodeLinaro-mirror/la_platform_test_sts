@@ -30,8 +30,14 @@ import org.junit.Before;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.util.Map;
+import java.util.HashMap;
+import com.android.ddmlib.Log;
 
 public class SecurityTestCase implements IDeviceTest {
+
+    private static final String LOG_TAG = "SecurityTestCase";
 
     private long kernelStartTime;
     // JUnit requires @AfterClass methods to be static, so this can't be an instance variable.
@@ -40,12 +46,16 @@ public class SecurityTestCase implements IDeviceTest {
     // post-test-class reboots.
     private static ThreadLocal<ITestDevice> sDevice = new ThreadLocal<ITestDevice>();
 
+    private HostsideOomCatcher oomCatcher = new HostsideOomCatcher(this);
+
   /** Waits for device to be online, marks the most recent boottime of the device */
   @Before
   public void setUp() throws Exception {
     updateKernelStartTime();
     // TODO:(badash@): Watch for other things to track.
     //     Specifically time when app framework starts
+
+    oomCatcher.start();
   }
 
   /**
@@ -79,6 +89,22 @@ public class SecurityTestCase implements IDeviceTest {
 
     // TODO(badash@): add ability to catch runtime restart
     getDevice().disableAdbRoot();
+
+    if (oomCatcher.isOomDetected()) {
+      switch (oomCatcher.getOomBehavior()) {
+        case FAIL_AND_LOG:
+          fail("The device ran out of memory.");
+          return;
+        case PASS_AND_LOG:
+          Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
+          return;
+        case FAIL_NO_LOG:
+          fail();
+          return;
+      }
+    }
+
+    oomCatcher.stop(getDevice().getSerialNumber());
   }
 
   /**

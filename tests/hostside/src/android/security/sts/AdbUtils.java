@@ -31,6 +31,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Optional;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 
@@ -90,45 +91,179 @@ public class AdbUtils {
     }
 
     /**
-     * Enables malloc debug on a given process.
+     * Gets the pid of a process in a way appropriate to the current branch.
      *
-     * @param processName the name of the process to run with libc malloc debug
-     * @param device the device to use
-     * @return true if enabling malloc debug succeeded
+     * @param processName the process who's pid will be fetched
+     * @param device the device to be ran on
+     * @return The pid of the given process if it exists or empty if it does not
      */
-    public static boolean enableLibcMallocDebug(String processName, ITestDevice device) throws Exception {
-        device.executeShellCommand("setprop libc.debug.malloc.program " + processName);
-        device.executeShellCommand("setprop libc.debug.malloc.options \"backtrace guard\"");
+    public static Optional<Integer> pidOf(String processName, ITestDevice device)
+        throws Exception {
         /**
-         * The pidof command is being avoided because it does not exist on versions before M, and
-         * it behaves differently between M and N.
-         * Also considered was the ps -AoPID,CMDLINE command, but ps does not support options on
-         * versions before O.
-         * The [^]] prefix is being used for the grep command to avoid the case where the output of
-         * ps includes the grep command itself.
+         * The pidof command is being avoided because it does not exist
+         * on versions before M, and it behaves differently between M
+         * and N.
+         * Also considered was the ps -AoPID,CMDLINE command, but ps
+         * does not support options on versions before O.
+         * The [^]] prefix is being used for the grep command to avoid
+         * the case where the output of ps includes the grep command
+         * itself.
          */
         String cmdOut = device.executeShellCommand("ps -A | grep '[^]]" + processName + "'");
+
         /**
-         * .hasNextInt() checks if the next token can be parsed as an integer, not if any remaining
-         * token is an integer.
+         * .hasNextInt() checks if the next token can be parsed as an
+         * integer, not if any remaining token is an integer.
          * Example command: $ ps | fgrep mediaserver
          * Out: media     269   1     77016  24416 binder_thr 00f35142ec S /system/bin/mediaserver
-         * The second field of the output is the PID, which is needed to restart the process.
+         * The second field of the output is the PID, which is needed to
+         * restart the process.
          */
         Scanner s = new Scanner(cmdOut).useDelimiter("\\D+");
-        if(!s.hasNextInt()) {
+        if (s.hasNextInt()) {
+            return Optional.of(s.nextInt());
+        } else {
             CLog.w("Could not find pid for process: " + processName);
-            return false;
+            return Optional.empty();
         }
+    }
 
-        String result = device.executeShellCommand("kill -9 " + s.nextInt());
-        if(!result.equals("")) {
-            CLog.w("Could not restart process: " + processName);
-            return false;
-        }
+    /**
+     * Restart a process at the beginning and end of a test
+     *
+     * @param process the name of the process to restart
+     * @param device the device to use
+     * @return An object that will restart the process again when it is closed
+     */
+    public static AutoCloseable withProcessRestart(String process, ITestDevice device)
+        throws Exception {
+      return new AutoCloseable() {
+          @Override
+          public void close() throws Exception {
+              if (!tryRestart()) {
+                  CLog.w("Failed to restart process after test run. This "
+                      + "may impact the performance of future runs (depending "
+                      + "on why it was restarted).");
+              }
+          }
 
-        TimeUnit.SECONDS.sleep(1);
-        return true;
+          public AutoCloseable init(String process, ITestDevice device) throws Exception {
+              this.process = process;
+              this.device = device;
+              if (tryRestart()) {
+                  return this;
+              }
+              else {
+                  throw new RuntimeException("Failed to restart process!");
+              }
+          }
+
+          protected boolean tryRestart() throws Exception {
+            Optional<Integer> pid = pidOf(process, device);
+            if (pid.isPresent()) {
+                String result = device.executeShellCommand("kill -9 " + pid.get().toString());
+                if (!result.isEmpty()) {
+                  CLog.w("Could not restart process: " + process);
+                  return false;
+                }
+
+                TimeUnit.SECONDS.sleep(1);
+                return true;
+            } else {
+                return false;
+            }
+          }
+
+          private String process;
+          private ITestDevice device;
+      }.init(process, device);
+    }
+
+    /**
+     * Set the value of a property until return is closed
+     *
+     * @param name the name of the property to set
+     * @param value the value that the property should be set to
+     * @param device the device to use
+     * @return If enabling malloc debug succeeded: an object that will disable
+     *         malloc debug when closed.  If enabling malloc debug did not
+     *         succeed: null.
+     **/
+    public static AutoCloseable withProperty(String name, String value, ITestDevice device)
+        throws Exception {
+        return new AutoCloseable() {
+            @Override
+            public void close() throws Exception {
+                setProperty(oldValue);
+            }
+
+            public AutoCloseable init(String name, String value,
+                    ITestDevice device) throws Exception {
+                this.name = name;
+                this.device = device;
+                this.oldValue = device.executeShellCommand("getprop " + quote(name)).trim();
+
+                setProperty(value);
+                return this;
+            }
+
+            private void setProperty(String value) throws Exception {
+                device.executeShellCommand("setprop " + quote(name) + " " + quote(value));
+            }
+
+            private String quote(String str) {
+                if (str == null) {
+                    return "\"\"";
+                }
+                else {
+                    return '"' + str + '"';
+                }
+            }
+
+            private String name;
+            private String oldValue;
+            private ITestDevice device;
+        }.init(name, value, device);
+    }
+
+    /**
+     * Enables malloc debug on a given process until the return is closed.
+     *
+     * @param processName the name of the process to run with libc malloc debug
+     * @param mallocDebugOption the desired value for libc.debug.malloc.options
+     * @param device the device to use
+     * @return If enabling malloc debug succeeded returns an object that will
+     *         disable malloc debug when closed. If enabling malloc debug did
+     *         not succeed returns null.
+     */
+    public static AutoCloseable withLibcMallocDebug(String processName,
+            String mallocDebugOption, ITestDevice device) throws Exception {
+        return new AutoCloseable() {
+            @Override
+            public void close() throws Exception {
+                propOptions.close();
+                propProgram.close();
+                procRestart.close();
+            }
+
+            public AutoCloseable init(String processName,
+                    String mallocDebugOption, ITestDevice device) throws Exception {
+                propProgram = withProperty("libc.debug.malloc.program", processName, device);
+                propOptions = withProperty("libc.debug.malloc.options", mallocDebugOption, device);
+
+                try {
+                    procRestart = withProcessRestart(processName, device);
+                } catch (RuntimeException re) {
+                    return null;
+                }
+
+                return this;
+            }
+
+            private AutoCloseable propProgram;
+            private AutoCloseable propOptions;
+            private AutoCloseable procRestart;
+        }.init(processName, mallocDebugOption, device);
     }
 
     /**

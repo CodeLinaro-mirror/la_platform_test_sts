@@ -224,6 +224,10 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-9690->/data/local/tmp/CVE-2017-9690" />
 
+        <!-- Bulletin 2017-12 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-0701->/data/local/tmp/CVE-2017-0701" />
+
         <!--__________________-->
         <!-- Bulletin 2018-03 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->

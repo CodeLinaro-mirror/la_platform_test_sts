@@ -116,7 +116,7 @@ public class Poc17_05 extends SecurityTestCase {
       public void testPocCVE_2016_10284() throws Exception {
          if(containsDriver(getDevice(), "/dev/graphics/fb1")) {
             enableAdbRoot(getDevice());
-            AdbUtils.runPocNoOutput("CVE-2016-10284", getDevice(), 60);
+            AdbUtils.runPocNoOutput("CVE-2016-10284", getDevice(), 150);
          }
      }
     /**

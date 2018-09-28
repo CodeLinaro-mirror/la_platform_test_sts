@@ -101,7 +101,7 @@ public class Poc17_07 extends SecurityTestCase {
      */
     @RootPermissionTest
     @Test
-    public void testCVE_2017_8260() throws Exception {
+    public void testPocCVE_2017_8260() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
            AdbUtils.runPocNoOutput("Bug-34624155", getDevice(), 60);

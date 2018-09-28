@@ -46,6 +46,7 @@
 #include <sys/utsname.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "../includes/common.h"
 
 #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
 typedef signed char s8;
@@ -255,15 +256,17 @@ static void *raceCondition(void *param);
 static void *normalfunc(void *param);
 
 static void *raceCondition(void *param) {
-  while (1) {
-    memset(&slave_info, 'A', sizeof(slave_info));
+  time_t test_started = start_timer();
+  while (is_timer_expired(test_started)) {
+    memset(&slave_info, 0x41, sizeof(slave_info));
     usleep(50);
   }
   return param;
 }
 
 static void *normalfunc(void *param) {
-  while (1) {
+  time_t test_started = start_timer();
+  while (is_timer_expired(test_started)) {
     struct sensor_init_cfg_data cfg;
     cfg.cfgtype = CFG_SINIT_PROBE;
 
@@ -286,32 +289,24 @@ static void *normalfunc(void *param) {
   return param;
 }
 
-int function1(void);
 int function1() {
-  char filename[32] = {0};
-  for (int i = 0; i < 32; i++) {
-    if (snprintf(filename, sizeof(filename), "/dev/v4l-subdev%d", i) < 0) {
-      exit(EXIT_FAILURE);
-    }
+  char filename[64] = "/dev/v4l-subdev12";
 
-    fd = open(filename, 2);
-    if (fd < 0) {
-      continue;
-    }
+  fd = open(filename, 2);
 
-    pthread_t raceConditionthread;
-    for (int j = 0; j < 1; j++) {
-      if (pthread_create(&raceConditionthread, NULL, raceCondition, NULL))
-        perror("raceConditionthread raceConditionthread()");
-    }
+  pthread_t raceConditionthread;
+  pthread_create(&raceConditionthread, NULL, raceCondition, NULL);
 
-    pthread_t normalthread;
-    for (int j = 0; j < 3; j++) {
-      if (pthread_create(&normalthread, NULL, normalfunc, NULL))
-        perror("normalfunc normalfunc()");
-    }
+  pthread_t normalthread[3];
+  for (int j = 0; j < 3; j++) {
+    pthread_create(&normalthread[j], NULL, normalfunc, NULL);
   }
+
+  for (int j = 0; j < 3; j++) {
+    pthread_join(normalthread[j], NULL);
+  }
+
   return 0;
 }
 
-int main(void) { return function1(); }
+int main() { return function1(); }

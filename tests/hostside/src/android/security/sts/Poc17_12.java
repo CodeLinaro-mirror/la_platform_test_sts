@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -36,5 +37,27 @@ public class Poc17_12 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2017-9716", getDevice(), 60);
         String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(".*qbt1000.{0,50}failed to load.*", dmesg);
+    }
+
+    /**
+     * b/36385715
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0701() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.pushResource("/CVE-2017-0701.bin", "/data/local/tmp/CVE-2017-0701.bin",
+                getDevice());
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withLibcMallocDebug("", "rear_guard", getDevice())) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug!");
+            } else {
+                AdbUtils.runCommandLine("logcat -c" , getDevice());
+                AdbUtils.runPocNoOutput("CVE-2017-0701", getDevice(), 30);
+                String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+                assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
+            }
+        }
     }
 }

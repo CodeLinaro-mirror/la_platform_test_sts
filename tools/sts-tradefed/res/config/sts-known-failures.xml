@@ -40,8 +40,6 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_08#testPocCVE_2014_9874" />
     <!-- b/72505241 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2016_6681" />
-    <!-- b/72508467 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_2454" />
 
     <!-- Test causes device instability, b/77236577 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0533" />
@@ -54,22 +52,14 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2015_8951" />
     <!-- b/72497746 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_6750" />
-    <!-- b/79775829 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_68953854" />
     <!-- b/72047557 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_3828" />
     <!-- b/72401026 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.EffectBundleTest#testPresetReverb_setParameter" />
 
     <!-- fix test skipping -->
-    <!-- b/72441323 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testBug_63045918" />
     <!-- b/72379138 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_37710346" />
-    <!-- b/72323203 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_65398821" />
-    <!-- b/72322787 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_13214" />
 
     <!-- Boot loop issue - b/111515968 -->
     <!-- b/72496166 -->
@@ -98,8 +88,6 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_11040" />
     <!-- b/72495640 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8474" />
-    <!-- b/110435401 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_110435401" />
     <!-- b/68664359 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_68664359" />
     <!-- b/72498251 -->
@@ -147,8 +135,6 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_08#testPocCVE_2017_0751" />
     <!--b/72334337 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_12146" />
-    <!--b/79773616 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_18155" />
     <!--b/72334318 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_8251" />
     <!--b/71909578 -->
@@ -157,8 +143,6 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_04#testPocCVE_2014_9922" />
     <!--b/72379250 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_08#testPocCVE_2017_0747" />
-    <!--b/72314491 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_02#testPocCVE_2017_13232" />
     <!--b/72385730 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_0710" />
     <!--b/72456874 -->

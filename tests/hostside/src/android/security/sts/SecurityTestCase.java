@@ -106,38 +106,41 @@ public class SecurityTestCase extends DeviceTestCase {
             getDevice().executeAdbCommand("reconnect");
             getDevice().waitForDeviceAvailable(30 * 1000);
         }
-        String uptime = getDevice().executeShellCommand("cat /proc/uptime");
-        if(uptime.indexOf(".") < 0) {
-            // Device likely has not finished rebooting, sleep and try again.
-            Thread.sleep(60000);
-            getDevice().waitForDeviceAvailable(120 * 1000);
-            uptime = getDevice().executeShellCommand("cat /proc/uptime");
-        }
-        assertTrue("Phone has had a hard reset",
-            (System.currentTimeMillis()/1000 -
-                Integer.parseInt(uptime.substring(0, uptime.indexOf('.')))
-                    - kernelStartTime < 2));
 
-        logAndTerminateTestProcesses();
-
-        //TODO(badash@): add ability to catch runtime restart
-        getDevice().executeAdbCommand("unroot");
-
-        if (oomCatcher.isOomDetected()) {
-            switch (oomCatcher.getOomBehavior()) {
-                case FAIL_AND_LOG:
-                    fail("The device ran out of memory.");
-                    return;
-                case PASS_AND_LOG:
-                    Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
-                    return;
-                case FAIL_NO_LOG:
-                    fail();
-                    return;
+        try {
+            String uptime = getDevice().executeShellCommand("cat /proc/uptime");
+            if(uptime.indexOf(".") < 0) {
+                // Device likely has not finished rebooting, sleep and try again.
+                Thread.sleep(60000);
+                getDevice().waitForDeviceAvailable(120 * 1000);
+                uptime = getDevice().executeShellCommand("cat /proc/uptime");
             }
-        }
+            assertTrue("Phone has had a hard reset",
+                (System.currentTimeMillis()/1000 -
+                    Integer.parseInt(uptime.substring(0, uptime.indexOf('.')))
+                        - kernelStartTime < 2));
 
-        oomCatcher.stop(getDevice().getSerialNumber());
+            logAndTerminateTestProcesses();
+
+            //TODO(badash@): add ability to catch runtime restart
+            getDevice().executeAdbCommand("unroot");
+
+            if (oomCatcher.isOomDetected()) {
+                switch (oomCatcher.getOomBehavior()) {
+                    case FAIL_AND_LOG:
+                        fail("The device ran out of memory.");
+                        return;
+                    case PASS_AND_LOG:
+                        Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
+                        return;
+                    case FAIL_NO_LOG:
+                        fail();
+                        return;
+                }
+            }
+        } finally {
+            oomCatcher.stop(getDevice().getSerialNumber());
+        }
     }
 
     public void assertMatches(String pattern, String input) throws Exception {

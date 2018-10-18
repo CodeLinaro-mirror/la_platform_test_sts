@@ -170,5 +170,9 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_07#testPocCVE_2017_8265" />
     <!-- b/72493337 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0457" />
+    <!-- b/72440646 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_64710074" />
+    <!-- b/72497703 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_6728" />
 
 </configuration>

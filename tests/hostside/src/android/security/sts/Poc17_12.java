@@ -28,20 +28,10 @@ public class Poc17_12 extends SecurityTestCase {
      * b/36385715
      */
     @RootPermissionTest
-    public void testPocCVE_2017_0701() throws Exception {
+    public void testPocCVE_2017_0675() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.pushResource("/CVE-2017-0701.bin", "/data/local/tmp/CVE-2017-0701.bin",
-                getDevice());
-        try (AutoCloseable mallocDebug =
-                AdbUtils.withLibcMallocDebug("", "rear_guard", getDevice())) {
-            if (mallocDebug == null) {
-                CLog.e("Could not enable malloc debug!");
-            } else {
-                AdbUtils.runCommandLine("logcat -c" , getDevice());
-                AdbUtils.runPocNoOutput("CVE-2017-0701", getDevice(), 30);
-                String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
-                assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
-            }
+        if(containsDriver(getDevice(), "/dev/port")) {
+          AdbUtils.runCommandLine("cat /dev/port", getDevice());
         }
     }
 }

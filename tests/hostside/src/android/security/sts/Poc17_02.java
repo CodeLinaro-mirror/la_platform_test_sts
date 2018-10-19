@@ -104,16 +104,6 @@ public class Poc17_02 extends SecurityTestCase {
         TimeUnit.SECONDS.sleep(50);
     }
     /**
-     *  b/31796345
-     */
-    @RootPermissionTest
-    public void testPocCVE_2017_0451() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/voice_svc")) {
-            AdbUtils.runPoc("CVE-2017-0451", getDevice(), 60);
-        }
-    }
-    /*
      *  b/32919560
      */
     @RootPermissionTest
@@ -156,7 +146,15 @@ public class Poc17_02 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8419", getDevice(), 60);
     }
+
+   /**
+     *  b/32636619
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0429() throws Exception {
+        if(containsDriver(getDevice(), "/dev/nvhost-as-gpu")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2017-0429", getDevice(), 60);
+        }
+    }
 }
-
-
-

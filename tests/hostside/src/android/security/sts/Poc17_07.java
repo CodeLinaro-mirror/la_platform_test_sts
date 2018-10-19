@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 
 @RootPermissionTest
 public class Poc17_07 extends SecurityTestCase {
@@ -39,17 +40,6 @@ public class Poc17_07 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/reg")) {
             AdbUtils.runPoc("Bug-33863407", getDevice(), 60);
-        }
-    }
-
-    /**
-     *  b/36604779
-     */
-    @RootPermissionTest
-    public void testPocCVE_2017_0675() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/port")) {
-          AdbUtils.runCommandLine("cat /dev/port", getDevice());
         }
     }
 
@@ -120,17 +110,6 @@ public class Poc17_07 extends SecurityTestCase {
     }
 
     /**
-     *  b/35139833
-     */
-    @RootPermissionTest
-    public void testPocCVE_2017_8261() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
-          AdbUtils.runPocNoOutput("Bug-35139833", getDevice(), 60);
-        }
-    }
-
-    /**
      *  b/35468048
      */
     @RootPermissionTest
@@ -173,6 +152,27 @@ public class Poc17_07 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/video33")) {
           AdbUtils.runPocNoOutput("CVE-2017-8265", getDevice(), 300);
+        }
+    }
+
+    /**
+     * b/36385715
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0701() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.pushResource("/CVE-2017-0701.bin", "/data/local/tmp/CVE-2017-0701.bin",
+                getDevice());
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withLibcMallocDebug("", "rear_guard", getDevice())) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug!");
+            } else {
+                AdbUtils.runCommandLine("logcat -c" , getDevice());
+                AdbUtils.runPocNoOutput("CVE-2017-0701", getDevice(), 30);
+                String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+                assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
+            }
         }
     }
  }

@@ -110,13 +110,13 @@ public class Poc17_06 extends SecurityTestCase {
     }
 
     /**
-     * b/35216793
+     *  b/31796345
      */
     @RootPermissionTest
-    public void testPocCVE_2017_0628() throws Exception {
+    public void testPocCVE_2017_0451() throws Exception {
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
-          AdbUtils.runPocNoOutput("Bug-35216793", getDevice(), 60);
+        if(containsDriver(getDevice(), "/dev/voice_svc")) {
+            AdbUtils.runPoc("CVE-2017-0451", getDevice(), 60);
         }
     }
 }

@@ -86,18 +86,6 @@ public class Poc17_04 extends SecurityTestCase {
     }
 
     /**
-     *  b/34276203
-     */
-    @RootPermissionTest
-    @Test
-    public void testPocCVE_2017_0564() throws Exception {
-        enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/dev/ion")) {
-            AdbUtils.runPocNoOutput("CVE-2017-0564", getDevice(), 60);
-        }
-    }
-
-    /**
      *  b/33649808
      */
     @RootPermissionTest

@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 
 @RootPermissionTest
 public class Poc17_07 extends SecurityTestCase {
@@ -34,5 +35,26 @@ public class Poc17_07 extends SecurityTestCase {
       // sleep to allow time for device to reboot.
       Thread.sleep(60000);
       }
+    }
+
+    /**
+     * b/36385715
+     */
+    @RootPermissionTest
+    public void testPocCVE_2017_0701() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.pushResource("/CVE-2017-0701.bin", "/data/local/tmp/CVE-2017-0701.bin",
+                getDevice());
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withLibcMallocDebug("", "rear_guard", getDevice())) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug!");
+            } else {
+                AdbUtils.runCommandLine("logcat -c" , getDevice());
+                AdbUtils.runPocNoOutput("CVE-2017-0701", getDevice(), 30);
+                String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+                assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
+            }
+        }
     }
  }

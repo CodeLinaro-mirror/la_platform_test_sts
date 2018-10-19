@@ -28,21 +28,6 @@ public class Poc16_08 extends SecurityTestCase {
     }
 
     /**
-     *  b/28751152
-     */
-    @RootPermissionTest
-    public void testPocCVE_2014_9874() throws Exception {
-        enableAdbRoot(getDevice());
-        if (containsDriver(getDevice(), "/dev/msm_aac_in")) {
-            AdbUtils.runCommandLine("logcat -c" ,getDevice());
-            AdbUtils.runPoc("CVE-2014-9874", getDevice(), 60);
-            String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertMatches("[\\s\\n\\S]*CVE-2014-9874 write error" +
-                        "[\\s\\n\\S]*", logcat);
-        }
-    }
-
-    /**
      *  b/28814690
      */
     @RootPermissionTest

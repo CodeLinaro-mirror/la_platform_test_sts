@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 
 @RootPermissionTest
 public class Poc17_07 extends SecurityTestCase {

@@ -62,26 +62,6 @@ public class Poc17_09 extends SecurityTestCase {
     }
 
     /**
-     * b/36492827
-     */
-    @RootPermissionTest
-    @Test
-    public void testPocCVE_2017_9702() throws Exception {
-     enableAdbRoot(getDevice());
-      if (containsDriver(getDevice(), "/dev/v4l-subdev*")) {
-        getDevice().executeShellCommand("rm /sys/fs/pstore/*");
-        AdbUtils.runPocNoOutput("Bug-36492827", getDevice(), 60);
-        boolean notAvailable = getDevice().waitForDeviceNotAvailable(120_000); // 2 minutes
-        if (!notAvailable) {
-          getDevice().nonBlockingReboot(); // NSI bug b/116507244 causes instability.
-        }
-        getDevice().waitForDeviceAvailable(120_000); // 2 minutes
-        updateKernelStartTime();
-        String ramoopsOut = getDevice().executeShellCommand("cat /sys/fs/pstore/console-ramoops");
-        assertNotMatchesMultiLine("Unable to handle kernel NULL pointer dereference", ramoopsOut);
-        getDevice().executeShellCommand("rm /sys/fs/pstore/*");
-      }
-    }
 
     /**
      * b/38340117

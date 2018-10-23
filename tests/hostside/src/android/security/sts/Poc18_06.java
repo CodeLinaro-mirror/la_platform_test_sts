@@ -25,14 +25,15 @@ import org.junit.runner.RunWith;
 public class Poc18_06 extends SecurityTestCase {
 
     /**
-     * b/77486542
+     *  b/34276203
      */
     @RootPermissionTest
     @Test
-    public void testPocCVE_2018_9427() throws Exception {
+    public void testPocCVE_2017_0564() throws Exception {
         enableAdbRoot(getDevice());
-        String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
-        assertNotMatches("[\\s\\n\\S]*77486542[\\s\\n\\S]*", output);
+        if(containsDriver(getDevice(), "/dev/ion")) {
+            AdbUtils.runPocNoOutput("CVE-2017-0564", getDevice(), 60);
+        }
     }
 
     /**

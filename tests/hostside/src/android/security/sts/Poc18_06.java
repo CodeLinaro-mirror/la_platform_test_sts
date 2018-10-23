@@ -25,17 +25,6 @@ import org.junit.runner.RunWith;
 public class Poc18_06 extends SecurityTestCase {
 
     /**
-     * b/77486542
-     */
-    @RootPermissionTest
-    @Test
-    public void testPocCVE_2018_9427() throws Exception {
-        enableAdbRoot(getDevice());
-        String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
-        assertNotMatches("[\\s\\n\\S]*77486542[\\s\\n\\S]*", output);
-    }
-
-    /**
      *  b/63144992
      */
     @RootPermissionTest
@@ -50,6 +39,18 @@ public class Poc18_06 extends SecurityTestCase {
           String output = AdbUtils.runCommandLine("logcat -d", getDevice());
           assertNotMatchesMultiLine(".*>>> /vendor/bin/hw/android.hardware.graphics.composer@.* " +
                                     "<<<[^\\n]*\\n[^\\n]*signal 11 \\(SIGSEGV\\).*", output);
+        }
+    }
+
+    /**
+     *  b/34276203
+     */
+    @RootPermissionTest
+    @Test
+    public void testPocCVE_2017_0564() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/ion")) {
+            AdbUtils.runPocNoOutput("CVE-2017-0564", getDevice(), 60);
         }
     }
 }

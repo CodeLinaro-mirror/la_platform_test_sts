@@ -168,4 +168,14 @@
     <!-- b/72497703 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_6728" />
 
+    <!-- November update -->
+    <!--b/72379250 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_08#testPocCVE_2017_0747" />
+    <!--b/72050154 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_08#testPocCVE_2015_8944" />
+    <!--b/72505194 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2016_6684" />
+    <!--b/72495630 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2017_0403" />
+
 </configuration>

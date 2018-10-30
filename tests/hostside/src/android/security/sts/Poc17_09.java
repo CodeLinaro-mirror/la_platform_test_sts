@@ -128,9 +128,6 @@ public class Poc17_09 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPoc("CVE-2017-8251", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-
-        // relying on dmesg output since we don't have any other signal or error code
-        // to distinguish pass/fail scenarios
-        assertMatches("[\\s\\n\\S]*invalid num_streams[\\s\\n\\S]*", dmesgOut);
+        assertNotMatchesMultiLine("fatal error, stop ispif immediately", dmesgOut);
     }
 }

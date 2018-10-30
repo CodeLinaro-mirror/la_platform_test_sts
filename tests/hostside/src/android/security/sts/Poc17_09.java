@@ -20,18 +20,15 @@ import android.platform.test.annotations.RootPermissionTest;
 
 @RootPermissionTest
 public class Poc17_09 extends SecurityTestCase {
-  /**
-   * b/62379525
-   */
-  @RootPermissionTest(minPatchLevel = "2017-09")
-  public void testPocCVE_2017_8251() throws Exception {
-      enableAdbRoot(getDevice());
-      AdbUtils.runCommandLine("dmesg -c" , getDevice());
-      AdbUtils.runPoc("CVE-2017-8251", getDevice(), 60);
-      String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-
-      // relying on dmesg output since we don't have any other signal or error code
-      // to distinguish pass/fail scenarios
-      assertMatches("[\\s\\n\\S]*invalid num_streams[\\s\\n\\S]*", dmesgOut);
-  }
+    /**
+     * b/62379525
+     */
+    @RootPermissionTest(minPatchLevel = "2017-09")
+    public void testPocCVE_2017_8251() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("dmesg -c" , getDevice());
+        AdbUtils.runPoc("CVE-2017-8251", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine("fatal error, stop ispif immediately", dmesgOut);
+    }
 }

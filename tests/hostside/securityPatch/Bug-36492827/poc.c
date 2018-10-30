@@ -255,7 +255,7 @@ int fd;
 
 static void *raceCondition(void *param) {
   time_t test_started = start_timer();
-  while (is_timer_expired(test_started)) {
+  while (timer_active(test_started)) {
     memset(&slave_info, 0x41, sizeof(slave_info));
     usleep(50);
   }
@@ -264,7 +264,7 @@ static void *raceCondition(void *param) {
 
 static void *normalfunc(void *param) {
   time_t test_started = start_timer();
-  while (is_timer_expired(test_started)) {
+  while (timer_active(test_started)) {
     struct sensor_init_cfg_data cfg;
     cfg.cfgtype = CFG_SINIT_PROBE;
 

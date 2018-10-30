@@ -69,7 +69,7 @@ int main() {
     memset((char *)map_buf[i], 0x0, 4096 * 99);
   }
 
-  while (is_timer_expired(test_started)) {
+  while (timer_active(test_started)) {
     pthread_barrier_init(&barr, NULL, 2);
     thread_mmap_status = 0;
     thread_set_size_status = 0;

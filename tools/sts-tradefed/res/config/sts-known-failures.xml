@@ -177,5 +177,13 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2016_6684" />
     <!--b/72495630 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2017_0403" />
+    <!--b/72510186 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.StagefrightTest#testStagefright_bug_24157524" />
+    <!--b/72507125 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.Poc16_07#testPocCVE_2016_3809" />
+    <!--b/72461901 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.AudioSecurityTest#testVisualizerCapture_CVE_2017_0396" />
+    <!--b/72496730 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8402" />
 
 </configuration>

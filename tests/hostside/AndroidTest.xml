@@ -24,6 +24,12 @@
         <option name="push" value="CVE-2016-8435->/data/local/tmp/CVE-2016-8435" />
         <option name="push" value="CVE-2016-9120->/data/local/tmp/CVE-2016-9120" />
 
+        <!-- Media Codec Tests -->
+        <!-- Please add tests for media codecs below to avoid merge conflict -->
+        <option name="push" value="testhevcdec_sts->/data/local/tmp/testhevcdec_sts" />
+        <option name="push" value="testavcdec_sts->/data/local/tmp/testavcdec_sts" />
+        <option name="push" value="testmpeg2dec_sts->/data/local/tmp/testmpeg2dec_sts" />
+
         <!-- Bulletin 2016-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2016-2411->/data/local/tmp/CVE-2016-2411" />

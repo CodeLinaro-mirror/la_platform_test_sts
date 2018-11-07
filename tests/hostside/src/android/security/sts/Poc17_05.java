@@ -23,7 +23,7 @@ public class Poc17_05 extends SecurityTestCase {
     /**
      *  b/32511682
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-05")
     public void testPocCVE_2017_0634() throws Exception {
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
             enableAdbRoot(getDevice());

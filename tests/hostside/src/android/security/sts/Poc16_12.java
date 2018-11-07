@@ -29,7 +29,7 @@ public class Poc16_12 extends SecurityTestCase {
     /*
      *  b/28799389
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_3865() throws Exception {
         enableAdbRoot(getDevice());
@@ -41,7 +41,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31253168
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2015_7872() throws Exception {
         enableAdbRoot(getDevice());
@@ -51,7 +51,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31095224
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6787() throws Exception {
         enableAdbRoot(getDevice());
@@ -61,7 +61,7 @@ public class Poc16_12 extends SecurityTestCase {
   /**
   * b/31494725
   */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-12")
   @Test
   public void testPocCVE_2016_8401() throws Exception {
     enableAdbRoot(getDevice());
@@ -75,7 +75,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31496950
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8404() throws Exception {
         enableAdbRoot(getDevice());
@@ -89,7 +89,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31495348
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8403() throws Exception {
         enableAdbRoot(getDevice());
@@ -103,7 +103,7 @@ public class Poc16_12 extends SecurityTestCase {
     /*
      *  b/31910462
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6777() throws Exception {
         enableAdbRoot(getDevice());
@@ -115,7 +115,7 @@ public class Poc16_12 extends SecurityTestCase {
     /*
      *  b/29464815
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6756() throws Exception {
         enableAdbRoot(getDevice());
@@ -125,7 +125,7 @@ public class Poc16_12 extends SecurityTestCase {
    /**
      *  b/31252384
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6791() throws Exception {
         enableAdbRoot(getDevice());
@@ -144,7 +144,7 @@ public class Poc16_12 extends SecurityTestCase {
     /*
      *  b/30740545
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6755() throws Exception {
         enableAdbRoot(getDevice());
@@ -156,7 +156,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31746399
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2014_9910() throws Exception {
         enableAdbRoot(getDevice());
@@ -166,7 +166,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31676542
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2014_9909() throws Exception {
         enableAdbRoot(getDevice());
@@ -176,7 +176,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31495687
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8409() throws Exception {
         enableAdbRoot(getDevice());
@@ -219,7 +219,7 @@ public class Poc16_12 extends SecurityTestCase {
     /**
      *  b/31496571
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8408() throws Exception {
         enableAdbRoot(getDevice());
@@ -234,7 +234,7 @@ public class Poc16_12 extends SecurityTestCase {
     /*
      * b/31495231
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8402() throws Exception {
         enableAdbRoot(getDevice());

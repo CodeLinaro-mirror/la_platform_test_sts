@@ -28,7 +28,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/33039685
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_10997() throws Exception {
         enableAdbRoot(getDevice());
@@ -40,7 +40,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/35676417
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_12146() throws Exception {
         enableAdbRoot(getDevice());
@@ -52,7 +52,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/35644812
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_0794() throws Exception {
         enableAdbRoot(getDevice());
@@ -66,7 +66,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/38340117
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_0779() throws Exception {
         enableAdbRoot(getDevice());
@@ -81,7 +81,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/62379475
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_9677() throws Exception {
         enableAdbRoot(getDevice());
@@ -93,7 +93,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/37901268
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_6214() throws Exception {
         enableAdbRoot(getDevice());
@@ -104,7 +104,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/37567102
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     @Test
     public void testPocCVE_2017_11040() throws Exception {
         enableAdbRoot(getDevice());

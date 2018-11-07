@@ -26,7 +26,7 @@ public class Poc18_07 extends SecurityTestCase {
     /**
      * b/77238656
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-07")
     public void testPocCVE_2018_9420() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =
@@ -39,7 +39,7 @@ public class Poc18_07 extends SecurityTestCase {
     /**
      * b/77237570
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-07")
     public void testPocCVE_2018_9421() throws Exception {
         enableAdbRoot(getDevice());
         boolean retCode = AdbUtils.runPocCheckExitCode("CVE-2018-9421", getDevice(), 30);

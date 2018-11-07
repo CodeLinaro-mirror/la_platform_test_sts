@@ -16,13 +16,12 @@
 
 package android.security.sts;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertFalse;
-
 import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import static org.junit.Assert.*;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_01 extends SecurityTestCase {
@@ -108,11 +107,10 @@ public class Poc17_01 extends SecurityTestCase {
 
             // Wait for the result
             Thread.sleep(1);
-            String result = AdbUtils.runCommandLine("cat /persist/calibration/xtalk", getDevice());
-            if(result.trim().equals("65")) {
-                assertTrue(true);
-            } else {
-                assertTrue(false);
+            String vulnerableFile = "/persist/calibration/xtalk";
+            if (containsDriver(getDevice(), vulnerableFile)) {
+                String result = AdbUtils.runCommandLine("cat " + vulnerableFile, getDevice());
+                assertEquals(result.trim(), "65");
             }
         }
     }

@@ -36,7 +36,7 @@ public class Poc16_11 extends SecurityTestCase {
    /**
      *  b/30149174
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2016_6753() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(),"/sys/fs/cgroup")) {
@@ -53,7 +53,7 @@ public class Poc16_11 extends SecurityTestCase {
    /**
      *  b/32636619
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2016_6745() throws Exception {
         if(containsDriver(getDevice(),
            "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0070/input/input0/imagesize")) {
@@ -65,7 +65,7 @@ public class Poc16_11 extends SecurityTestCase {
    /**
      *  b/30799828
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2016_6742() throws Exception {
         if(containsDriver(getDevice(),
            "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0020/imagesize")) {
@@ -77,7 +77,7 @@ public class Poc16_11 extends SecurityTestCase {
     /*
      *  b/30937462
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2016_6743() throws Exception {
         if(containsDriver(getDevice(),
            "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0020/imagesize") &&
@@ -168,7 +168,7 @@ public class Poc16_11 extends SecurityTestCase {
     /**
      *  b/28751152
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-11")
     public void testPocCVE_2014_9874() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/msm_aac_in")) {

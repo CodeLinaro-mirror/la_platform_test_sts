@@ -23,7 +23,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/29007611
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3771_1() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/emifreq/emifreq_debug"))
@@ -35,7 +35,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/29007611
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3771_2() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/emifreq/emifreq_state"))
@@ -47,7 +47,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/29008188
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3772() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/driver/isp_reg"))
@@ -59,7 +59,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/29008609
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3774() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/sysram"))
@@ -71,7 +71,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/28346752
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3770() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/driver/camio_reg"))
@@ -83,7 +83,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/29008363
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2017_3773() throws Exception {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/mtkfb_size"))
@@ -95,7 +95,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    *  b/28402196
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2016_3807() throws Exception {
     enableAdbRoot(getDevice());
     if (containsDriver(getDevice(), "/dev/spich")) {
@@ -106,7 +106,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    *  b/28085680
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2016_3797() throws Exception {
       enableAdbRoot(getDevice());
       AdbUtils.runPoc("CVE-2016-3797", getDevice(), 60);
@@ -115,7 +115,7 @@ public class Poc16_07 extends SecurityTestCase {
   /**
    * b/28172137
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2016-07")
   public void testPocCVE_2016_3768() throws Exception {
     enableAdbRoot(getDevice());
     AdbUtils.runPoc("CVE-2016-3768", getDevice(), 60);

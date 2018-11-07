@@ -25,7 +25,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/34126808
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8263() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
@@ -35,7 +35,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/33863407
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8266() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/reg")) {
@@ -46,7 +46,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/34973477
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_0705() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/proc/net/psched")) {
@@ -57,7 +57,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      * b/34173755
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8267() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
@@ -68,7 +68,7 @@ public class Poc17_07 extends SecurityTestCase {
      /**
      *  b/35950388
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8271() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/mdss_rotator")) {
@@ -79,7 +79,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/34624155
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8260() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -90,7 +90,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/33299365
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8264() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
@@ -101,7 +101,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/35950805
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8272() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb2")) {
@@ -112,7 +112,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/35468048
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_0709() throws Exception {
         enableAdbRoot(getDevice());
         String pocOut = AdbUtils.runPoc("Bug-35468048", getDevice(), 60);
@@ -123,7 +123,7 @@ public class Poc17_07 extends SecurityTestCase {
    /**
      *  b/72325758
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_0326() throws Exception {
       if(containsDriver(getDevice(), "/sys/devices/platform/host1x/tegradc.0/enable")
         && containsDriver(getDevice(), "/sys/kernel/debug/tegra_dsi/read_panel")){
@@ -138,7 +138,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      *  b/35805460
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_5970() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-5970", getDevice(), 90);
@@ -147,7 +147,7 @@ public class Poc17_07 extends SecurityTestCase {
     /*
      *  b/32341313
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_8265() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/video33")) {
@@ -158,7 +158,7 @@ public class Poc17_07 extends SecurityTestCase {
     /**
      * b/36385715
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_0701() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.pushResource("/CVE-2017-0701.bin", "/data/local/tmp/CVE-2017-0701.bin",

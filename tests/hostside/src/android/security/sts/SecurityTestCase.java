@@ -99,6 +99,8 @@ public class SecurityTestCase extends DeviceTestCase {
      */
     @Override
     public void tearDown() throws Exception {
+        oomCatcher.stop(getDevice().getSerialNumber());
+
         try {
             getDevice().waitForDeviceAvailable(90 * 1000);
         } catch (DeviceNotAvailableException e) {
@@ -106,6 +108,7 @@ public class SecurityTestCase extends DeviceTestCase {
             getDevice().executeAdbCommand("reconnect");
             getDevice().waitForDeviceAvailable(30 * 1000);
         }
+
         String uptime = getDevice().executeShellCommand("cat /proc/uptime");
         if(uptime.indexOf(".") < 0) {
             // Device likely has not finished rebooting, sleep and try again.
@@ -136,8 +139,6 @@ public class SecurityTestCase extends DeviceTestCase {
                     return;
             }
         }
-
-        oomCatcher.stop(getDevice().getSerialNumber());
     }
 
     public void assertMatches(String pattern, String input) throws Exception {

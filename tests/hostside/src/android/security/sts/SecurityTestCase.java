@@ -64,6 +64,8 @@ public class SecurityTestCase implements IDeviceTest {
    */
   @After
   public void tearDown() throws Exception {
+    oomCatcher.stop(getDevice().getSerialNumber());
+
     try {
       getDevice().waitForDeviceAvailable(90 * 1000);
     } catch (DeviceNotAvailableException e) {
@@ -93,8 +95,6 @@ public class SecurityTestCase implements IDeviceTest {
           return;
       }
     }
-
-    oomCatcher.stop(getDevice().getSerialNumber());
   }
 
 

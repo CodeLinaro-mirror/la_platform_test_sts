@@ -29,22 +29,12 @@ public class Poc18_08 extends SecurityTestCase {
     /**
      *  b/35139833
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-08")
     @Test
     public void testPocCVE_2017_8261() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev*")) {
           AdbUtils.runPocNoOutput("Bug-35139833", getDevice(), 60);
         }
-    }
-
-    /**
-     * b/79376389
-     */
-    @RootPermissionTest
-    @Test
-    public void testPocBug_79376389() throws Exception {
-        enableAdbRoot(getDevice());
-        assertFalse(AdbUtils.runPocCheckExitCode("Bug-79376389", getDevice(), 30));
     }
 }

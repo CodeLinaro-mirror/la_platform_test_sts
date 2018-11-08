@@ -28,7 +28,7 @@ public class Poc18_07 extends SecurityTestCase {
     /**
      * b/77238656
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-07")
     @Test
     public void testPocCVE_2018_9420() throws Exception {
         enableAdbRoot(getDevice());
@@ -42,7 +42,7 @@ public class Poc18_07 extends SecurityTestCase {
     /**
      * b/77237570
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-07")
     @Test
     public void testPocCVE_2018_9421() throws Exception {
         enableAdbRoot(getDevice());

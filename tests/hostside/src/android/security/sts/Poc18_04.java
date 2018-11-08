@@ -23,7 +23,7 @@ public class Poc18_04 extends SecurityTestCase {
     /**
      * b/33967002
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-04")
     public void testPocCVE_2017_8269() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());

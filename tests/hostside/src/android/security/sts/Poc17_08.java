@@ -30,7 +30,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/35258962
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_9678() throws Exception {
         enableAdbRoot(getDevice());
@@ -42,7 +42,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/35764241
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_9680() throws Exception {
         enableAdbRoot(getDevice());
@@ -54,7 +54,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/36266767
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_10661() throws Exception {
         enableAdbRoot(getDevice());
@@ -64,7 +64,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/36591162
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_0751() throws Exception {
         enableAdbRoot(getDevice());
@@ -76,7 +76,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/35764875
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_0748() throws Exception {
       enableAdbRoot(getDevice());
@@ -91,7 +91,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      *  b/35644510
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_9679() throws Exception {
         enableAdbRoot(getDevice());
@@ -110,7 +110,7 @@ public class Poc17_08 extends SecurityTestCase {
      *  drivers/staging/qcacld-2.0/CORE/HDD/src/wlan_hdd_cfg80211.c:
      *  "hddLog(VOS_TRACE_LEVEL_ERROR, FL("attr mac address failed"));"
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_9694() throws Exception {
         enableAdbRoot(getDevice());
@@ -125,7 +125,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      * b/32524214
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
     public void testPocCVE_2017_0747() throws Exception {
         enableAdbRoot(getDevice());

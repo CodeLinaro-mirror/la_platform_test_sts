@@ -47,7 +47,7 @@ int main() {
 
   ioctl(fd, IPA_IOC_QUERY_INTF_EXT_PROPS, &ext_props_2);
 
-  while (is_timer_expired(test_started)) {
+  while (timer_active(test_started)) {
     ipa_ioc_query_intf_ext_props ext_props;
     memset(&ext_props, 0, sizeof(ext_props));
     strlcpy(&(ext_props.name[0]), "rmnet_data0", IPA_RESOURCE_NAME_MAX);

@@ -64,6 +64,8 @@ public class SecurityTestCase implements IDeviceTest {
    */
   @After
   public void tearDown() throws Exception {
+    oomCatcher.stop(getDevice().getSerialNumber());
+
     try {
       getDevice().waitForDeviceAvailable(90 * 1000);
     } catch (DeviceNotAvailableException e) {
@@ -71,6 +73,7 @@ public class SecurityTestCase implements IDeviceTest {
       getDevice().executeAdbCommand("reconnect");
       getDevice().waitForDeviceAvailable(30 * 1000);
     }
+
     String uptime = getDevice().executeShellCommand("cat /proc/uptime");
     if (uptime.indexOf(".") < 0) {
       // Device likely has not finished rebooting, sleep and try again.
@@ -103,8 +106,6 @@ public class SecurityTestCase implements IDeviceTest {
           return;
       }
     }
-
-    oomCatcher.stop(getDevice().getSerialNumber());
   }
 
   /**

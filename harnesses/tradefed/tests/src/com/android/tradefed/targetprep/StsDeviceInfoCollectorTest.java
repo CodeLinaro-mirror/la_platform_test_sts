@@ -26,9 +26,9 @@ import org.junit.runners.JUnit4;
 public class StsDeviceInfoCollectorTest {
 
   private static final String BUILD_FP =
-      "brand/product/device:rel.ease/id-enti.fier/build_number:type/tag1-tag2,tag3";
+      "brand/product/device:rel.ease/main-id-enti.fier/id-enti.fier:type/tag1-tag2,tag3";
   private static final String DEFAULT_OVERRIDDEN_BUILD_FP =
-      "brand/product/device:rel.ease/id-enti.fier/build_number:user/release-keys";
+      "brand/product/device:rel.ease/main-id-enti.fier/id-enti.fier:user/release-keys";
 
   @Test
   public void testEmptyFingerprint() throws Exception {
@@ -67,7 +67,7 @@ public class StsDeviceInfoCollectorTest {
     String overrideFingerprint =
         StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "new_build_number");
     Assert.assertEquals(
-        "brand/product/device:rel.ease/id-enti.fier/new_build_number:user/release-keys",
+        "brand/product/device:rel.ease/main-id-enti.fier/new_build_number:user/release-keys",
         overrideFingerprint);
   }
 

@@ -96,7 +96,8 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
 
     String newFp = oldFingerprint;
     if (!isEmptyProperty(newBuildNumber)) {
-      newFp = oldFingerprint.replace(fpMatcher.group(1), newBuildNumber);
+      newFp = oldFingerprint.substring(0, fpMatcher.start(1)) + newBuildNumber
+          + oldFingerprint.substring(fpMatcher.end(1));
     }
     // replace 'TYPE' and 'TAGS'
     newFp = newFp.replace(fpMatcher.group(2), "user/release-keys");

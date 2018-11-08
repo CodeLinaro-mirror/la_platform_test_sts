@@ -47,7 +47,7 @@ void* child_ioctl_0(void* arg_struct);
 void* child_ioctl_0(void* arg_struct)
 {
   struct ioctl_args *args = arg_struct;
-  while (is_timer_expired(args->test_started)) {
+  while (timer_active(args->test_started)) {
     timerfd_settime(fd, 0x3, &new_value, NULL);
     timerfd_settime(fd, 0x0, &new_value, NULL);
   }
@@ -71,7 +71,7 @@ int main(void)
     thread_ret[i] = pthread_create(thread_id + i, NULL, child_ioctl_0, (void *)&args);
   }
 
-  while (is_timer_expired(args.test_started)) {
+  while (timer_active(args.test_started)) {
     fd = timerfd_create(CLOCK_REALTIME, 0);
     usleep(5);
     close(fd);

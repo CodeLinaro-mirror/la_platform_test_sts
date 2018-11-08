@@ -78,7 +78,7 @@ public class HostsideOomCatcher {
     /**
      * Utility to get the device memory total by reading /proc/meminfo and returning MemTotal
      */
-    private static long getMemTotal(ITestDevice device) throws Exception {
+    private static long getMemTotal(ITestDevice device) throws DeviceNotAvailableException {
         String memInfo = device.executeShellCommand("cat /proc/meminfo");
         Pattern pattern = Pattern.compile("MemTotal:\\s*(.*?)\\s*[kK][bB]");
         Matcher matcher = pattern.matcher(memInfo);
@@ -127,7 +127,7 @@ public class HostsideOomCatcher {
             oomCatcher = new BackgroundDeviceAction(
                     "logcat -c && logcat OomCatcher:V *:S",
                     "Oom Catcher background thread",
-                    getDevice(), new OomReceiver(), 0);
+                    getDevice(), new OomReceiver(getDevice()), 0);
 
             oomCatchers.put(getDevice().getSerialNumber(), new WeakReference<>(oomCatcher));
             oomCatcher.start();
@@ -191,8 +191,14 @@ public class HostsideOomCatcher {
      */
     class OomReceiver extends MultiLineReceiver {
 
+        private ITestDevice device = null;
         private boolean isCancelled = false;
 
+        public OomReceiver(ITestDevice device) {
+            this.device = device;
+        }
+
+        @Override
         public void processNewLines(String[] lines) {
             for (String line : lines) {
                 if (Pattern.matches(".*Low memory.*", line)) {
@@ -205,8 +211,8 @@ public class HostsideOomCatcher {
                     }
                     try {
 
-                        getDevice().nonBlockingReboot();
-                        getDevice().waitForDeviceOnline(60 * 2 * 1000); // 2 minutes
+                        device.nonBlockingReboot();
+                        device.waitForDeviceOnline(60 * 2 * 1000); // 2 minutes
                         context.updateKernelStartTime();
                     } catch (Exception e) {
                         Log.e(LOG_TAG, e.toString());

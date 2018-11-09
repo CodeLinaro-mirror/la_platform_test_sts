@@ -28,11 +28,21 @@ public class Poc18_09 extends SecurityTestCase {
     /**
      * b/77486542
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-09")
     @Test
     public void testPocCVE_2018_9427() throws Exception {
         enableAdbRoot(getDevice());
         String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
         assertNotMatches("[\\s\\n\\S]*77486542[\\s\\n\\S]*", output);
+    }
+
+    /**
+     * b/79376389
+     */
+    @RootPermissionTest(minPatchLevel = "2018-09")
+    @Test
+    public void testPocCVE_2018_9411 () throws Exception {
+        enableAdbRoot(getDevice());
+        assertFalse(AdbUtils.runPocCheckExitCode("Bug-79376389", getDevice(), 30));
     }
 }

@@ -28,7 +28,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33544431
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0576() throws Exception {
         enableAdbRoot(getDevice());
@@ -40,7 +40,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/34325986
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0580() throws Exception {
         enableAdbRoot(getDevice());
@@ -52,7 +52,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33353601
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0462() throws Exception {
         enableAdbRoot(getDevice());
@@ -64,7 +64,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33842951
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0577() throws Exception {
       enableAdbRoot(getDevice());
@@ -76,7 +76,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33966912
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2016_10231() throws Exception {
         enableAdbRoot(getDevice());
@@ -88,7 +88,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33649808
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0586() throws Exception {
         enableAdbRoot(getDevice());
@@ -100,7 +100,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/32551280
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2016_5346() throws Exception {
         enableAdbRoot(getDevice());
@@ -118,7 +118,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32591350
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCve_2017_0545() throws Exception {
         enableAdbRoot(getDevice());
@@ -138,7 +138,7 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
-      @RootPermissionTest
+      @RootPermissionTest(minPatchLevel = "2017-04")
       @Test
       public void testPocCVE_2017_6423_1() throws Exception {
           if(containsDriver(getDevice(), "/sys/kernel/debug/spmi/spmi-0")) {
@@ -158,7 +158,7 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_6423_2() throws Exception {
         if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
@@ -176,7 +176,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/32761463
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2014_9922() throws Exception {
       enableAdbRoot(getDevice());
@@ -192,7 +192,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32074353
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0584() throws Exception {
       enableAdbRoot(getDevice());
@@ -205,7 +205,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/34390017
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2016_10234() throws Exception {
         enableAdbRoot(getDevice());
@@ -217,7 +217,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33040280
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
     public void testPocCVE_2017_0325() throws Exception {
       enableAdbRoot(getDevice());

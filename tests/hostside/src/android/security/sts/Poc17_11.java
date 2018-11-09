@@ -22,7 +22,7 @@ import org.junit.runner.RunWith;
 public class Poc17_11 extends SecurityTestCase {
 
   /** b/34705430 */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2017-11")
   @Test
   public void testPocCVE_2017_6264() throws Exception {
     enableAdbRoot(getDevice());
@@ -32,7 +32,7 @@ public class Poc17_11 extends SecurityTestCase {
   }
 
   /** b/36575870 */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2017-11")
   @Test
   public void testPocCVE_2017_9690() throws Exception {
     enableAdbRoot(getDevice());
@@ -44,7 +44,7 @@ public class Poc17_11 extends SecurityTestCase {
   /**
    * b/36492827
    */
-  @RootPermissionTest
+  @RootPermissionTest(minPatchLevel = "2017-11")
   @Test
   public void testPocCVE_2017_9702() throws Exception {
    enableAdbRoot(getDevice());

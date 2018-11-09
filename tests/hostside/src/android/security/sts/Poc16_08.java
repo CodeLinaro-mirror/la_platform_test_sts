@@ -21,7 +21,7 @@ public class Poc16_08 extends SecurityTestCase {
     /**
      *  b/27424603
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-08")
     public void testPocCVE_2016_2474() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-2474", getDevice(), 60);
@@ -30,7 +30,7 @@ public class Poc16_08 extends SecurityTestCase {
     /**
      *  b/28814690
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-08")
     public void testPocCVE_2014_9898() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/usf1")) {

@@ -24,7 +24,7 @@ public class Poc17_04 extends SecurityTestCase {
    /**
      *  b/32831370
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_6423_1() throws Exception {
         if(containsDriver(getDevice(), "/sys/kernel/debug/spmi/spmi-0")) {
             enableAdbRoot(getDevice());
@@ -43,7 +43,7 @@ public class Poc17_04 extends SecurityTestCase {
    /**
      *  b/32831370
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_6423_2() throws Exception {
         if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
             enableAdbRoot(getDevice());
@@ -60,7 +60,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32761463
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2014_9922() throws Exception {
       enableAdbRoot(getDevice());
       AdbUtils.runCommandLine(

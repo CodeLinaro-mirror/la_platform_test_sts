@@ -25,7 +25,7 @@ public class Poc17_10 extends SecurityTestCase {
     /**
      * b/37093119
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-10")
     public void testPocCVE_2017_11048() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/graphics/fb*")) {
@@ -36,7 +36,7 @@ public class Poc17_10 extends SecurityTestCase {
     /**
      * b/62085265
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-10")
     public void testPocCVE_2017_11050() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/system/bin/pktlogconf")) {
@@ -49,7 +49,7 @@ public class Poc17_10 extends SecurityTestCase {
     /**
      * b/36817053
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-10")
     public void testPocCVE_2017_9717() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -64,7 +64,7 @@ public class Poc17_10 extends SecurityTestCase {
     /**
      * b/36730104
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-10")
     public void testPocCVE_2017_9715() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -79,7 +79,7 @@ public class Poc17_10 extends SecurityTestCase {
     /**
      * b/36817548
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-10")
     public void testPocCve_2017_0809() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =

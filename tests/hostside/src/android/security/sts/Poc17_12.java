@@ -27,7 +27,7 @@ public class Poc17_12 extends SecurityTestCase {
     /**
      * b/36385715
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-12")
     public void testPocCVE_2017_0675() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/port")) {

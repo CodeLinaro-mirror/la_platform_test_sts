@@ -25,7 +25,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33544431
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0576() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qce")) {
@@ -36,7 +36,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/34325986
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0580() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -47,7 +47,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33353601
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0462() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/seemplog")) {
@@ -58,7 +58,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33842951
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0577() throws Exception {
       enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -69,7 +69,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33966912
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2016_10231() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
@@ -80,7 +80,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33649808
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0586() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/controlC0")) {
@@ -91,7 +91,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/32551280
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2016_5346() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/adsp")) {
@@ -108,7 +108,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32591350
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCve_2017_0545() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =
@@ -127,7 +127,7 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
-      @RootPermissionTest
+      @RootPermissionTest(minPatchLevel = "2017-04")
       public void testPocCVE_2017_6423_1() throws Exception {
           if(containsDriver(getDevice(), "/sys/kernel/debug/spmi/spmi-0")) {
               enableAdbRoot(getDevice());
@@ -146,7 +146,7 @@ public class Poc17_04 extends SecurityTestCase {
      /**
        *  b/32831370
        */
-      @RootPermissionTest
+      @RootPermissionTest(minPatchLevel = "2017-04")
       public void testPocCVE_2017_6423_2() throws Exception {
           if(containsDriver(getDevice(), "/sys/kernel/debug/l2_indirect")) {
               enableAdbRoot(getDevice());
@@ -163,7 +163,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/32761463
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2014_9922() throws Exception {
       enableAdbRoot(getDevice());
       AdbUtils.runCommandLine(
@@ -178,7 +178,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      * b/32074353
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0584() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/proc/cld/athdiagpfs")){
@@ -190,7 +190,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/34390017
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2016_10234() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
@@ -201,7 +201,7 @@ public class Poc17_04 extends SecurityTestCase {
     /**
      *  b/33040280
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0325() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/hidraw0")) {

@@ -25,7 +25,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/33039685
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_10997() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/pci-msm/")) {
@@ -36,7 +36,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/35676417
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_12146() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/devices/soc/7544000.qcom,sps-dma/driver_override")) {
@@ -47,7 +47,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/35644812
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_0794() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/sg0")) {
@@ -60,7 +60,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/38340117
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_0779() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("logcat -c", getDevice());
@@ -74,7 +74,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/34621073
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCve_2017_0756() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =
@@ -96,7 +96,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      *  b/37901268
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_6214() throws Exception {
         enableAdbRoot(getDevice());
         assertFalse("VULNERABLE EXIT CODE FOUND",
@@ -106,7 +106,7 @@ public class Poc17_09 extends SecurityTestCase {
     /**
      * b/37567102
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-09")
     public void testPocCVE_2017_11040() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/devices/virtual/graphics/fb1/edid")){

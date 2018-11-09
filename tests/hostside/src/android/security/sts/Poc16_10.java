@@ -25,7 +25,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/32919560
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3935() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/qce")) {
@@ -36,7 +36,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30537088
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6672() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/devices/soc.0/f9924000.i2c/i2c-2/2-0020/input/input0/rmidev")) {
@@ -47,7 +47,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/29513227
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3903() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/v4l-subdev0")) {
@@ -58,7 +58,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30141991
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3940() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/rmi0")) {
@@ -69,7 +69,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/29157595
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3931() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qseecom")) {
@@ -80,7 +80,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/28760138
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3930() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mmc0/mmc0:0001/test")) {
@@ -91,7 +91,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30142668
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2015_8951() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), " /dev/snd/pcmC0D16c")) {
@@ -103,7 +103,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30874196
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3939() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
@@ -114,7 +114,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30204201
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6673() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/camera.pcl")) {
@@ -125,7 +125,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/29953313
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3902() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/wwan_ioctl")) {
@@ -136,7 +136,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30152501
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6682() throws Exception {
         if(containsDriver(getDevice(), "/dev/msm_aac_in")) {
             enableAdbRoot(getDevice());
@@ -147,7 +147,7 @@ public class Poc16_10 extends SecurityTestCase {
     /*
      *  b/30148546
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3910() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("logcat -c" , getDevice());
@@ -161,7 +161,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/29982678
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6680() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -173,7 +173,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/29999161
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3901() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qce")) {
@@ -184,7 +184,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30148243
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6684() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
@@ -196,7 +196,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30102557
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_3934() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/v4l-subdev12")) {
@@ -207,7 +207,7 @@ public class Poc16_10 extends SecurityTestCase {
     /**
      *  b/30152182
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-10")
     public void testPocCVE_2016_6681() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/msm_wmapro")) {

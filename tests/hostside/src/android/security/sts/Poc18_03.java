@@ -24,7 +24,7 @@ public class Poc18_03 extends SecurityTestCase {
     /**
      * b/64893247
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2018-03")
     public void testPocCVE_2017_6286() throws Exception {
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =

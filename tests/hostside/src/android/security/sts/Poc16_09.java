@@ -24,7 +24,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/31243641
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3868() throws Exception {
         enableAdbRoot(getDevice());
         String command =
@@ -35,7 +35,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/28675151
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3858() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/venus")) {
@@ -46,7 +46,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/29009982
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3869() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-3869", getDevice(), 60);
@@ -56,7 +56,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/28919863
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3867() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
@@ -67,7 +67,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/29944562
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3874() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-3874", getDevice(), 60);
@@ -76,7 +76,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/28815326
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3859() throws Exception {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/v4l-subdev15")) {
@@ -87,7 +87,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/28868303
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3866() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/snd/pcmC0D19c") ||
@@ -99,7 +99,7 @@ public class Poc16_09 extends SecurityTestCase {
     /**
      *  b/29618014
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2016-09")
     public void testPocCVE_2016_3894() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/msmdma")) {

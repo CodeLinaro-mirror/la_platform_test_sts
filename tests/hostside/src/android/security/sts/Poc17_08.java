@@ -25,7 +25,7 @@ public class Poc17_08 extends SecurityTestCase {
     /**
      * b/32524214
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-08")
     public void testPocCVE_2017_0747() throws Exception {
         enableAdbRoot(getDevice());
         Scanner ps = new Scanner(

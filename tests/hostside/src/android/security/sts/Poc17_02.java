@@ -23,7 +23,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32450647
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0439() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0439", getDevice(), 60);
@@ -31,7 +31,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/31906415
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2016_8481() throws Exception {
         if(containsDriver(getDevice(), "/dev/usf1")) {
             enableAdbRoot(getDevice());
@@ -44,7 +44,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32624661
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0436() throws Exception {
         if(containsDriver(getDevice(), "/dev/usf1")) {
             enableAdbRoot(getDevice());
@@ -54,7 +54,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32769717
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0445() throws Exception {
         if(containsDriver(getDevice(), "/dev/touch_fwu")) {
             enableAdbRoot(getDevice());
@@ -64,7 +64,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32402310
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0437() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0437", getDevice(), 60);
@@ -72,7 +72,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32402604
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0438() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0438", getDevice(), 60);
@@ -80,7 +80,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32872662
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0441() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0441", getDevice(), 60);
@@ -88,7 +88,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32879283
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2016_8476() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8476", getDevice(), 60);
@@ -96,7 +96,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32451171
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2016_8420() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-8420", getDevice(), 60);
@@ -106,7 +106,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32919560
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0447() throws Exception {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/touch_fwu")) {
@@ -119,7 +119,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/31707079
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0449() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0449", getDevice(), 60);
@@ -128,7 +128,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32871330
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0442() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -150,7 +150,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32636619
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0429() throws Exception {
         if(containsDriver(getDevice(), "/dev/nvhost-as-gpu")) {
             enableAdbRoot(getDevice());

@@ -23,7 +23,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/31707079
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0449() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-0449", getDevice(), 60);
@@ -32,7 +32,7 @@ public class Poc17_02 extends SecurityTestCase {
     /**
      *  b/32871330
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0442() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
@@ -54,7 +54,7 @@ public class Poc17_02 extends SecurityTestCase {
    /**
      *  b/32636619
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-02")
     public void testPocCVE_2017_0429() throws Exception {
         if(containsDriver(getDevice(), "/dev/nvhost-as-gpu")) {
             enableAdbRoot(getDevice());

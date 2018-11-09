@@ -25,7 +25,7 @@ public class Poc17_07 extends SecurityTestCase {
    /**
      *  b/72325758
      */
-    @RootPermissionTest
+    @RootPermissionTest(minPatchLevel = "2017-07")
     public void testPocCVE_2017_0326() throws Exception {
       if(containsDriver(getDevice(), "/sys/devices/platform/host1x/tegradc.0/enable")
         && containsDriver(getDevice(), "/sys/kernel/debug/tegra_dsi/read_panel")){

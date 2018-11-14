@@ -157,4 +157,15 @@ public class Poc17_02 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2017-0429", getDevice(), 60);
         }
     }
+
+   /**
+     *  b/32917445
+     */
+    @RootPermissionTest(minPatchLevel = "2017-02")
+    public void testPocCVE_2017_0446() throws Exception {
+        if(containsDriver(getDevice(), "/dev/touch_fwu")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runPoc("CVE-2017-0446", getDevice(), 60);
+        }
+    }
 }

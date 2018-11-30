@@ -70,4 +70,15 @@ public class Poc16_06 extends SecurityTestCase {
             AdbUtils.runPocNoOutput("CVE-2016-2469", getDevice(), 60);
         }
     }
+
+    /**
+     * b/27364029
+     */
+    @RootPermissionTest(minPatchLevel = "2016-06")
+    public void testPocCVE_2016_2062() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/kgsl-3d0")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-2062", getDevice(), 60);
+        }
+    }
 }

@@ -97,7 +97,7 @@ public class Poc16_12 extends SecurityTestCase {
     public void testPocCVE_2016_6777() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/nvhost-gpu")) {
-            AdbUtils.runPoc("CVE-2016-6777", getDevice(), 60);
+            AdbUtils.runPocNoOutput("CVE-2016-6777", getDevice(), 60);
         }
     }
 

@@ -13,7 +13,11 @@ import org.junit.runners.JUnit4;
 
 @RunWith(JUnit4.class)
 public class StsRetryFilterHelperTest {
-  private static final String RESULTS_FILE = "/results/retry_test/test_result.xml";
+
+  private static final String EXPECTED_RESULT_FILENAME = "test_result.xml";
+  private static final String RESOURCES_DIR = "/results/retry_test/";
+  private static final String DUMMY_RESULTS_FILE = RESOURCES_DIR + "test_result.xml";
+  private static final String DUMMY_RETRY_RESULTS_FILE = RESOURCES_DIR + "test_result_retry.xml";
 
   /** The filter values are defined within /config/test_config.xml **/
   private static final String DUMMY_EXCLUDE_FILTER_1 = "Dummy Exclude Filter 1";
@@ -23,21 +27,45 @@ public class StsRetryFilterHelperTest {
 
   @Test
   public void testRetry() throws Exception {
-    File tmpDir = FileUtil.createTempDir("sts-retry-test");
-    File invDir = new File(tmpDir, "retry-test");
+    final File tmpDir = FileUtil.createTempDir("sts-retry-test");
+    final File invDir = new File(tmpDir, "retry-test");
     invDir.mkdirs();
     FileUtil.saveResourceFile(
-        getClass().getResourceAsStream(RESULTS_FILE), invDir, "test_result.xml");
+        getClass().getResourceAsStream(DUMMY_RESULTS_FILE), invDir, EXPECTED_RESULT_FILENAME);
     CompatibilityBuildHelper buildHelper = new CompatibilityBuildHelper(null) {
       @Override
       public File getResultsDir() {
         return tmpDir;
       }
     };
-    StsRetryFilterHelper helper = new StsRetryFilterHelper(buildHelper, 0, "SUB_PLAN",
+
+    checkRetryFilter(makeRetryFilter(buildHelper));
+  }
+
+  @Test
+  public void testRetryOfRetry() throws Exception {
+    final File tmpDir = FileUtil.createTempDir("sts-retry-of-retry-test");
+    final File invDir = new File(tmpDir, "retry-of-retry-test");
+    invDir.mkdirs();
+    FileUtil.saveResourceFile(
+        getClass().getResourceAsStream(DUMMY_RETRY_RESULTS_FILE), invDir, EXPECTED_RESULT_FILENAME);
+    CompatibilityBuildHelper buildHelper = new CompatibilityBuildHelper(null) {
+      @Override
+      public File getResultsDir() {
+        return tmpDir;
+      }
+    };
+
+    checkRetryFilter(makeRetryFilter(buildHelper));
+  }
+
+  private StsRetryFilterHelper makeRetryFilter(final CompatibilityBuildHelper buildHelper) {
+    return new StsRetryFilterHelper(buildHelper, 0, "SUB_PLAN",
         new HashSet<String>(), new HashSet<String>(), "ABI_NAME", "MODULE_NAME",
         "TEST_NAME", RetryType.FAILED);
+  }
 
+  private void checkRetryFilter(final StsRetryFilterHelper helper) {
     assertEquals(2, helper.mIncludeFilters.size());
     assertEquals(2, helper.mExcludeFilters.size());
     assertTrue(helper.mIncludeFilters.contains(DUMMY_INCLUDE_FILTER_1));

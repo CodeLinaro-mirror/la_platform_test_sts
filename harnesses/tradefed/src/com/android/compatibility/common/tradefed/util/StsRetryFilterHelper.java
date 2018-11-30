@@ -17,6 +17,7 @@
 package com.android.compatibility.common.tradefed.util;
 
 import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
+import com.android.compatibility.common.util.IInvocationResult;
 import com.android.tradefed.config.Option;
 import com.android.tradefed.config.StsConfigurationUtil;
 import java.util.Arrays;
@@ -37,13 +38,24 @@ import java.util.Set;
 public class StsRetryFilterHelper extends RetryFilterHelper {
   private static final String INCLUDE_FILTER = "compatibility:include-filter";
   private static final String EXCLUDE_FILTER = "compatibility:exclude-filter";
+  private static final String PLAN_STS_RETRY = "sts-retry";
 
   public StsRetryFilterHelper(CompatibilityBuildHelper build, int sessionId, String subPlan,
       Set<String> includeFilters, Set<String> excludeFilters, String abiName,
       String moduleName, String testName, RetryType retryType) {
     super(build, sessionId, subPlan, includeFilters, excludeFilters, abiName, moduleName,
         testName, retryType);
-    String testPlan = getResult().getTestPlan();
+    IInvocationResult result = getResult();
+    String testPlan = result.getTestPlan();
+
+    // If this is a "retry-of-a-retry" extract the plan name from the "command line arguments"
+    // field within the results file. The command line args are copied over from the previous
+    // invocation. The first word within the "command line args" string is the plan name.
+    if (PLAN_STS_RETRY.equals(testPlan)) {
+      String[] split = result.getCommandLineArgs().split("\\s+");
+      testPlan = split[0];
+    }
+
     Map<String, Set<String>> options = StsConfigurationUtil.extractOptionsFromConfiguration(testPlan,
         new HashSet<>(Arrays.asList(INCLUDE_FILTER, EXCLUDE_FILTER)));
     for (String optionKey : options.keySet()) {

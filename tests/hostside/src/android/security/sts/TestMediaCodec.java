@@ -25,7 +25,6 @@ import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.device.ITestDevice;
 import java.util.regex.Pattern;
 
-@RunWith(DeviceJUnit4ClassRunner.class)
 public class TestMediaCodec extends SecurityTestCase {
 
     final static int TIMEOUT_SEC = 9 * 60;

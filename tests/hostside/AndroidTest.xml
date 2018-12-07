@@ -341,6 +341,11 @@
         <option name="push" value="CVE-2018-9421->/data/local/tmp/CVE-2018-9421" />
         <option name="push" value="Bug-77238656->/data/local/tmp/Bug-77238656" />
 
+        <!--__________________-->
+        <!-- Bulletin 2018-08 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-9411->/data/local/tmp/CVE-2018-9411" />
+
         <option name="append-bitness" value="true" />
     </target_preparer>
     <!-- Support for 64-bit software codecs has been deprecated from o-mr1-sts-release    -->
@@ -363,10 +368,6 @@
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
-
-        <!-- Bulletin 2018-08 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2018-941164->/data/local/tmp/CVE-2018-9411" />
 
         <option name="append-bitness" value="false" />
     </target_preparer>

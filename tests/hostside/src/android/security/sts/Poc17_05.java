@@ -133,4 +133,17 @@ public class Poc17_05 extends SecurityTestCase {
           AdbUtils.runPocNoOutput("Bug-35216793", getDevice(), 60);
         }
     }
+
+    /**
+     * b/34088848
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2017_0606() throws Exception {
+        if(containsDriver(getDevice(), "/dev/voice_svc")) {
+          enableAdbRoot(getDevice());
+          AdbUtils.runPocNoOutput("CVE-2017-0606", getDevice(), 60);
+        }
+    }
+
 }

@@ -219,4 +219,8 @@ public class SecurityTestCase extends DeviceTestCase {
           "test processes.");
     }
   }
+
+    public HostsideOomCatcher getOomCatcher() {
+        return oomCatcher;
+    }
 }

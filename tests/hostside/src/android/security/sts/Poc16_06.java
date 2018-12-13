@@ -64,6 +64,7 @@ public class Poc16_06 extends SecurityTestCase {
      */
     @RootPermissionTest(minPatchLevel = "2016-06")
     public void testPocCVE_2016_2469() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/snd/hwC0D10")) {
             // device reboots in vulnerable build

@@ -247,4 +247,8 @@ public class SecurityTestCase implements IDeviceTest {
           "test processes.");
     }
   }
+
+    public HostsideOomCatcher getOomCatcher() {
+        return oomCatcher;
+    }
 }

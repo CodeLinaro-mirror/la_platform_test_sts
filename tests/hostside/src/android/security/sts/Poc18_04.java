@@ -29,7 +29,7 @@ public class Poc18_04 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPoc("CVE-2017-8269", getDevice());
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
-        String vuln_log = ".*ipa-wan ipa_wwan_ioctl.*AccessOutofRange.*";
+        String vuln_log = "ipa-wan ipa_wwan_ioctl.*AccessOutofRange";
         assertNotMatchesMultiLine(vuln_log, out);
     }
 }

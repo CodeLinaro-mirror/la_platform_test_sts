@@ -162,8 +162,8 @@ public class Poc17_03 extends SecurityTestCase {
       if(containsDriver(getDevice(), "/dev/graphics/fb1")){
         enableAdbRoot(getDevice());
         String out = AdbUtils.runPoc("CVE-2017-0533", getDevice(), 30);
-        assertNotMatchesMultiLine(".*data\\[\\d+\\]: 0x9{8,16}.*data\\[\\d+\\]: 0x(?!9{8,16})" +
-                                  "[0-9a-fA-F]{8,16}.*data\\[\\d+\\]: 0x9{8,16}.*",out);
+        assertNotMatchesMultiLine("data\\[\\d+\\]: 0x9{8,16}.*data\\[\\d+\\]: 0x(?!9{8,16})" +
+                                  "[0-9a-fA-F]{8,16}.*data\\[\\d+\\]: 0x9{8,16}",out);
       }
     }
 
@@ -190,8 +190,8 @@ public class Poc17_03 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPoc("CVE-2017-0464", getDevice(), 60);
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatchesMultiLine(".*__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
-                                  "[\\s]*[0-9]+:[\\s]attr band failed.*", out);
+        assertNotMatchesMultiLine("__wlan_hdd_cfg80211_extscan_set_ssid_hotlist:" +
+                                  "[\\s]*[0-9]+:[\\s]attr band failed", out);
     }
 
     /**
@@ -215,7 +215,7 @@ public class Poc17_03 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-0461", getDevice(), 60);
         String out = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatchesMultiLine(".*__iw_set_genie Set UNKNOWN IE [a-fA-F0-9]{1,2}.*", out);
+        assertNotMatchesMultiLine("__iw_set_genie Set UNKNOWN IE [a-fA-F0-9]{1,2}", out);
     }
 
     /**

@@ -72,9 +72,8 @@ public class Poc17_08 extends SecurityTestCase {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/dev/msm_aac")) {
             String pocOut = AdbUtils.runPoc("Bug-35764875", getDevice(), 60);
-            assertNotMatches("[\\s\\n\\S]*information leaked, trycount=[0-9]" +
-                             "+, rc=-[0-9]+, event_type=[0-9]+[\\s][0-9]{80}" +
-                             "[\\s\\n\\S]*", pocOut);
+            assertNotMatchesMultiLine("information leaked, trycount=[0-9]" +
+                             "+, rc=-[0-9]+, event_type=[0-9]+[\\s][0-9]{80}", pocOut);
       }
     }
 
@@ -86,8 +85,8 @@ public class Poc17_08 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qbt1000")) {
             String pocOut = AdbUtils.runPoc("Bug-35644510", getDevice(), 60);
-            assertNotMatches("[\\s\\n\\S]*KERNEL ADDRESS LEAKED = 0x[a-f0-9]" +
-                             "{16}[\\s\\n\\S]*", pocOut);
+            assertNotMatchesMultiLine("KERNEL ADDRESS LEAKED = 0x[a-f0-9]" +
+                             "{16}", pocOut);
         }
     }
 
@@ -105,9 +104,9 @@ public class Poc17_08 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c", getDevice());
         AdbUtils.runPoc("Bug-36818198", getDevice(), 60);
         String pocOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatches("[\\s\\n\\S]*wlan: \\[[0-9]+:E :HDD\\] " +
+        assertNotMatchesMultiLine("wlan: \\[[0-9]+:E :HDD\\] " +
                          "__wlan_hdd_cfg80211_extscan_set_bssid_hotlist: " +
-                         "2775: attr mac address failed[\\s\\n\\S]*", pocOut);
+                         "2775: attr mac address failed", pocOut);
     }
 
     /**

@@ -60,10 +60,8 @@ public class Poc17_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPocNoOutput("Bug-36817053", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatches("[\\s\\n\\S]*" +
-                         "__wlan_hdd_cfg80211_extscan_get_valid_channels: " +
-                         "[0-9]+: attr request id failed[\\s\\n\\S]*",
-                         dmesgOut);
+        assertNotMatchesMultiLine("__wlan_hdd_cfg80211_extscan_get_valid_channels: " +
+                         "[0-9]+: attr request id failed", dmesgOut);
     }
 
     /**
@@ -76,9 +74,7 @@ public class Poc17_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPocNoOutput("Bug-36730104", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatches("[\\s\\n\\S]*" +
-                         "hdd_extscan_start_fill_bucket_channel_spec: " +
-                         "[0-9]+: attr bucket index failed[\\s\\n\\S]*",
-                         dmesgOut);
+        assertNotMatchesMultiLine("hdd_extscan_start_fill_bucket_channel_spec: " +
+                         "[0-9]+: attr bucket index failed", dmesgOut);
     }
 }

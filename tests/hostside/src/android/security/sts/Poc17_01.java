@@ -85,7 +85,7 @@ public class Poc17_01 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-8474", getDevice(), 60);
 
             String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertNotMatches("[\\s\\n\\S]*VL6180_IOCTL_SETOFFSET, information leak[\\s\\n\\S]*",
+            assertNotMatchesMultiLine("VL6180_IOCTL_SETOFFSET, information leak",
                              logcat);
         }
     }

@@ -135,7 +135,7 @@ public class Poc17_02 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2017-0442", getDevice(), 60);
         Thread.sleep(1);
         String dmesg = AdbUtils.runCommandLine("dmesg",getDevice());
-        assertNotMatches("[\\s\\n\\S]*Tainted[\\s\\n\\S]*", dmesg);
+        assertNotMatchesMultiLine("Tainted", dmesg);
     }
 
    /**

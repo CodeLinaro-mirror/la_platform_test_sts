@@ -140,8 +140,8 @@ public class Poc17_03 extends SecurityTestCase {
             AdbUtils.runCommandLine("dmesg -c", getDevice());
             AdbUtils.runPoc("CVE-2016-8413", getDevice(), 60);
             String out = AdbUtils.runCommandLine("dmesg", getDevice());
-            assertNotMatches("[\\n\\s\\S]*error finding buffer queue entry " +
-                             "for identity:[0-9]+[\\n\\s\\S]*", out);
+            assertNotMatchesMultiLine("error finding buffer queue entry " +
+                             "for identity:[0-9]+", out);
         }
     }
 

@@ -99,9 +99,8 @@ public class Poc17_04 extends SecurityTestCase {
             //Regex to match: 64 bit memory address with leading 1's
             //                64 bit memory address with leading 0's
             //                32 bit memory addresses
-            assertNotMatches("[\\s\\n\\S]*get 64 bits kernel stack information: " +
-                             "(0xffff[a-fA-F8-9]|0x0000[0-7]|0x)[a-fA-F0-9]{8,11}" +
-                             "[\\s\\n\\S]*", pocOut);
+            assertNotMatchesMultiLine("get 64 bits kernel stack information: " +
+                             "(0xffff[a-fA-F8-9]|0x0000[0-7]|0x)[a-fA-F0-9]{8,11}", pocOut);
         }
     }
 
@@ -183,7 +182,7 @@ public class Poc17_04 extends SecurityTestCase {
       enableAdbRoot(getDevice());
       if(containsDriver(getDevice(), "/proc/cld/athdiagpfs")){
         String out = AdbUtils.runPoc("CVE-2017-0584", getDevice());
-        assertNotMatches("[\\S\\s\\n]*INFO LEAK DETECTED[\\S\\s\\n]*", out);
+        assertNotMatchesMultiLine("INFO LEAK DETECTED", out);
       }
     }
 
@@ -218,6 +217,6 @@ public class Poc17_04 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c", getDevice());
         AdbUtils.runPoc("CVE-2017-0583", getDevice(), 60);
         String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertMatches("[\\s\\n\\S]*Disabled CONFIG_CP_ACCESS in kernelconfig[\\s\\n\\S]*", logcatOut);
+        assertMatchesMultiLine("Disabled CONFIG_CP_ACCESS in kernelconfig", logcatOut);
     }
 }

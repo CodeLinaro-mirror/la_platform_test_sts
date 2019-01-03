@@ -66,9 +66,9 @@ public class Poc17_09 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c", getDevice());
         AdbUtils.runPoc("Bug-38340117", getDevice(), 30);
         String logcatOutput = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatches("[\\s\\n\\S]*Fatal signal 11 \\(SIGSEGV\\)" +
+        assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\)" +
                          "[\\s\\n\\S]*>>> /system/bin/" +
-                         "audioserver <<<[\\s\\n\\S]*", logcatOutput);
+                         "audioserver <<<", logcatOutput);
     }
 
     /**

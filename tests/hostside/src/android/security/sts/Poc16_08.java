@@ -37,8 +37,8 @@ public class Poc16_08 extends SecurityTestCase {
             AdbUtils.runCommandLine("logcat -c" , getDevice());
             AdbUtils.runPoc("CVE-2014-9898", getDevice(), 60);
             String logcat = AdbUtils.runCommandLine("logcat -d",getDevice());
-            assertNotMatches("[\\s\\n\\S]*US_GET_VERSION MEM LEAK,NOT VALIDATED " +
-                             "INPUT LEN[\\s\\n\\S]*", logcat);
+            assertNotMatchesMultiLine("US_GET_VERSION MEM LEAK,NOT VALIDATED " +
+                             "INPUT LEN", logcat);
        }
     }
 
@@ -65,7 +65,7 @@ public class Poc16_08 extends SecurityTestCase {
         AdbUtils.runPoc("CVE-2016-3836", getDevice(), 60);
 
         String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertMatches("[\\s\\n\\S]*leaked stats2: 0x0[\\s\\n\\S]*", logcat);
+        assertMatchesMultiLine("leaked stats2: 0x0", logcat);
     }
 
     /**
@@ -80,7 +80,7 @@ public class Poc16_08 extends SecurityTestCase {
 
         String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
         AdbUtils.runCommandLine("setenforce 1" , getDevice());
-        assertNotMatches("[\\s\\n\\S]*permission exposed to world[\\s\\n\\S]*", logcat);
+        assertNotMatchesMultiLine("permission exposed to world", logcat);
     }
 
     /**

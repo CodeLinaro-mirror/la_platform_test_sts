@@ -116,8 +116,8 @@ public class Poc17_07 extends SecurityTestCase {
     public void testPocCVE_2017_0709() throws Exception {
         enableAdbRoot(getDevice());
         String pocOut = AdbUtils.runPoc("Bug-35468048", getDevice(), 60);
-        assertNotMatches("[\\s\\n\\S]*read succeeded: [0-9]+ bytes[\\s][\\S]" +
-                         "{3} content: 0x[0-9]+. 0x[0-9]+[\\s\\n\\S]*", pocOut);
+        assertNotMatchesMultiLine("read succeeded: [0-9]+ bytes[\\s][\\S]" +
+                         "{3} content: 0x[0-9]+. 0x[0-9]+", pocOut);
     }
 
    /**

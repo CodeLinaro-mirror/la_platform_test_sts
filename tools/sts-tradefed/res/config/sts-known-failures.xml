@@ -196,8 +196,6 @@
     <!--b/112194305-->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_2428" />
 
-
-
     <!-- Start:Min PatchLevel gt 2018-11 -->
     <!--b/115384617 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ActivityManagerTest#testIsAppInForegroundNormal" />
@@ -206,5 +204,8 @@
     <!--b/115739809 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc19_03#testPocBug_115739809" />
     <!-- End:Min PatchLevel gt 2018-11 -->
+
+    <!--b/122013977 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_110435401" />
 
 </configuration>

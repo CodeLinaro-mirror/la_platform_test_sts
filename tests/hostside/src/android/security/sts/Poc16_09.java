@@ -118,7 +118,7 @@ public class Poc16_09 extends SecurityTestCase {
            AdbUtils.runCommandLine("logcat -c" , getDevice());
            AdbUtils.runPoc("CVE-2016-3894", getDevice(), 60);
            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-           assertNotMatches("[\\s\\n\\S]*CVE-2016-3894 Failed[\\s\\n\\S]*", logcat);
+           assertNotMatchesMultiLine("CVE-2016-3894 Failed", logcat);
         }
     }
 

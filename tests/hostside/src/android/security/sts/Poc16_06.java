@@ -61,8 +61,7 @@ public class Poc16_06 extends SecurityTestCase {
 
             // relying on dmesg output since we don't have any other signal or error code
             // to distinguish pass/fail scenarios
-            assertMatches("[\\s\\n\\S]* param list out of boundary"+
-                          "[\\s\\n\\S]*",result);
+            assertMatchesMultiLine("param list out of boundary" ,result);
         }
     }
 

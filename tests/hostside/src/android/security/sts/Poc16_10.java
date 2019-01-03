@@ -108,9 +108,9 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c" , getDevice());
         AdbUtils.runPoc("CVE-2016-3910", getDevice(), 60);
         String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatches("[\\s\\n\\S]*Fatal signal 11 \\(SIGSEGV\\)" +
+        assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\)" +
                 "[\\s\\n\\S]*>>> /system/bin/" +
-                "mediaserver <<<[\\s\\n\\S]*", logcat);
+                "mediaserver <<<", logcat);
     }
 
     /**
@@ -123,7 +123,7 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c" , getDevice());
         AdbUtils.runPoc("CVE-2016-6680", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatches("[\\s\\n\\S]*Calling CRDA for country[\\s\\n\\S]*", dmesgOut);
+        assertNotMatchesMultiLine("Calling CRDA for country", dmesgOut);
     }
 
     /**
@@ -147,7 +147,7 @@ public class Poc16_10 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
             String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/sync", getDevice());
-            assertNotMatches("[\\s\\n\\S]*\\[(?!0{16})[a-fA-F0-9]{16}\\][\\s\\n\\S]*",result);
+            assertNotMatchesMultiLine("\\[(?!0{16})[a-fA-F0-9]{16}\\]",result);
         }
     }
 
@@ -185,7 +185,7 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("dmesg -c" ,getDevice());
         AdbUtils.runPoc("CVE-2015-8955", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatches("[\\s\\n\\S]*CVE-2015-8955 Tainted" + "[\\s\\n\\S]*", dmesgOut);
+        assertNotMatchesMultiLine("CVE-2015-8955 Tainted", dmesgOut);
     }
 
     /*
@@ -210,7 +210,7 @@ public class Poc16_10 extends SecurityTestCase {
         if(containsDriver(getDevice(), "/sys/kernel/debug/binder/state")) {
             String sysPath="cat /sys/kernel/debug/binder/state";
             String result = AdbUtils.runCommandLine(sysPath, getDevice());
-            assertNotMatches("[\\s\\n\\S]*(?!0{16})[a-fA-F0-9]{16}$" + "[\\s\\n\\S]*",result);
+            assertNotMatchesMultiLine("(?!0{16})[a-fA-F0-9]{16}$", result);
         }
     }
 
@@ -250,7 +250,7 @@ public class Poc16_10 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c", getDevice());
         AdbUtils.runPoc("CVE-2016-3860", getDevice(), 60);
         String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatches("[\\s\\n\\S]*CVE-2016-3860 Kernel Leaks Data[\\s\\n\\S]*", logcat);
+        assertNotMatchesMultiLine("CVE-2016-3860 Kernel Leaks Data", logcat);
     }
 
     /*

@@ -35,8 +35,8 @@ public class Poc18_05 extends SecurityTestCase {
         AdbUtils.runPocNoOutput("Bug-70986337", getDevice(), 30);
         String logcat = AdbUtils.runCommandLine("logcat -d -s SensorService", getDevice());
         // The check associated with this log would use data from an OOB read
-        assertNotMatches("[\\s\\n\\S]*Ashmem direct channel size 70986337 greater than shared " +
-                         "memory size[\\s\\n\\S]*", logcat);
+        assertNotMatchesMultiLine("Ashmem direct channel size 70986337 greater than shared " +
+                         "memory size", logcat);
     }
 
     /**

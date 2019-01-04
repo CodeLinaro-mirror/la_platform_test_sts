@@ -59,8 +59,8 @@ public class Poc16_12 extends SecurityTestCase {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/qseecom-kernel-0")){
       String out = AdbUtils.runPoc("CVE-2016-8401", getDevice());
-      assertNotMatches("[\\s\\n\\S]*qsecom:[\\s\\n]*[0-9a-fA-F]+ :[\\s\\n]*[0-9a-fA-F]+" +
-                       " : [a-f0-9A-F]{7,15}[^0][\\s\\n\\S]*", out);
+      assertNotMatchesMultiLine("qsecom:[\\s\\n]*[0-9a-fA-F]+ :[\\s\\n]*[0-9a-fA-F]+" +
+                       " : [a-f0-9A-F]{7,15}[^0]", out);
     }
   }
 
@@ -72,8 +72,8 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_ctrl_xport/status")) {
             String out = AdbUtils.runPoc("CVE-2016-8404", getDevice(), 60);
-            assertNotMatches("[\\s\\n\\S]*INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port:" +
-                             "[\\s\\n]*[0-9a-fA-F]+[\\s\\n\\S]*", out);
+            assertNotMatchesMultiLine("INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port:" +
+                             "[\\s\\n]*[0-9a-fA-F]+", out);
         }
     }
 
@@ -85,8 +85,8 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_data_xport/status")) {
             String out = AdbUtils.runPoc("CVE-2016-8403", getDevice(), 60);
-            assertNotMatches("[\\s\\n\\S]*INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
-                             "[\\s\\n]*[0-9a-fA-F]+[\\s\\n\\S]*", out);
+            assertNotMatchesMultiLine("INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
+                             "[\\s\\n]*[0-9a-fA-F]+", out);
         }
     }
 
@@ -123,7 +123,7 @@ public class Poc16_12 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-6791", getDevice(), 60);
             String dmesgOut = AdbUtils.runCommandLine("cat /sys/fs/pstore/console-ramoops",
                               getDevice());
-            assertNotMatches("[\\s\\n\\S]*CVE-2016-6791 Tainted" + "[\\s\\n\\S]*" +
+            assertNotMatchesMultiLine("CVE-2016-6791 Tainted" + "[\\s\\n\\S]*" +
                              "Fatal exception", dmesgOut);
         }
     }
@@ -177,7 +177,7 @@ public class Poc16_12 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/buffers")) {
             String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/mdp/buffers", getDevice());
-            assertNotMatches("[\\s\\n\\S]*ihdl=0x(?!0{16})[a-fA-F0-9]{16}[\\s\\n\\S]*",result);
+            assertNotMatchesMultiLine("ihdl=0x(?!0{16})[a-fA-F0-9]{16}",result);
         }
     }
 
@@ -191,9 +191,9 @@ public class Poc16_12 extends SecurityTestCase {
             AdbUtils.runCommandLine("dmesg -c" , getDevice());
             AdbUtils.runPoc("CVE-2016-8407", getDevice(), 60);
             String result = AdbUtils.runCommandLine("dmesg" , getDevice());
-            assertNotMatches("[\\s\\n\\S]*dev (?!0{16})[a-zA-Z0-9]{16} "+
+            assertNotMatchesMultiLine("dev (?!0{16})[a-zA-Z0-9]{16} "+
                              "req [\\s]* \\(null\\) req->buf [\\s]*\\"+
-                             "(null\\)[\\s\\n\\S]*",result);
+                             "(null\\)",result);
         }
     }
 

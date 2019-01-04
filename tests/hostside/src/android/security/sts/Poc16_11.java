@@ -30,7 +30,7 @@ public class Poc16_11 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c" , getDevice());
         AdbUtils.runPoc("CVE-2016-6738", getDevice(), 60);
         String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatches("[\\s\\n\\S]*CVE-2016-6738 ioctl fail [\\s\\n\\S]*", logcat);
+        assertNotMatchesMultiLine("CVE-2016-6738 ioctl fail", logcat);
     }
 
    /**
@@ -46,7 +46,7 @@ public class Poc16_11 extends SecurityTestCase {
             String run_cmd =
             "cat /sys/fs/cgroup/debug.cgroup_css_links";
             String result = AdbUtils.runCommandLine(run_cmd, getDevice());
-            assertNotMatches("[\\s\\n\\S]*[\\s](?!0{16})[a-fA-F0-9]{16}[\\s][\\s\\n\\S]*",result);
+            assertNotMatchesMultiLine("[\\s](?!0{16})[a-fA-F0-9]{16}[\\s]",result);
         }
     }
 
@@ -104,7 +104,7 @@ public class Poc16_11 extends SecurityTestCase {
     public void testPocCVE_2016_6750() throws Exception {
         enableAdbRoot(getDevice());
         String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/smp2p/int_stats" , getDevice());
-        assertMatches("[\\s\\n\\S]*ffffff8001472008[\\s\\n\\S]*", result);
+        assertMatchesMultiLine("ffffff8001472008", result);
     }
 
     /**
@@ -117,7 +117,7 @@ public class Poc16_11 extends SecurityTestCase {
             AdbUtils.runCommandLine("logcat -c" , getDevice());
             AdbUtils.runPoc("CVE-2016-6739", getDevice(), 60);
             String logcatOut =  AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertNotMatches("[\\s\\n\\S]*Fatal signal[\\s\\n\\S]*", logcatOut);
+            assertNotMatchesMultiLine("Fatal signal", logcatOut);
         }
     }
 
@@ -142,8 +142,7 @@ public class Poc16_11 extends SecurityTestCase {
             AdbUtils.runCommandLine("logcat -c", getDevice());
             AdbUtils.runPoc("CVE-2016-3906", getDevice(), 60);
             String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertMatches("[\\s\\n\\S]*No Information Leak" +
-                    "[\\s\\n\\S]*", logcat);
+            assertMatchesMultiLine("No Information Leak", logcat);
         }
     }
 

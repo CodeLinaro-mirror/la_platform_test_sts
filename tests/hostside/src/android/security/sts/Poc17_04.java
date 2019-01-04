@@ -81,6 +81,6 @@ public class Poc17_04 extends SecurityTestCase {
         AdbUtils.runCommandLine("logcat -c", getDevice());
         AdbUtils.runPoc("CVE-2017-0583", getDevice(), 60);
         String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertMatches("[\\s\\n\\S]*Disabled CONFIG_CP_ACCESS in kernelconfig[\\s\\n\\S]*", logcatOut);
+        assertMatchesMultiLine("Disabled CONFIG_CP_ACCESS in kernelconfig", logcatOut);
     }
  }

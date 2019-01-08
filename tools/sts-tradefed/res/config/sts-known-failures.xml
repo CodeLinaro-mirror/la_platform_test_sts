@@ -93,7 +93,7 @@
     <!-- b/71909443 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3859" />
     <!-- b/72334313 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_09.testPocCVE_2017_0770" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_09#testPocCVE_2017_0770" />
     <!-- b/72495598 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc16_12#testPocCVE_2016_8424" />
 

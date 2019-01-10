@@ -50,4 +50,14 @@ public class Poc17_12 extends SecurityTestCase {
           AdbUtils.runCommandLine("cat /dev/port", getDevice());
         }
     }
+
+    /**
+    * CVE-2017-14897
+    */
+    @RootPermissionTest(minPatchLevel = "2017-12")
+    @Test
+    public void testPocCVE_2017_14897() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-14897", getDevice(), 60);
+    }
 }

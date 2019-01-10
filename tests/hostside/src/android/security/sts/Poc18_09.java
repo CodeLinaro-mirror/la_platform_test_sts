@@ -45,4 +45,29 @@ public class Poc18_09 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2018-9411", getDevice(), 30);
     }
+
+    /**
+     * b/113527286
+     */
+    @RootPermissionTest(minPatchLevel = "2018-09")
+    @Test
+    public void testPocCVE_2017_18314() throws Exception {
+        enableAdbRoot(getDevice());
+        String platform =
+                AdbUtils.runCommandLine("getprop ro.board.platform", getDevice());
+        platform = platform.trim().toLowerCase();
+        /* Accessing the a memory region
+         * can result unknown behavior in other than 8998 chipset.
+         */
+        String chipsetList = "msm8998";
+        if (chipsetList.contains(platform) &&
+                containsDriver(getDevice(), "/dev/mem")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable(
+                    "CVE-2017-18314", getDevice(),
+                    60); // Vulnerable device would assert
+            getDevice().waitForDeviceAvailable(
+                    90000); // Non-vulnerable device would crash
+            updateKernelStartTime();
+        }
+    }
 }

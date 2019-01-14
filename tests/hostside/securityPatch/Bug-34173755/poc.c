@@ -73,7 +73,7 @@ int main(void) {
     thread_mmap_status = 0;
     thread_set_size_status = 0;
 
-    fd = open("/dev/ashmem", O_RDWR);
+    fd = open("/dev/ashmem", O_RDWR | O_CLOEXEC);
     if (fd < 0) {
       return 0;
     }

@@ -138,6 +138,7 @@ public class Poc17_05 extends SecurityTestCase {
      *  b/34389303
      */
     @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
     public void testPocCVE_2017_0612() throws Exception {
         if (containsDriver(getDevice(), "/dev/qseecom")) {
             enableAdbRoot(getDevice());

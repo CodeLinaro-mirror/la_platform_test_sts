@@ -51,5 +51,10 @@
         <option name="exclusion-value" value="user"/>
         <option name="throw-error" value="true"/>
     </target_preparer>
+    
+    <!-- SPL lock -->
+    <target_preparer class="com.android.tradefed.targetprep.SPLLockCheck">
+        <option name="throw-error" value="true"/>
+    </target_preparer>
 
 </configuration>

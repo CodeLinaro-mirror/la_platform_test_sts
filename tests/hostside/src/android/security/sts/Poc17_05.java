@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 
 @RootPermissionTest
 public class Poc17_05 extends SecurityTestCase {
+
     /**
      *  b/32511682
      */
@@ -30,6 +31,20 @@ public class Poc17_05 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2017-0634", getDevice(), 60);
             //Device restarts up to 50s after PoC finishes running
             Thread.sleep(60000);
+        }
+    }
+
+   /**
+     *  b/34389303
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    public void testPocCVE_2017_0612() throws Exception {
+        if (containsDriver(getDevice(), "/dev/qseecom")) {
+            enableAdbRoot(getDevice());
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2017-0612", getDevice(), 60);
+            String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine("QSEECOM: qseecom_mdtp_cipher_dip: error allocating", dmesg);
         }
     }
 }

@@ -14,41 +14,10 @@
      limitations under the License.
 -->
 <configuration description="Run all security tests">
-    <include name="everything" />
-    <include name="sts-known-failures" />
-    <include name="exclude-future-security-bulletins" />
-    <include name="sts-preconditions" />
-
-    <!-- This plan should be run on an engineering (root-able) build -->
-    <option name="plan" value="sts-userbuild" />
-    <option name="reboot-per-module" value="true" />
-    <option name="enable-root" value="false" />
-
-    <!-- userbuild runs all security tests from platform/cts. It does not run
-         any tests from platform/test/sts. For compatibility with retry, we
-         explicitly exclude elevated tests instead of including non-elevated
-         ones. -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases" />
-
-    <!-- Run CTS tests with @SecurityTest annotation. -->
-    <option name="compatibility:module-arg" value="CtsSecurityBulletinHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-    <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-
-    <!-- Also run tests with legacy CTS @SecurityTest annotation. -->
-    <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
-
-    <!-- Exclude list of CTS tests known to fail on user builds -->
-
-    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
-        <!-- Partner device build types may not be called user -->
-        <option name="property-name" value="ro.build.type" />
-        <option name="expected-value" value="user"/>
-        <option name="throw-error" value="true"/>
-    </target_preparer>
+    <include name="sts-userbuild-no-spl-lock" />
     
     <!-- SPL lock -->
     <target_preparer class="com.android.tradefed.targetprep.SPLLockCheck">
         <option name="throw-error" value="true"/>
     </target_preparer>
-
 </configuration>

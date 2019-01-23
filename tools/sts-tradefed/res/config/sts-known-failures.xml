@@ -83,9 +83,6 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8474" />
     <!-- b/68664359 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_68664359" />
-    <!-- b/72498251 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_3907" />
-
 
     <!-- Tests that don't clean up -->
     <!-- b/72115759 -->

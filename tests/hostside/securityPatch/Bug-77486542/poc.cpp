@@ -201,8 +201,5 @@ void poc() {
 }
 
 int main() {
-#ifndef __LP64__
-  // 32-bit only.
   poc();
-#endif
 }

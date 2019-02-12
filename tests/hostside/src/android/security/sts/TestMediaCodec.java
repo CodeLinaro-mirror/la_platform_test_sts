@@ -79,6 +79,17 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    @Test
+    public void testPocBug_37273673() throws Exception {
+        String inputFiles[] = {"bug_37273673.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_37273673.m2v"
+                + " --num_frames -1 --num_cores 1 --max_wd 96 --max_ht 96",
+                getDevice(), null, 0);
+    }
+
     @RootPermissionTest(minPatchLevel = "2018-03")
     @Test
     public void testPocBug_70399408() throws Exception {

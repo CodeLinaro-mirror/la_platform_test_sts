@@ -67,6 +67,15 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-03")
+    @Test
+    public void testPocBug_33351708() throws Exception {
+        String inputFiles[] = {"bug_33351708.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33351708.h264", getDevice(),
+                null, 0);
+    }
 
     /***********************************************************
      * To prevent merge conflicts, add MPEG2 decoder tests for N

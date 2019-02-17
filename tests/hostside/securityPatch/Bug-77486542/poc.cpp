@@ -90,7 +90,7 @@ void poc() {
   }
 
   sp<DeathRecipient> deathRecipient = new DeathRecipient;
-  auto tOmxNode = omxNode->getHalInterface();
+  auto tOmxNode = omxNode->getHalInterface<IOmxNode>();
   tOmxNode->linkToDeath(deathRecipient, 0);
 
   omxNode->setPortMode(0, IOMX::PortMode::kPortModePresetSecureBuffer);

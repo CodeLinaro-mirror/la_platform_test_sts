@@ -206,8 +206,4 @@
     <!--b/72461237 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_03#testPocCVE_2017_0334" />
 
-    <!--April Bulletin update -->
-    <!--b/72461979 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0452" />
-
 </configuration>

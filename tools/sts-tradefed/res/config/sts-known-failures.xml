@@ -33,9 +33,6 @@
 
     <!-- b/77147272 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8475" />
-    <!-- b/77147272, b/77323849 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
-
     <!-- b/72049252 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2014_9874" />
 
@@ -51,10 +48,6 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_3828" />
     <!-- b/72401026 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.EffectBundleTest#testPresetReverb_setParameter" />
-
-    <!-- fix test skipping -->
-    <!-- b/72379138 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_37710346" />
 
     <!-- Boot loop issue - b/111515968 -->
     <!-- b/72496166 -->
@@ -102,9 +95,6 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.EncryptionTest#testEncryption" />
     <!-- b/80095190 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34360591" />
-
-    <!-- b/72314764 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_63522067" />
 
     <!-- September update -->
     <!--b/72385615 -->

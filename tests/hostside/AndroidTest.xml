@@ -339,9 +339,9 @@
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
 
-        <option name="push" value="testhevcdec_sts32->/data/local/tmp/testhevcdec" />
-        <option name="push" value="testavcdec_sts32->/data/local/tmp/testavcdec" />
-        <option name="push" value="testmpeg2dec_sts32->/data/local/tmp/testmpeg2dec" />
+        <option name="push" value="testhevcdec_sts32->/data/local/tmp/testhevcdec_sts" />
+        <option name="push" value="testavcdec_sts32->/data/local/tmp/testavcdec_sts" />
+        <option name="push" value="testmpeg2dec_sts32->/data/local/tmp/testmpeg2dec_sts" />
 
         <option name="append-bitness" value="false" />
     </target_preparer>

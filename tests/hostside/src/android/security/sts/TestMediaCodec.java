@@ -67,6 +67,25 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    @Test
+    public void testPocBug_33934721() throws Exception {
+        String inputFiles[] = {"bug_33934721.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33934721.h264", getDevice(),
+                null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-03")
+    @Test
+    public void testPocBug_33351708() throws Exception {
+        String inputFiles[] = {"bug_33351708.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33351708.h264", getDevice(),
+                null, 0);
+    }
 
     /***********************************************************
      * To prevent merge conflicts, add MPEG2 decoder tests for N
@@ -79,6 +98,38 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    @Test
+    public void testPocBug_37273673() throws Exception {
+        String inputFiles[] = {"bug_37273673.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_37273673.m2v"
+                + " --num_frames -1 --num_cores 1 --max_wd 96 --max_ht 96",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2018-03")
+    @Test
+    public void testPocBug_70399408() throws Exception {
+        String inputFiles[] = {"bug_70399408.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_70399408.m2v"
+                + " --num_frames -1 --share_display_buf 1", getDevice(),
+                null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2018-03")
+    @Test
+    public void testPocBug_70349612() throws Exception {
+        String inputFiles[] = {"bug_70349612.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_70349612.m2v"
+                + " --num_frames -1 --chroma_format YUV_420SP_UV"
+                + " --share_display_buf 1", getDevice(), null, 0);
+    }
 
     /**
      * Calls runDecodeTest with HEVC decoder binary name as argument

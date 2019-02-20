@@ -384,6 +384,6 @@
 
     <test class="com.android.compatibility.common.tradefed.testtype.JarHostTest" >
         <option name="jar" value="StsHostTestCases.jar" />
-        <option name="runtime-hint" value="44m32s" />
+        <option name="runtime-hint" value="2h35m42s" />
     </test>
 </configuration>

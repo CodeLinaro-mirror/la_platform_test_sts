@@ -369,6 +369,11 @@
         <option name="push" value="CVE-2018-9411->/data/local/tmp/CVE-2018-9411" />
 
         <!--__________________-->
+        <!-- Bulletin 2019-02 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-13900->/data/local/tmp/CVE-2018-13900" />
+
+        <!--__________________-->
         <!-- Bulletin 2019-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2018-11904-17->/data/local/tmp/CVE-2018-11904-17" />

@@ -33,7 +33,7 @@
     <!-- Everything below this is boilerplate copied from other *TS retry.xml files. -->
 
     <result_reporter class="com.android.compatibility.common.tradefed.result.ConsoleReporter" />
-    <result_reporter class="com.android.compatibility.common.tradefed.result.ResultReporter" />
+    <result_reporter class="com.android.compatibility.common.tradefed.result.StsResultReporter" />
     <result_reporter class="com.android.tradefed.result.suite.SuiteResultReporter" />
 
     <template-include name="reporters" default="basic-reporters" />

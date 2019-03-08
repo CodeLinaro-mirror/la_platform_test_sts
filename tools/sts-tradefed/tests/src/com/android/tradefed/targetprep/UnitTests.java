@@ -11,6 +11,7 @@ public class UnitTests extends TestSuite {
         super();
         addTestSuite(ExclusionCriteriaCheckTest.class);
         addTestSuite(StsTradefedTest.class);
+        addTestSuite(SPLLockCheckTest.class);
     }
 
     public static Test suite() {

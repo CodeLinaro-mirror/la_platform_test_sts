@@ -7,7 +7,7 @@ import com.android.tradefed.config.OptionClass;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.testtype.suite.TestSuiteInfo;
-
+import com.google.common.annotations.VisibleForTesting;
 import java.time.LocalDate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,13 +19,14 @@ import java.util.regex.Pattern;
 @OptionClass(alias = "spl-lock-check")
 public class SPLLockCheck extends PreconditionPreparer {
     private static final String SPL_PROPERTY_NAME = "ro.build.version.security_patch";
-    private static final Pattern STS_VERSION_REGEX = Pattern.compile("^[\\d\\.]+_([\\d]+-[\\d]+)$");
+    private static final Pattern STS_VERSION_REGEX = Pattern.compile("^[a-zA-Z\\d\\.]+_([\\d]+-[\\d]+)$");
 
     @Option(name="throw-error",
     description = "Whether to throw an error if exclusion criteria matches")
     protected boolean mThrowError = true;
-    
-    private boolean areSplEqual(String deviceSPL, String stsSuiteVersion)
+
+    @VisibleForTesting
+    boolean areSplEqual(String deviceSPL, String stsSuiteVersion)
     {
         if (deviceSPL != null && stsSuiteVersion != null) {
             LocalDate deviceSPLDate = LocalDate.parse(deviceSPL);

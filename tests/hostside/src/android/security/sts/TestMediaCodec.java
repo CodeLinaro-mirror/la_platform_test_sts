@@ -69,6 +69,16 @@ public class TestMediaCodec extends SecurityTestCase {
 
     @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
+    public void testPocBug_37968755() throws Exception {
+        String inputFiles[] = {"bug_37968755.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_37968755.h264"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    @Test
     public void testPocBug_36998372() throws Exception {
         String inputFiles[] = {"bug_36998372.h264"};
         enableAdbRoot(getDevice());
@@ -273,9 +283,9 @@ public class TestMediaCodec extends SecurityTestCase {
             String logcat) throws Exception {
         String genericCrashPattern[] = {
                 "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<.*SIGABRT",
+                        + " <<<\n.*SIGABRT",
                 "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<.*SIGSEGV"};
+                        + " <<<\n.*SIGSEGV"};
         AdbUtils.checkCrash(genericCrashPattern, logcat);
         if (errPattern != null) {
             AdbUtils.checkCrash(errPattern, logcat);

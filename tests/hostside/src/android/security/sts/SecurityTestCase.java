@@ -73,27 +73,31 @@ public class SecurityTestCase implements IDeviceTest {
       getDevice().executeAdbCommand("reconnect");
       getDevice().waitForDeviceAvailable(30 * 1000);
     }
-    long uptime = getUptime();
-    assertTrue(
-        "Phone has had a hard reset",
-        (System.currentTimeMillis() / 1000 - uptime - kernelStartTime < 2));
-    logAndTerminateTestProcesses();
-
-    // TODO(badash@): add ability to catch runtime restart
-    getDevice().disableAdbRoot();
 
     if (oomCatcher.isOomDetected()) {
+      // we don't need to check kernel start time if we intentionally rebooted because oom
+      updateKernelStartTime();
       switch (oomCatcher.getOomBehavior()) {
         case FAIL_AND_LOG:
           fail("The device ran out of memory.");
-          return;
+          break;
         case PASS_AND_LOG:
           Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
-          return;
+          break;
         case FAIL_NO_LOG:
           fail();
-          return;
+          break;
       }
+    } else {
+      long uptime = getUptime();
+      assertTrue(
+          "Phone has had a hard reset",
+          (System.currentTimeMillis() / 1000 - uptime - kernelStartTime < 2));
+
+      logAndTerminateTestProcesses();
+
+      // TODO(badash@): add ability to catch runtime restart
+      getDevice().disableAdbRoot();
     }
   }
 

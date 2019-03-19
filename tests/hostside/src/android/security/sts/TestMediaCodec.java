@@ -39,6 +39,14 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-11")
+    public void testPocBug_64893226() throws Exception {
+        String inputFiles[] = {"bug_64893226.hevc"};
+        enableAdbRoot(getDevice());
+        runHevcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_64893226.hevc"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
 
     /***********************************************************
      * To prevent merge conflicts, add HEVC decoder tests for O

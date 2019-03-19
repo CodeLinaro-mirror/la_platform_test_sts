@@ -19,6 +19,8 @@ package android.security.sts;
 import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.log.LogUtil.CLog;
 
+import static org.junit.Assert.*;
+
 @RootPermissionTest
 public class Poc17_04 extends SecurityTestCase {
 
@@ -214,9 +216,6 @@ public class Poc17_04 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocCVE_2017_0583() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("logcat -c", getDevice());
-        AdbUtils.runPoc("CVE-2017-0583", getDevice(), 60);
-        String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertMatchesMultiLine("Disabled CONFIG_CP_ACCESS in kernelconfig", logcatOut);
+        assertFalse(containsDriver(getDevice(), "/sys/devices/cpaccess/cpaccess0/cp_rw"));
     }
 }

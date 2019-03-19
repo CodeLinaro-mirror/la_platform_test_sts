@@ -29,7 +29,6 @@ LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_C_INCLUDES := external/libmpeg2/common
 LOCAL_C_INCLUDES += external/libmpeg2/decoder
 LOCAL_SHARED_LIBRARIES := liblog libstagefright_soft_mpeg2dec
-LOCAL_STATIC_LIBRARIES := libmpeg2dec
 
 # Tag this module as a sts test artifact
 LOCAL_COMPATIBILITY_SUITE := sts

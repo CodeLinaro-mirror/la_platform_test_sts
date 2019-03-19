@@ -206,4 +206,7 @@
     <!--b/72461237 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_03#testPocCVE_2017_0334" />
 
+    <!--b/128470250, b/72508467 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_2454" />
+
 </configuration>

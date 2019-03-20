@@ -51,6 +51,33 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    public void testPocBug_36998372() throws Exception {
+        String inputFiles[] = {"bug_36998372.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_36998372.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-03")
+    public void testPocBug_33816782() throws Exception {
+        String inputFiles[] = {"bug_33816782.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33816782.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-07")
+    public void testPocBug_33974623() throws Exception {
+        String inputFiles[] = {"bug_33974623.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33974623.h264"
+                + " --num_cores 3", getDevice(), null, 0);
+    }
+
     @RootPermissionTest(minPatchLevel = "2017-04")
     public void testPocBug_33934721() throws Exception {
         String inputFiles[] = {"bug_33934721.h264"};
@@ -88,6 +115,25 @@ public class TestMediaCodec extends SecurityTestCase {
      * To prevent merge conflicts, add MPEG2 decoder tests for N
      * below this comment, before any existing test methods
      ***********************************************************/
+
+    @RootPermissionTest(minPatchLevel = "2017-11")
+    public void testPocBug_63316832() throws Exception {
+        String inputFiles[] = {"bug_63316832.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_63316832.m2v"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-12")
+    public void testPocBug_63874456() throws Exception {
+        String inputFiles[] = {"bug_63874456.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_63874456.m2v"
+                + " --num_frames -1 --num_cores 1 --max_wd 352 --max_ht 224"
+                + " --arch ARM_NONEON", getDevice(), null, 0);
+    }
 
     @RootPermissionTest(minPatchLevel = "2017-08")
     public void testPocBug_37273673() throws Exception {

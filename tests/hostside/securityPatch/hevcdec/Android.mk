@@ -29,7 +29,6 @@ LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_C_INCLUDES := external/libhevc/common
 LOCAL_C_INCLUDES += external/libhevc/decoder
 LOCAL_SHARED_LIBRARIES := liblog libstagefright_soft_hevcdec
-LOCAL_STATIC_LIBRARIES := libhevcdec
 
 # Tag this module as a sts test artifact
 LOCAL_COMPATIBILITY_SUITE := sts

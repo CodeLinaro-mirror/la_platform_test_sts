@@ -46,6 +46,15 @@ public class TestMediaCodec extends SecurityTestCase {
      * below this comment, before any existing test methods
      ***********************************************************/
 
+    @RootPermissionTest(minPatchLevel = "2017-11")
+    @Test
+    public void testPocBug_64893226() throws Exception {
+        String inputFiles[] = {"bug_64893226.hevc"};
+        enableAdbRoot(getDevice());
+        runHevcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_64893226.hevc"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
 
     /***********************************************************
      * To prevent merge conflicts, add AVC decoder tests for N
@@ -66,6 +75,76 @@ public class TestMediaCodec extends SecurityTestCase {
      * To prevent merge conflicts, add AVC decoder tests for O
      * below this comment, before any existing test methods
      ***********************************************************/
+
+    @RootPermissionTest(minPatchLevel = "2017-09")
+    @Test
+    public void testPocBug_36006815() throws Exception {
+        String inputFiles[] = {"bug_36006815.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_36006815.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-03")
+    @Test
+    public void testPocBug_33982658() throws Exception {
+        String inputFiles[] = {"bug_33982658.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33982658.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-02")
+    @Test
+    public void testPocBug_31999646() throws Exception {
+        String inputFiles[] = {"bug_31999646.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_31999646.h264"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    @Test
+    public void testPocBug_37968755() throws Exception {
+        String inputFiles[] = {"bug_37968755.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_37968755.h264"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-08")
+    @Test
+    public void testPocBug_36998372() throws Exception {
+        String inputFiles[] = {"bug_36998372.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_36998372.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-03")
+    @Test
+    public void testPocBug_33816782() throws Exception {
+        String inputFiles[] = {"bug_33816782.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33816782.h264",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-07")
+    @Test
+    public void testPocBug_33974623() throws Exception {
+        String inputFiles[] = {"bug_33974623.h264"};
+        enableAdbRoot(getDevice());
+        runAvcDecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_33974623.h264"
+                + " --num_cores 3", getDevice(), null, 0);
+    }
 
     @RootPermissionTest(minPatchLevel = "2017-04")
     @Test
@@ -97,6 +176,50 @@ public class TestMediaCodec extends SecurityTestCase {
      * To prevent merge conflicts, add MPEG2 decoder tests for O
      * below this comment, before any existing test methods
      ***********************************************************/
+
+    @RootPermissionTest(minPatchLevel = "2017-11")
+    @Test
+    public void testPocBug_63125953() throws Exception {
+        String inputFiles[] = {"bug_63125953.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_63125953.m2v"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-10")
+    @Test
+    public void testPocBug_38207066() throws Exception {
+        String inputFiles[] = {"bug_38207066.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_38207066.m2v"
+                + " --save_output 0 --num_frames -1 --output out.yuv"
+                + " --chroma_format YUV_420P --share_display_buf 0"
+                + " --loopback 0 --display 0 --soc GENERIC",
+                getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-11")
+    @Test
+    public void testPocBug_63316832() throws Exception {
+        String inputFiles[] = {"bug_63316832.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_63316832.m2v"
+                + " --num_frames -1", getDevice(), null, 0);
+    }
+
+    @RootPermissionTest(minPatchLevel = "2017-12")
+    @Test
+    public void testPocBug_63874456() throws Exception {
+        String inputFiles[] = {"bug_63874456.m2v"};
+        enableAdbRoot(getDevice());
+        runMpeg2DecodeTest(inputFiles,
+                "--input " + TMP_FILE_PATH + "bug_63874456.m2v"
+                + " --num_frames -1 --num_cores 1 --max_wd 352 --max_ht 224"
+                + " --arch ARM_NONEON", getDevice(), null, 0);
+    }
 
     @RootPermissionTest(minPatchLevel = "2017-08")
     @Test
@@ -222,9 +345,9 @@ public class TestMediaCodec extends SecurityTestCase {
             String logcat) throws Exception {
         String genericCrashPattern[] = {
                 "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<.*SIGABRT",
+                        + " <<<\n.*SIGABRT",
                 "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<.*SIGSEGV"};
+                        + " <<<\n.*SIGSEGV"};
         AdbUtils.checkCrash(genericCrashPattern, logcat);
         if (errPattern != null) {
             AdbUtils.checkCrash(errPattern, logcat);

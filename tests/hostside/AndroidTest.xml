@@ -104,7 +104,6 @@
         <option name="push" value="CVE-2016-3940->/data/local/tmp/CVE-2016-3940" />
         <option name="push" value="CVE-2016-3930->/data/local/tmp/CVE-2016-3930" />
         <option name="push" value="CVE-2015-8955->/data/local/tmp/CVE-2015-8955" />
-        <option name="push" value="CVE-2016-3910->/data/local/tmp/CVE-2016-3910" />
         <option name="push" value="CVE-2016-6673->/data/local/tmp/CVE-2016-6673" />
         <option name="push" value="CVE-2016-6682->/data/local/tmp/CVE-2016-6682" />
         <option name="push" value="CVE-2016-6680->/data/local/tmp/CVE-2016-6680" />

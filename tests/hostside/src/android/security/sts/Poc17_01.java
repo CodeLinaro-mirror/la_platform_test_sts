@@ -73,12 +73,7 @@ public class Poc17_01 extends SecurityTestCase {
     public void testPocCVE_2016_8474() throws Exception {
         if(containsDriver(getDevice(), "/dev/stmvl6180_ranging")) {
             enableAdbRoot(getDevice());
-            AdbUtils.runCommandLine("logcat -c" , getDevice());
-            AdbUtils.runPoc("CVE-2016-8474", getDevice(), 60);
-
-            String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertNotMatchesMultiLine("VL6180_IOCTL_SETOFFSET, information leak",
-                             logcat);
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-8474", getDevice(), 60);
         }
     }
 

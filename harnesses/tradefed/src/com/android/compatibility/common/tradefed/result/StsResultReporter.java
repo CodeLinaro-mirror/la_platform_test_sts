@@ -16,6 +16,8 @@
 package com.android.compatibility.common.tradefed.result;
 
 import com.android.compatibility.common.tradefed.build.CompatibilityBuildHelper;
+import com.android.ddmlib.Log.LogLevel;
+import com.android.tradefed.log.LogUtil.CLog;
 
 /** Override the result reporter to display the correct suite_plan in the STS report. */
 public class StsResultReporter extends ResultReporter {
@@ -40,5 +42,14 @@ public class StsResultReporter extends ResultReporter {
             return split[0];
         }
         return suitePlan;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    protected boolean shouldSkipReportCreation() {
+        CLog.logAndDisplay(LogLevel.WARN, "Invocation failed to execute any modules or tests. Skipping report generation.");
+        return mResult.getModules().isEmpty() && mResult.getNotExecuted() == 0;
     }
 }

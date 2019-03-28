@@ -307,6 +307,7 @@
         <!--__________________-->
         <!-- Bulletin 2018-01 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-15849->/data/local/tmp/CVE-2017-15849" />
 
         <!--__________________-->
         <!-- Bulletin 2018-02 -->

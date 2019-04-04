@@ -98,21 +98,6 @@ public class Poc16_10 extends SecurityTestCase {
         }
     }
 
-    /*
-     *  b/30148546
-     */
-    @RootPermissionTest(minPatchLevel = "2016-10")
-    @Test
-    public void testPocCVE_2016_3910() throws Exception {
-        enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("logcat -c" , getDevice());
-        AdbUtils.runPoc("CVE-2016-3910", getDevice(), 60);
-        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\)" +
-                "[\\s\\n\\S]*>>> /system/bin/" +
-                "mediaserver <<<", logcat);
-    }
-
     /**
      *  b/29982678
      */

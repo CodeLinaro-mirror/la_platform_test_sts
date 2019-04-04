@@ -30,7 +30,7 @@ LOCAL_C_INCLUDES := \
 
 LOCAL_SHARED_LIBRARIES := \
     libstagefright \
-    libstagefright_omx \
+    libstagefright_omx_utils \
     libstagefright_foundation \
     libhidlbase \
     android.hidl.memory@1.0 \

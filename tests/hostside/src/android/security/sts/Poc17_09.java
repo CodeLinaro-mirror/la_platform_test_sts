@@ -86,9 +86,10 @@ public class Poc17_09 extends SecurityTestCase {
                 AdbUtils.runPocNoOutput("CVE-2017-0756", getDevice(), 60);
                 String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
                 assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", logcatOut);
-                assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\).*" +
+                assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\).*?" +
                         ">>> /system/bin/mediaserver <<<", logcatOut);
-
+                assertNotMatchesMultiLine("Fatal signal 6 \\(SIGABRT\\).*?" +
+                        ">>> /data/local/tmp/CVE-2017-0756 <<<", logcatOut);
             }
         }
     }

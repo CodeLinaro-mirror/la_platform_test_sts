@@ -488,4 +488,15 @@ public class AdbUtils {
                             Pattern.MULTILINE).matcher(logcat).find());
         }
     }
+
+    /**
+     * checks the wifi connection status
+     *
+     * @param device device to be ran on
+     * @return true if device connected to Wifi access point
+     */
+    public static boolean isWifiConnected(ITestDevice device) throws Exception {
+        String Wifistatus = device.executeShellCommand("wpa_cli status");
+        return Wifistatus.contains("COMPLETED");
+    }
 }

@@ -49,4 +49,24 @@ public class Poc18_07 extends SecurityTestCase {
         boolean retCode = AdbUtils.runPocCheckExitCode("CVE-2018-9421", getDevice(), 30);
         assertFalse("Heap leak in flattenable binder parcel", retCode);
     }
+
+    /**
+     * b/111211498
+     */
+    @RootPermissionTest(minPatchLevel = "2018-07")
+    @Test
+    public void testPocCVE_2018_5838() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        for (int it = 0; it < 20; it++) {
+            AdbUtils.runCommandLine("service call vrmanager 6 i32 1", getDevice());
+            AdbUtils.runCommandLine("service call vrmanager 7 s16 andro5",
+                                    getDevice());
+        }
+        Thread.sleep(1000);
+        String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+        assertNotMatchesMultiLine(
+                "name: surfaceflinger  >>> /system/bin/surfaceflinger <<<"
+                + ".*signal 11 \\(SIGSEGV\\)", logcat);
+    }
 }

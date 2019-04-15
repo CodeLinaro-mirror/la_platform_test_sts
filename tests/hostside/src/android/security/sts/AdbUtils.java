@@ -490,13 +490,11 @@ public class AdbUtils {
     }
 
     /**
-     * checks the wifi connection status
+    * Enable wifi on device
      *
      * @param device device to be ran on
-     * @return true if device connected to Wifi access point
      */
-    public static boolean isWifiConnected(ITestDevice device) throws Exception {
-        String Wifistatus = device.executeShellCommand("wpa_cli status");
-        return Wifistatus.contains("COMPLETED");
+    public static void enableWifi(ITestDevice device) throws Exception {
+        device.executeShellCommand("svc wifi enable");
     }
 }

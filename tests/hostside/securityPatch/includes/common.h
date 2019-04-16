@@ -25,7 +25,6 @@
 
 time_t start_timer(void);
 int timer_active(time_t timer_started);
-int kptr_leak(const char *str, size_t length);
 
 time_t start_timer(){
   return time(NULL);
@@ -33,36 +32,6 @@ time_t start_timer(){
 
 int timer_active(time_t timer_started){
   return time(NULL) < (timer_started + MAX_TEST_DURATION);
-}
-
-/**
- * Check for kptr pointer leaks.
- *
- * input:
- * str is a substring in the form of "0000000000000000".
- * length is the maximum length to search for.
- *
- * return -1 for invalid input
- * return 1 for leak detected (ffffffd3eda99100)
- * return 0 for no leak detected (0000000000000000)
- */
-int kptr_leak(const char *str, size_t length) {
-  // check that all values are '0'
-  for (size_t i  = 0; i < length; i++) {
-    char c = str[i];
-    if (c == '0') {
-      continue;
-    }
-
-    if (('1' < c && c < '9') || ('a' < c && c < 'f') || ('A' < c && c < 'F')) {
-      return 1; // The current character is valid hexadecimal, meaning leaked.
-    } else {
-      // We reached the end of pointer string because there's an unexpected
-      // character, like a whitespace.
-      break;
-    }
-  }
-  return 0;
 }
 
 #endif /* COMMON_H */

@@ -634,6 +634,16 @@ public class AdbUtils {
         return false;
     }
 
+    /**
+     * Disable wifi on device
+     *
+     * @param device device to be ran on
+     */
+    public static void disableWifi(ITestDevice device) throws Exception {
+        device.executeShellCommand("svc wifi disable");
+        TimeUnit.SECONDS.sleep(1);
+    }
+
     public static void unloadModule(String modulename, ITestDevice device) throws Exception {
         device.executeShellCommand("rmmod" + " " + modulename);
         TimeUnit.SECONDS.sleep(1);

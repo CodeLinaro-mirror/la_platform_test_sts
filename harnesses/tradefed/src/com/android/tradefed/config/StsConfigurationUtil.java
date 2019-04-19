@@ -1,7 +1,7 @@
 package com.android.tradefed.config;
 
-import com.android.tradefed.config.ConfigurationDef.OptionDef;
 import com.android.tradefed.log.LogUtil.CLog;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -24,11 +24,11 @@ public class StsConfigurationUtil {
       }
       ConfigurationFactory configFactory = (ConfigurationFactory) ConfigurationFactory.getInstance();
       ConfigurationDef configDef = configFactory.getConfigurationDef(configName, false, null);
-      for(OptionDef option : configDef.getOptionList()) {
-        if (optionNames.contains(option.name)) {
-          options.get(option.name).add(option.value);
+      configDef.getOptionList().forEach(o -> {
+        if (optionNames.contains(o.name)) {
+          options.get(o.name).add(o.value);
         }
-      }
+      });
       return options;
     } catch (ConfigurationException e) {
       CLog.e(e);

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,8 +31,6 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
-import java.util.Map;
-import java.util.HashMap;
 import com.android.ddmlib.Log;
 import java.util.concurrent.Callable;
 import java.math.BigInteger;
@@ -43,6 +41,7 @@ public class SecurityTestCase implements IDeviceTest {
     private static final int RADIX_HEX = 16;
 
     private long kernelStartTime;
+
     // JUnit requires @AfterClass methods to be static, so this can't be an instance variable.
     // Tradefed runs one thread per shard, so a thread-local variable to store which device is
     // being controlled at a time allows us to continue supporting device sharding while adding
@@ -51,150 +50,112 @@ public class SecurityTestCase implements IDeviceTest {
 
     private HostsideOomCatcher oomCatcher = new HostsideOomCatcher(this);
 
-  /** Waits for device to be online, marks the most recent boottime of the device */
-  @Before
-  public void setUp() throws Exception {
-    updateKernelStartTime();
-    // TODO:(badash@): Watch for other things to track.
-    //     Specifically time when app framework starts
+    /**
+     * Waits for device to be online, marks the most recent boottime of the device
+     */
+    @Before
+    public void setUp() throws Exception {
+        getDevice().waitForDeviceAvailable();
+        updateKernelStartTime();
+        // TODO:(badash@): Watch for other things to track.
+        //     Specifically time when app framework starts
 
-    oomCatcher.start();
-  }
-
-  /**
-   * Makes sure the phone is online, and the ensure the current boottime is within 2 seconds (due to
-   * rounding) of the previous boottime to check if The phone has crashed.
-   */
-  @After
-  public void tearDown() throws Exception {
-    oomCatcher.stop(getDevice().getSerialNumber());
-
-    try {
-      getDevice().waitForDeviceAvailable(90 * 1000);
-    } catch (DeviceNotAvailableException e) {
-      // Force a disconnection of all existing sessions to see if that unsticks adbd.
-      getDevice().executeAdbCommand("reconnect");
-      getDevice().waitForDeviceAvailable(30 * 1000);
+        oomCatcher.start();
     }
 
-    if (oomCatcher.isOomDetected()) {
-      // we don't need to check kernel start time if we intentionally rebooted because oom
-      updateKernelStartTime();
-      switch (oomCatcher.getOomBehavior()) {
-        case FAIL_AND_LOG:
-          fail("The device ran out of memory.");
-          break;
-        case PASS_AND_LOG:
-          Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
-          break;
-        case FAIL_NO_LOG:
-          fail();
-          break;
-      }
-    } else {
-      String uptime = getDevice().executeShellCommand("cat /proc/uptime");
-      if (uptime.indexOf(".") < 0) {
-        // Device likely has not finished rebooting, sleep and try again.
-        Thread.sleep(60000);
-        getDevice().waitForDeviceAvailable(120 * 1000);
-        uptime = getDevice().executeShellCommand("cat /proc/uptime");
-      }
-      assertTrue(
-          "Phone has had a hard reset",
-          (System.currentTimeMillis() / 1000
-                  - Integer.parseInt(uptime.substring(0, uptime.indexOf('.')))
-                  - kernelStartTime
-              < 2));
+    /**
+     * Makes sure the phone is online, and the ensure the current boottime is within 2 seconds
+     * (due to rounding) of the previous boottime to check if The phone has crashed.
+     */
+    @After
+    public void tearDown() throws Exception {
+        oomCatcher.stop(getDevice().getSerialNumber());
 
-      logAndTerminateTestProcesses();
+        try {
+            getDevice().waitForDeviceAvailable(90 * 1000);
+        } catch (DeviceNotAvailableException e) {
+            // Force a disconnection of all existing sessions to see if that unsticks adbd.
+            getDevice().executeAdbCommand("reconnect");
+            getDevice().waitForDeviceAvailable(30 * 1000);
+        }
 
-      // TODO(badash@): add ability to catch runtime restart
-      getDevice().disableAdbRoot();
+        if (oomCatcher.isOomDetected()) {
+            // we don't need to check kernel start time if we intentionally rebooted because oom
+            updateKernelStartTime();
+            switch (oomCatcher.getOomBehavior()) {
+                case FAIL_AND_LOG:
+                    fail("The device ran out of memory.");
+                    break;
+                case PASS_AND_LOG:
+                    Log.logAndDisplay(Log.LogLevel.INFO, LOG_TAG, "Skipping test.");
+                    break;
+                case FAIL_NO_LOG:
+                    fail();
+                    break;
+            }
+        } else {
+            long deviceTime = getDeviceUptime() + kernelStartTime;
+            long hostTime = System.currentTimeMillis() / 1000;
+            assertTrue("Phone has had a hard reset", (hostTime - deviceTime) < 2);
+
+            logAndTerminateTestProcesses();
+
+            // TODO(badash@): add ability to catch runtime restart
+            getDevice().disableAdbRoot();
+        }
     }
-  }
 
-  /**
-   * Reboot the device once a test class completes to shrink failure domains caused by unstable
-   * tests.
-   */
-  @AfterClass
-  public static void postTestReboot() throws Exception {
-    // TODO(b/74410388): Remove this once stability has improved
-    // Unable to use getDevice here due to static scope
-    ITestDevice device = sDevice.get();
-    if (device != null) {
-      CLog.logAndDisplay(LogLevel.INFO, "Rebooting device " + device.getSerialNumber());
-      device.rebootUntilOnline();
-      device.waitForDeviceAvailable();
-      CLog.logAndDisplay(LogLevel.INFO, "Device " + device.getSerialNumber() + " back online.");
+    /**
+     * Reboot the device once a test class completes to shrink failure domains caused by unstable
+     * tests.
+     */
+    @AfterClass
+    public static void postTestReboot() throws Exception {
+        // TODO(b/74410388): Remove this once stability has improved
+        // Unable to use getDevice here due to static scope
+        ITestDevice device = sDevice.get();
+        if (device != null) {
+            CLog.logAndDisplay(LogLevel.INFO, "Rebooting device " + device.getSerialNumber());
+            device.rebootUntilOnline();
+            device.waitForDeviceAvailable();
+            CLog.logAndDisplay(LogLevel.INFO,
+                    "Device " + device.getSerialNumber() + " back online.");
+        }
     }
-  }
 
-  /** {@inheritDoc} */
-  @Override
-  public ITestDevice getDevice() {
-    return sDevice.get();
-  }
-
-  /** {@inheritDoc} */
-  @Override
-  public void setDevice(ITestDevice device) {
-    sDevice.set(device);
-  }
-
-// TODO convert existing assertMatches*() to RegexUtils.assertMatches*()
-// b/123237827
-  @Deprecated
-  public void assertMatches(String pattern, String input) throws Exception {
-    RegexUtils.assertContains(pattern, input);
-  }
-
-  @Deprecated
-  public void assertMatchesMultiLine(String pattern, String input) throws Exception {
-    RegexUtils.assertContainsMultiline(pattern, input);
-  }
-
-  @Deprecated
-  public void assertNotMatches(String pattern, String input) throws Exception {
-    RegexUtils.assertNotContains(pattern, input);
-  }
-
-  @Deprecated
-  public void assertNotMatchesMultiLine(String pattern, String input) throws Exception {
-    RegexUtils.assertNotContainsMultiline(pattern, input);
-  }
-
-  /** Check if a driver is present on a machine */
-  protected boolean containsDriver(ITestDevice device, String driver) throws Exception {
-    String result = device.executeShellCommand("ls -Zl " + driver);
-    if (result.contains("No such file or directory")) {
-      return false;
+    /** {@inheritDoc} */
+    @Override
+    public ITestDevice getDevice() {
+        return sDevice.get();
     }
-    return true;
-  }
 
-  /**
-   * Use {@link NativeDevice#enableAdbRoot()} internally.
-   *
-   * <p>The test methods calling this function should run even if enableAdbRoot fails, which is why
-   * the return value is ignored. However, we may want to act on that data point in the future.
-   */
-  protected boolean enableAdbRoot(ITestDevice device) throws DeviceNotAvailableException {
-    if (device.enableAdbRoot()) {
-      return true;
-    } else {
-      CLog.w("\"enable-root\" set to false! Root is required to check if device is vulnerable.");
-      return false;
+    /** {@inheritDoc} */
+    @Override
+    public void setDevice(ITestDevice device) {
+        sDevice.set(device);
     }
-  }
 
-  /** Allows a STS test to pass if called after a planned reboot. */
-  protected void updateKernelStartTime() throws Exception {
-    String uptime = getDevice().executeShellCommand("cat /proc/uptime");
-    kernelStartTime =
-        System.currentTimeMillis() / 1000
-            - Integer.parseInt(uptime.substring(0, uptime.indexOf('.')));
-  }
+    // TODO convert existing assertMatches*() to RegexUtils.assertMatches*()
+    // b/123237827
+    @Deprecated
+    public void assertMatches(String pattern, String input) throws Exception {
+        RegexUtils.assertContains(pattern, input);
+    }
+
+    @Deprecated
+    public void assertMatchesMultiLine(String pattern, String input) throws Exception {
+        RegexUtils.assertContainsMultiline(pattern, input);
+    }
+
+    @Deprecated
+    public void assertNotMatches(String pattern, String input) throws Exception {
+        RegexUtils.assertNotContains(pattern, input);
+    }
+
+    @Deprecated
+    public void assertNotMatchesMultiLine(String pattern, String input) throws Exception {
+        RegexUtils.assertNotContainsMultiline(pattern, input);
+    }
 
     /**
      * Runs a provided function that collects a String to test against kernel pointer leaks.
@@ -256,66 +217,109 @@ public class SecurityTestCase implements IDeviceTest {
         return false;
     }
 
-  /**
-   * Queries the device for any test binaries which are still running. Those found will be dumped
-   * to stdout, then killed.
-   */
-  private void logAndTerminateTestProcesses() {
-    ITestDevice device = getDevice();
-
-    Set<String> danglingPgids = new HashSet<String>();
-
-    try {
-      // Get all pid, command pairs.
-      String rawProcessList = device.executeShellCommand("ps -Ao pid,name,pgid");
-      String[] processLines = rawProcessList.split("\n");
-
-      // Extract all PIDs and commands. Format of line is "PID COMMAND"
-      for (int i=0; i<processLines.length; ++i) {
-        String[] tokens = processLines[i].trim().split("\\s+");
-        if (3 != tokens.length) {
-          CLog.i("process entry doesn't tokenize as expected, skipping: " + processLines[i]);
-          continue;
+    /**
+     * Check if a driver is present on a machine.
+     * deprecated: use AdbUtils.stat() instead!
+     */
+    @Deprecated
+    protected boolean containsDriver(ITestDevice mDevice, String driver) throws Exception {
+        String result = mDevice.executeShellCommand("ls -Zl " + driver);
+        if(result.contains("No such file or directory")) {
+            return false;
         }
-        String pid = tokens[0];
-        // Strip any brackets from the process name
-        String name = tokens[1].replaceAll("\\[|\\]", "");
-        String pgid = tokens[2];
-        // All STS poc binaries are stored in /data/local/tmp
-        if (name.startsWith("Bug") || name.startsWith("CVE")) {
-          danglingPgids.add(pgid);
-          CLog.w("Found dangling test process %s with PID %s, PGID %s", name, pid, pgid);
-        }
-      }
-    } catch (DeviceNotAvailableException e) {
-      CLog.logAndDisplay(LogLevel.ERROR,
-          "DeviceNotAvailableException encountered while querying device for dangling test " +
-          "processes.");
-      return;
+        return true;
     }
 
-    try {
-      if (danglingPgids.size() > 0) {
-        CLog.logAndDisplay(LogLevel.WARN, "Found " + danglingPgids.size() +
-            " dangling test process group(s). Terminating...");
+    /**
+     * Use {@link NativeDevice#enableAdbRoot()} internally.
+     *
+     * The test methods calling this function should run even if enableAdbRoot fails, which is why
+     * the return value is ignored. However, we may want to act on that data point in the future.
+     */
+    protected boolean enableAdbRoot(ITestDevice device) throws DeviceNotAvailableException {
+        if (device.enableAdbRoot()) {
+            return true;
+        } else {
+            CLog.e("\"enable-root\" set to false! " +
+                    "Root is required to check if device is vulnerable.");
+            return false;
+        }
+    }
 
-        for (String pgid : danglingPgids) {
-          if (Long.parseLong(pgid) <= 1) {
-            CLog.e("PGID %s allegedly a dangling STS group, ignoring.", pgid);
-            continue;
+    private long getDeviceUptime() throws DeviceNotAvailableException {
+        String uptime = getDevice().executeShellCommand("cat /proc/uptime");
+        return Long.parseLong(uptime.substring(0, uptime.indexOf('.')));
+    }
+
+    /**
+     * Allows a test to pass if called after a planned reboot.
+     */
+    public void updateKernelStartTime() throws DeviceNotAvailableException {
+        long uptime = getDeviceUptime();
+        kernelStartTime = (System.currentTimeMillis() / 1000) - uptime;
+    }
+
+    /**
+     * Queries the device for any test binaries which are still running. Those found will be dumped
+     * to stdout, then killed.
+     */
+    private void logAndTerminateTestProcesses() {
+        ITestDevice device = getDevice();
+
+        Set<String> danglingPgids = new HashSet<String>();
+
+        try {
+            // Get all pid, command pairs.
+            String rawProcessList = device.executeShellCommand("ps -Ao pid,name,pgid");
+            String[] processLines = rawProcessList.split("\n");
+
+            // Extract all PIDs and commands. Format of line is "PID COMMAND"
+            for (int i=0; i<processLines.length; ++i) {
+                String[] tokens = processLines[i].trim().split("\\s+");
+                if (3 != tokens.length) {
+                    CLog.i("process entry doesn't tokenize as expected, skipping: " +
+                            processLines[i]);
+                    continue;
+                }
+                String pid = tokens[0];
+                // Strip any brackets from the process name
+                String name = tokens[1].replaceAll("\\[|\\]", "");
+                String pgid = tokens[2];
+                // All STS poc binaries are stored in /data/local/tmp
+                if (name.startsWith("Bug") || name.startsWith("CVE")) {
+                    danglingPgids.add(pgid);
+                    CLog.w("Found dangling test process %s with PID %s, PGID %s", name, pid, pgid);
+                }
+            }
+        } catch (DeviceNotAvailableException e) {
+            CLog.logAndDisplay(LogLevel.ERROR,
+                    "DeviceNotAvailableException encountered while querying device for " +
+                    "dangling test processes.");
+            return;
+        }
+
+        try {
+            if (danglingPgids.size() > 0) {
+                CLog.logAndDisplay(LogLevel.WARN, "Found " + danglingPgids.size() +
+                        " dangling test process group(s). Terminating...");
+
+                for (String pgid : danglingPgids) {
+                    if (Long.parseLong(pgid) <= 1) {
+                        CLog.e("PGID %s allegedly a dangling STS group, ignoring.", pgid);
+                        continue;
+                    }
+                    String killCommand = "kill -9 -" + pgid;
+                    CLog.i(killCommand);
+                    String killOutput = device.executeShellCommand(killCommand);
+                    CLog.i(killOutput);
+              }
           }
-          String killCommand = "kill -9 -" + pgid;
-          CLog.i(killCommand);
-          String killOutput = device.executeShellCommand(killCommand);
-          CLog.i(killOutput);
+        } catch (DeviceNotAvailableException e) {
+            CLog.logAndDisplay(LogLevel.ERROR,
+                    "DeviceNotAvailableException encountered while attempting to terminate " +
+                    "dangling test processes.");
         }
-      }
-    } catch (DeviceNotAvailableException e) {
-      CLog.logAndDisplay(LogLevel.ERROR,
-          "DeviceNotAvailableException encountered while attempting to terminate dangling " +
-          "test processes.");
     }
-  }
 
     public HostsideOomCatcher getOomCatcher() {
         return oomCatcher;

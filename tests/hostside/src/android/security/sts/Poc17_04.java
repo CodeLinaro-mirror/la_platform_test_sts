@@ -237,4 +237,20 @@ public class Poc17_04 extends SecurityTestCase {
       String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
       assertMatchesMultiLine("Disabled CONFIG_CP_ACCESS in kernelconfig", logcatOut);
     }
+
+    /**
+     * b/32475556
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    @Test
+    public void testPocCVE_2017_0585() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/system/lib64/libwifi-service.so") ||
+                containsDriver(getDevice(), "/system/lib/libwifi-service.so")) {
+            AdbUtils.runCommandLine("logcat -c", getDevice());
+            AdbUtils.runPoc("CVE-2017-0585", getDevice(), 60);
+            String logcatOut = AdbUtils.runCommandLine("logcat -d", getDevice());
+            assertNotMatchesMultiLine("SSID AAAAAAAAAAAAAAAAAAAAAAAAA", logcatOut);
+        }
+    }
 }

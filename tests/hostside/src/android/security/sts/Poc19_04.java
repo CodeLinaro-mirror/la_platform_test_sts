@@ -27,21 +27,6 @@ import static org.junit.Assert.*;
 public class Poc19_04 extends SecurityTestCase {
 
     /**
-     * CVE-2018-11904-16
-     */
-    @RootPermissionTest(minPatchLevel = "2019-04")
-    @Test
-    public void testPocCVE_2018_11904_16() throws Exception {
-        enableAdbRoot(getDevice());
-        assertTrue(AdbUtils.isWifiConnected(getDevice()));
-        AdbUtils.runCommandLine("dmesg -c", getDevice());
-        AdbUtils.runPocNoOutput("CVE-2018-11904-16", getDevice(), 60);
-        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatchesMultiLine(
-                "CVE-2018-11904.*?SME timed out while disabling power save", dmesgOut);
-    }
-
-    /**
      * b/129357521
      */
     @RootPermissionTest(minPatchLevel = "2019-04")
@@ -61,6 +46,52 @@ public class Poc19_04 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.enableWifi(getDevice());
         AdbUtils.runPocNoOutput("CVE-2018-11925", getDevice(), 60);
+    }
+
+    /**
+     * b/111127063
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_10() throws Exception {
+        enableAdbRoot(getDevice());
+        assertTrue(AdbUtils.isWifiConnected(getDevice()));
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-10", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while retrieving Class A statistics", dmesgOut);
+    }
+
+    /**
+     * CVE-2018-11904-13
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_13() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-13", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while requesting full power"
+                +".*?iwpriv Full Power completed", dmesgOut);
+    }
+
+    /**
+     * CVE-2018-11904-16
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_16() throws Exception {
+        enableAdbRoot(getDevice());
+        assertTrue(AdbUtils.isWifiConnected(getDevice()));
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-16", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while disabling power save", dmesgOut);
     }
 
     /**
@@ -90,21 +121,5 @@ public class Poc19_04 extends SecurityTestCase {
 
         assertNotMatchesMultiLine(
                 "CVE-2018-11904.*?SME timed out while retrieving txrx_rate", dmesgOut);
-    }
-
-    /**
-     * CVE-2018-11904-13
-     */
-    @RootPermissionTest(minPatchLevel = "2019-04")
-    @Test
-    public void testPocCVE_2018_11904_13() throws Exception {
-        enableAdbRoot(getDevice());
-        AdbUtils.enableWifi(getDevice());
-        AdbUtils.runCommandLine("dmesg -c", getDevice());
-        AdbUtils.runPocNoOutput("CVE-2018-11904-13", getDevice(), 60);
-        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatchesMultiLine(
-                "CVE-2018-11904.*?SME timed out while requesting full power"
-                +".*?iwpriv Full Power completed", dmesgOut);
     }
 }

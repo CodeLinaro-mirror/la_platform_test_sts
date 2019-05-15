@@ -372,6 +372,12 @@
         <!-- Bulletin 2018-08 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2018-9411->/data/local/tmp/CVE-2018-9411" />
+        <option name="push" value="CVE-2018-11819->/data/local/tmp/CVE-2018-11819" />
+
+        <!--__________________-->
+        <!-- Bulletin 2018-09 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2017-18314->/data/local/tmp/CVE-2017-18314" />
 
         <!--__________________-->
         <!-- Bulletin 2019-02 -->
@@ -379,14 +385,10 @@
         <option name="push" value="CVE-2018-13900->/data/local/tmp/CVE-2018-13900" />
 
         <!--__________________-->
-        <!-- Bulletin 2018-09 -->
+        <!-- Bulletin 2019-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2017-18314->/data/local/tmp/CVE-2017-18314" />
-
-        <!-- Bulletin 2019-07 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
-        <option name="push" value="CVE-2019-2346->/data/local/tmp/CVE-2019-2346" />
+        <option name="push" value="CVE-2018-11869->/data/local/tmp/CVE-2018-11869" />
+        <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
 
         <!--__________________-->
         <!-- Bulletin 2019-05 -->
@@ -395,14 +397,10 @@
         <option name="push" value="CVE-2018-11904-2->/data/local/tmp/CVE-2018-11904-2" />
 
         <!--__________________-->
-        <!-- Bulletin 2018-08 -->
+        <!-- Bulletin 2019-07 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2018-11819->/data/local/tmp/CVE-2018-11819" />
-
-        <!--__________________-->
-        <!-- Bulletin 2019-04 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
+        <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
+        <option name="push" value="CVE-2019-2346->/data/local/tmp/CVE-2019-2346" />
 
         <option name="append-bitness" value="true" />
     </target_preparer>

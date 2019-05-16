@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import java.util.concurrent.Callable;
 
 @RootPermissionTest
 public class Poc16_10 extends SecurityTestCase {
@@ -251,4 +252,38 @@ public class Poc16_10 extends SecurityTestCase {
         String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
         assertNotMatchesMultiLine("CVE-2016-3860 Kernel Leaks Data", logcat);
     }
+
+   /**
+    *  b/30402628
+    */
+    @RootPermissionTest(minPatchLevel = "2016-10")
+    public void testPocCVE_2016_6685() throws Exception {
+        getDevice().nonBlockingReboot();
+        getDevice().waitForDeviceAvailable();
+        updateKernelStartTime();
+
+        enableAdbRoot(getDevice());
+        // screen has to be unlocked so as for dmesg output
+        AdbUtils.runCommandLine("input keyevent 82", getDevice());
+
+        String dmesg = AdbUtils.runCommandLine("dmesg | grep mi2s_snd_s", getDevice());
+        String pattern = "msm-dai-q6-mi2s-quat.210 ";
+        String[] lines = dmesg.split("\n");
+
+        assertNotKernelPointer(new Callable<String>() {
+            int index = 0;
+            @Override
+            public String call() {
+                for (; index < lines.length; index++) {
+                    String line = lines[index];
+                    int startIndex = line.indexOf(pattern);
+                    if (startIndex == -1) {
+                        continue;
+                    }
+                    return line.substring(startIndex + pattern.length());
+                }
+                return null;
+            }
+        }, null);
+     }
 }

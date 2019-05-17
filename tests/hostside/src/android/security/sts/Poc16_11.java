@@ -179,4 +179,18 @@ public class Poc16_11 extends SecurityTestCase {
             AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2014-9874", getDevice(), 60);
         }
     }
+
+    /*
+     *  b/31498159
+     */
+    @RootPermissionTest(minPatchLevel = "2016-11")
+    public void testPocCVE_2016_6752() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/qseecom")){
+            AdbUtils.runCommandLine("dmesg -c" ,getDevice());
+            AdbUtils.runPoc("CVE-2016-6752", getDevice(), 60);
+            String dmesg = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine("[aA]{8}", dmesg);
+        }
+    }
 }

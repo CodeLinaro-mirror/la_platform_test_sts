@@ -79,6 +79,37 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2018-11904-11
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_11() throws Exception {
+        enableAdbRoot(getDevice());
+        getDevice().executeShellCommand("input keyevent KEYCODE_WAKEUP");
+        getDevice().disableKeyguard();
+        AdbUtils.runCommandLine("am start com.android.cts.hotspot/.MainActivity", getDevice());
+        Thread.sleep(1);
+
+        AdbUtils.runCommandLine("am broadcast -a com.android.cts.hotspot.TEST_ACTION "
+                                + "-p com.android.cts.hotspot --es HOTSPOT turnOn",getDevice());
+
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-11", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+
+        getDevice().executeShellCommand("input keyevent KEYCODE_WAKEUP");
+        getDevice().disableKeyguard();
+        AdbUtils.runCommandLine("am start com.android.cts.hotspot/.MainActivity", getDevice());
+        Thread.sleep(1);
+
+        AdbUtils.runCommandLine("am broadcast -a com.android.cts.hotspot.TEST_ACTION "
+                                + "-p com.android.cts.hotspot --es HOTSPOT turnOff",getDevice());
+
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while retrieving rssi", dmesgOut);
+    }
+
+    /**
      * CVE-2018-11904-13
      */
     @RootPermissionTest(minPatchLevel = "2019-04")

@@ -60,12 +60,7 @@ public class Poc16_08 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-08")
     public void testPocCVE_2016_3836() throws Exception {
         enableAdbRoot(getDevice());
-
-        AdbUtils.runCommandLine("logcat -c" , getDevice());
-        AdbUtils.runPoc("CVE-2016-3836", getDevice(), 60);
-
-        String logcat =  AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertMatchesMultiLine("leaked stats2: 0x0", logcat);
+        AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-3836", getDevice(), 60);
     }
 
     /**

@@ -49,6 +49,21 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2018-11878
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11878() throws Exception {
+        enableAdbRoot(getDevice());
+        assertTrue(AdbUtils.isWifiConnected(getDevice()));
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11878", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine("failed to wait on bcnMissRateComp"
+                          +".*?getBcnMissRateCB.*?invalid context magic", dmesgOut);
+    }
+
+    /**
      * b/111127854
      */
     @RootPermissionTest(minPatchLevel = "2019-04")
@@ -153,21 +168,6 @@ public class Poc19_04 extends SecurityTestCase {
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine(
                 "wlan_hdd_set_filter.*?failure waiting for pkt_filter_comp_var", dmesgOut);
-    }
-
-    /**
-     * CVE-2018-11904-16
-     */
-    @RootPermissionTest(minPatchLevel = "2019-04")
-    @Test
-    public void testPocCVE_2018_11904_16() throws Exception {
-        enableAdbRoot(getDevice());
-        assertTrue(AdbUtils.isWifiConnected(getDevice()));
-        AdbUtils.runCommandLine("dmesg -c", getDevice());
-        AdbUtils.runPocNoOutput("CVE-2018-11904-16", getDevice(), 60);
-        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
-        assertNotMatchesMultiLine(
-                "CVE-2018-11904.*?SME timed out while disabling power save", dmesgOut);
     }
 
     /**

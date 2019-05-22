@@ -49,6 +49,21 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2018-11878
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11878() throws Exception {
+        enableAdbRoot(getDevice());
+        assertTrue(AdbUtils.isWifiConnected(getDevice()));
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11878", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine("failed to wait on bcnMissRateComp"
+                          +".*?getBcnMissRateCB.*?invalid context magic", dmesgOut);
+    }
+
+    /**
      * b/111127854
      */
     @RootPermissionTest(minPatchLevel = "2019-04")

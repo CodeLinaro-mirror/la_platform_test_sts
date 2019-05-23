@@ -26,7 +26,7 @@ import org.junit.runner.RunWith;
 public class Poc18_03 extends SecurityTestCase {
 
     /**
-     * b/70986337
+     * b/66969318
      */
     @RootPermissionTest(minPatchLevel = "2018-03")
     @Test
@@ -44,7 +44,7 @@ public class Poc18_03 extends SecurityTestCase {
         //Wait for device to reboot
         getDevice().waitForDeviceAvailable(50*1000);
         updateKernelStartTime();
-        assertNotMatchesMultiLine(".*HAS A CORRUPTED REAR GUARD.*", out);
+        assertNotMatchesMultiLine("HAS A CORRUPTED REAR GUARD", out);
     }
 
     /**

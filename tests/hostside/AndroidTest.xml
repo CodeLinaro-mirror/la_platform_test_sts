@@ -300,9 +300,9 @@
         <!--__________________-->
         <!-- Bulletin 2018-03 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2017-6286->/data/local/tmp/CVE-2017-6286" />
         <option name="push" value="CVE-2017-13252->/data/local/tmp/CVE-2017-13252" />
 
+        <!--__________________-->
         <!-- Bulletin 2018-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-8269->/data/local/tmp/CVE-2017-8269" />
@@ -341,7 +341,7 @@
     </target_preparer>
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
-
+        <option name="push" value="CVE-2017-628632->/data/local/tmp/CVE-2017-6286" />
         <option name="append-bitness" value="false" />
     </target_preparer>
 

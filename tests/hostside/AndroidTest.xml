@@ -268,6 +268,7 @@
     </target_preparer>
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
+        <option name="push" value="CVE-2016-839132->/data/local/tmp/CVE-2016-8391" />
         <option name="push" value="CVE-2017-628632->/data/local/tmp/CVE-2017-6286" />
         <option name="append-bitness" value="false" />
     </target_preparer>

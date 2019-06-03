@@ -235,9 +235,28 @@ public class Poc16_10 extends SecurityTestCase {
     public void testPocCVE_2016_6683() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/binder/state")) {
-            String sysPath="cat /sys/kernel/debug/binder/state";
-            String result = AdbUtils.runCommandLine(sysPath, getDevice());
-            assertNotMatchesMultiLine("(?!0{16})[a-fA-F0-9]{16}$", result);
+            String sysPath="cat /sys/kernel/debug/binder/state | grep delivered";
+            String deliveredMsg = AdbUtils.runCommandLine(sysPath, getDevice());
+            String searchPattern = ": ";
+            //  each line is seperated by '\n', when vulneralbility is detected,
+            //  it will show something like as follows as an exemple:
+            //  "  buffer 66190: ffffff8004800100 size 4:0 delivered"
+            String[] lines = deliveredMsg.split("\n");
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int startIndex = line.indexOf(searchPattern);
+                        if (startIndex == -1) {
+                            continue;
+                        }
+                        return line.substring(startIndex + searchPattern.length());
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

@@ -126,6 +126,21 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2018-11904-14
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_14() throws Exception {
+        enableAdbRoot(getDevice());
+        assertTrue(AdbUtils.isWifiConnected(getDevice()));
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-14", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine("wlan_hdd_get_roam_rssi.*?SME timeout while retrieving RSSI",
+                                dmesgOut);
+    }
+
+    /**
      * CVE-2018-11904-17
      */
     @RootPermissionTest(minPatchLevel = "2019-04")

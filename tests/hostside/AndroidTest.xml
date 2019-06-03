@@ -362,6 +362,7 @@
         <option name="push" value="CVE-2018-11904-11->/data/local/tmp/CVE-2018-11904-11" />
         <option name="push" value="CVE-2018-11904-13->/data/local/tmp/CVE-2018-11904-13" />
         <option name="push" value="CVE-2018-11904-14->/data/local/tmp/CVE-2018-11904-14" />
+        <option name="push" value="CVE-2018-11904-15->/data/local/tmp/CVE-2018-11904-15" />
         <option name="push" value="CVE-2018-11904-17->/data/local/tmp/CVE-2018-11904-17" />
         <option name="push" value="CVE-2018-11925->/data/local/tmp/CVE-2018-11925" />
         <option name="push" value="CVE-2018-11869->/data/local/tmp/CVE-2018-11869" />

@@ -270,10 +270,7 @@ public class Poc16_10 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-10")
     @Test
     public void testPocCVE_2016_6685() throws Exception {
-        getDevice().nonBlockingReboot();
-        getDevice().waitForDeviceAvailable();
-        updateKernelStartTime();
-
+        safeReboot();
         enableAdbRoot(getDevice());
         // screen has to be unlocked so as for dmesg output
         AdbUtils.runCommandLine("input keyevent 82", getDevice());

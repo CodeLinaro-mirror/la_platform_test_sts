@@ -248,6 +248,7 @@
         <option name="push" value="Bug-35950805->/data/local/tmp/Bug-35950805" />
         <option name="push" value="Bug-35139833->/data/local/tmp/Bug-35139833" />
         <option name="push" value="Bug-35468048->/data/local/tmp/Bug-35468048" />
+        <option name="push" value="CVE-2017-8257->/data/local/tmp/CVE-2017-8257" />
 
         <!--__________________-->
         <!-- Bulletin 2017-08 -->

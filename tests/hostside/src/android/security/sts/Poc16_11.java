@@ -113,8 +113,18 @@ public class Poc16_11 extends SecurityTestCase {
     @Test
     public void testPocCVE_2016_6750() throws Exception {
         enableAdbRoot(getDevice());
-        String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/smp2p/int_stats" , getDevice());
-        assertMatchesMultiLine("ffffff8001472008", result);
+        String driver = "/sys/kernel/debug/smp2p/int_stats";
+        // | Processor | Incoming Id | Incoming # | Outgoing # | Base Ptr |   Mask   |
+        // | modem (1) |          59 |          8 |          5 | ffffff800083a008 | 00004000 |
+        //                                                       ^^^ 11th field split by "| "
+
+        if (containsDriver(getDevice(), driver)) {
+            assertNotKernelPointer(() -> {
+                enableAdbRoot(getDevice());
+                String result = AdbUtils.runCommandLine("cat " + driver , getDevice());
+                return result.split("\\| ")[11];
+            }, getDevice());
+        }
     }
 
     /**

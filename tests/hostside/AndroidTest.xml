@@ -118,6 +118,7 @@
         <!--__________________-->
         <!-- Bulletin 2016-11 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2016-6752->/data/local/tmp/CVE-2016-6752" />
         <option name="push" value="CVE-2016-6728->/data/local/tmp/CVE-2016-6728" />
         <option name="push" value="CVE-2016-3906->/data/local/tmp/CVE-2016-3906" />
         <option name="push" value="CVE-2016-3907->/data/local/tmp/CVE-2016-3907" />
@@ -347,6 +348,7 @@
 
     <target_preparer class="com.android.tradefed.targetprep.suite.SuiteApkInstaller">
         <option name="cleanup-apks" value="true" />
+        <option name="test-file-name" value="OomCatcher.apk" />
     </target_preparer>
 
     <test class="com.android.compatibility.common.tradefed.testtype.JarHostTest" >

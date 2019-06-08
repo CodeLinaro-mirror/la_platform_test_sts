@@ -26,7 +26,7 @@ public class Poc16_09 extends SecurityTestCase {
 
     //Highs
     /**
-     *  b/31243641
+     *  b/28967028
      */
     @RootPermissionTest(minPatchLevel = "2016-09")
     @Test

@@ -85,6 +85,7 @@ TRADEFED_JAR="tradefed"
 
 
 JARS="${TRADEFED_JAR}
+  loganalysis
   hosttestlib
   compatibility-host-util
   sts-tradefed"

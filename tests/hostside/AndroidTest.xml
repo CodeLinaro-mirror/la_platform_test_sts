@@ -42,6 +42,7 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2016-3768->/data/local/tmp/CVE-2016-3768" />
         <option name="push" value="CVE-2016-3807->/data/local/tmp/CVE-2016-3807" />
+        <option name="push" value="CVE-2016-3808->/data/local/tmp/CVE-2016-3808" />
 
         <!--__________________-->
         <!-- Bulletin 2016-08 -->

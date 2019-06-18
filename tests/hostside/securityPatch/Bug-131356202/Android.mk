@@ -23,7 +23,6 @@ LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 LOCAL_STATIC_LIBRARIES := \
     libbinderthreadstate \
     libbase \
-    libcutils \
     libhidlbase \
     libhidltransport \
     libhwbinder \
@@ -44,6 +43,7 @@ LOCAL_STATIC_LIBRARIES := \
 
 LOCAL_SHARED_LIBRARIES := \
     liblog \
+    libcutils \
     libprocessgroup \
     libvndksupport
 

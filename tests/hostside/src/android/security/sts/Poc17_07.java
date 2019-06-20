@@ -203,4 +203,14 @@ public class Poc17_07 extends SecurityTestCase {
             }
         }
     }
+
+    /**
+     * b/72386819
+     */
+    @RootPermissionTest(minPatchLevel = "2017-07")
+    @Test
+    public void testPocCVE_2017_8257() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-8257", getDevice(), 360);
+    }
  }

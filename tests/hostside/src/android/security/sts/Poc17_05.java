@@ -196,4 +196,16 @@ public class Poc17_05 extends SecurityTestCase {
             }
         }
     }
+
+    /**
+     * CVE-2016-5854
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2016_5854() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/sp_kernel")) {
+            AdbUtils.runPocNoOutput("CVE-2016-5854", getDevice(), 60);
+        }
+    }
 }

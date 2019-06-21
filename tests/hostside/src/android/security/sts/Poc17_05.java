@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2017 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -148,4 +148,14 @@ public class Poc17_05 extends SecurityTestCase {
             assertNotMatchesMultiLine("QSEECOM: qseecom_mdtp_cipher_dip: error allocating", dmesg);
         }
     }
+
+    /**
+     * b/72459929
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    public void testPocCVE_2016_10294() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-10294", getDevice(), 350);
+    }
+
 }

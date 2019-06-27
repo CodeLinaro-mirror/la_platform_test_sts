@@ -153,6 +153,7 @@ public class Poc17_05 extends SecurityTestCase {
      * b/72459929
      */
     @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
     public void testPocCVE_2016_10294() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-10294", getDevice(), 350);

@@ -216,4 +216,16 @@ public class Poc17_01 extends SecurityTestCase {
         // sleep to allow time for device to reboot.
         Thread.sleep(60000);
     }
+
+    /**
+     *  b/72495139
+     */
+    @RootPermissionTest(minPatchLevel = "2017-01")
+    @Test
+    public void testPocCVE_2016_8433() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/sec")) {
+            AdbUtils.runPoc("CVE-2016-8433", getDevice(), 60);
+        }
+    }
 }

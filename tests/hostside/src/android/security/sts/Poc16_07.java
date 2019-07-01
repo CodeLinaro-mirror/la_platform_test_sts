@@ -147,4 +147,16 @@ public class Poc16_07 extends SecurityTestCase {
            assertNotMatches("ep0out request list: flags: 0x11",result);
         }
     }
+
+  /**
+   *  b/72507320
+   */
+  @RootPermissionTest(minPatchLevel = "2016-07")
+  @Test
+  public void testPocCVE_2016_3808() throws Exception {
+    enableAdbRoot(getDevice());
+    if (containsDriver(getDevice(), "/dev/spidev6.1")) {
+      AdbUtils.runPocNoOutput("CVE-2016-3808", getDevice(), 60);
+    }
+  }
 }

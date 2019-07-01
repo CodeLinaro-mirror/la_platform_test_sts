@@ -253,4 +253,17 @@ public class Poc17_04 extends SecurityTestCase {
             assertNotMatchesMultiLine("SSID AAAAAAAAAAAAAAAAAAAAAAAAA", logcatOut);
         }
     }
-}
+
+    /**
+     * b/72461894
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    @Test
+    public void testPocCVE_2017_6425() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-6425", getDevice(), 60);
+        }
+    }
+ }
+

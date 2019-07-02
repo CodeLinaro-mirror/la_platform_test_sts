@@ -57,6 +57,7 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2016-3768->/data/local/tmp/CVE-2016-3768" />
         <option name="push" value="CVE-2016-3807->/data/local/tmp/CVE-2016-3807" />
+        <option name="push" value="CVE-2016-3808->/data/local/tmp/CVE-2016-3808" />
 
         <!--__________________-->
         <!-- Bulletin 2016-08 -->
@@ -158,6 +159,7 @@
         <option name="push" value="CVE-2016-8456->/data/local/tmp/CVE-2016-8456" />
         <option name="push" value="CVE-2016-8455->/data/local/tmp/CVE-2016-8455" />
         <option name="push" value="CVE-2016-8475->/data/local/tmp/CVE-2016-8475" />
+        <option name="push" value="CVE-2016-8433->/data/local/tmp/CVE-2016-8433" />
 
         <!--__________________-->
         <!-- Bulletin 2017-02 -->
@@ -208,6 +210,7 @@
         <option name="push" value="CVE-2016-10234->/data/local/tmp/CVE-2016-10234" />
         <option name="push" value="CVE-2017-0584->/data/local/tmp/CVE-2017-0584" />
         <option name="push" value="Bug-32551280->/data/local/tmp/Bug-32551280" />
+        <option name="push" value="CVE-2017-6425->/data/local/tmp/CVE-2017-6425" />
 
         <!--__________________-->
         <!-- Bulletin 2017-05 -->

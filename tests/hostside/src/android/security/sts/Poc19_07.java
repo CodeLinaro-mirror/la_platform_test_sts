@@ -37,4 +37,17 @@ public class Poc19_07 extends SecurityTestCase {
     int status = AdbUtils.runPocGetExitStatus("Bug-131356202", getDevice(), 60);
     assertTrue("PoC returned exit status " + status, status == 0);
   }
+
+    /**
+     * CVE-2019-2330
+     */
+    @RootPermissionTest(minPatchLevel = "2019-07")
+    @Test
+    public void testPocCVE_2019_2330() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/ion")) {
+            AdbUtils.runPocNoOutput("CVE-2019-2330", getDevice(), 60);
+            getDevice().waitForDeviceNotAvailable(60_000);
+        }
+    }
 }

@@ -34,12 +34,7 @@ public class Poc18_01 extends SecurityTestCase {
     enableAdbRoot(getDevice());
     AdbUtils.runCommandLine("logcat -c", getDevice());
     if(containsDriver(getDevice(), "/dev/graphics/fb0")) {
-      AdbUtils.runPoc("CVE-2017-15849", getDevice(), 60);
-      Thread.sleep(2000);
-      String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-      assertNotMatchesMultiLine(
-          "Fatal signal 11 \\(SIGSEGV\\).*>>> /system/bin/surfaceflinger <<<",
-          logcat);
+        AdbUtils.runPocAssertNoCrashes("CVE-2017-15849", getDevice(), "surfaceflinger");
     }
   }
 }

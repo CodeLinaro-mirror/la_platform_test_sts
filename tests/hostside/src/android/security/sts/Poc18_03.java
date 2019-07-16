@@ -54,11 +54,7 @@ public class Poc18_03 extends SecurityTestCase {
     @Test
     public void testPocCVE_2017_13252() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("logcat -c", getDevice());
-        AdbUtils.runPoc("CVE-2017-13252", getDevice(), 30);
-        String output = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatchesMultiLine(">>> /system/bin/mediadrmserver <<<[^\\n]*\\n" +
-                                  "[^\\n]*signal 11 \\(SIGSEGV\\)", output);
+        AdbUtils.runPocAssertNoCrashes("CVE-2017-13252", getDevice(), "mediadrmserver");
         // CTS begins the next test before device finishes rebooting,
         // Wait for device to reboot
         getDevice().waitForDeviceAvailable(60000);

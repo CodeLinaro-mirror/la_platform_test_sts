@@ -70,12 +70,7 @@ public class Poc17_09 extends SecurityTestCase {
     @Test
     public void testPocCVE_2017_0779() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("logcat -c", getDevice());
-        AdbUtils.runPoc("Bug-38340117", getDevice(), 30);
-        String logcatOutput = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatchesMultiLine("Fatal signal 11 \\(SIGSEGV\\)" +
-                         "[\\s\\n\\S]*>>> /system/bin/" +
-                         "audioserver <<<", logcatOutput);
+        AdbUtils.runPocAssertNoCrashes("CVE-2017-0779", getDevice(), "audioserver");
     }
 
     /**

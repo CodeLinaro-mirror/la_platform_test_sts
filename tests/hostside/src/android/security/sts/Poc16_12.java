@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +17,7 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import java.util.concurrent.Callable;
 
 @RootPermissionTest
 public class Poc16_12 extends SecurityTestCase {
@@ -174,10 +175,31 @@ public class Poc16_12 extends SecurityTestCase {
      */
     @RootPermissionTest(minPatchLevel = "2016-12")
     public void testPocCVE_2016_6757() throws Exception {
+        String sysKernelMdpBufferString = "/sys/kernel/debug/mdp/buffers";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/buffers")) {
-            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/mdp/buffers", getDevice());
-            assertNotMatchesMultiLine("ihdl=0x(?!0{16})[a-fA-F0-9]{16}",result);
+        if(containsDriver(getDevice(), sysKernelMdpBufferString)) {
+            String cmdLine = String.format("cat %s", sysKernelMdpBufferString);
+            String result = AdbUtils.runCommandLine(cmdLine, getDevice());
+            // info leak sample :
+            // "pnum=9 state=ACTIVE  addr=0x0000000002140000 size=15921152 ihdl=0xffffffc0875a39c0 alloc_time=1336.179392202"
+            // "pnum=9 state=CLEANUP addr=0x0000000002140000 size=15921152 ihdl=0xffffffc0875a39c0 alloc_time=1336.162770223"
+            String[] lines = result.split("\n");
+            String pattern = "ihdl=0x";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length());
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

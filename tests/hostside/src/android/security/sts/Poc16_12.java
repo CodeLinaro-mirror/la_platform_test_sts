@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,8 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
+
+import java.util.concurrent.Callable;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_12 extends SecurityTestCase {
@@ -238,6 +240,25 @@ public class Poc16_12 extends SecurityTestCase {
     @Test
     public void testPocCVE_2016_8402() throws Exception {
         enableAdbRoot(getDevice());
-        assertFalse(AdbUtils.runPocCheckExitCode("CVE-2016-8402", getDevice(), 60));
+        String out = AdbUtils.runPoc("CVE-2016-8402", getDevice());
+        // info leak sample :
+        // "Match file=/sys/kernel//debug/binder/proc//1053, buf=  buffer 1340419: ffffff8007500050 size 4:0 delivered"
+        String[] lines = out.split("\n");
+        assertNotKernelPointer(new Callable<String>() {
+          int index = 1;  //  offset by to ignore info header
+          @Override
+          public String call() {
+            for (; index < lines.length; index++) {
+              String line = lines[index];
+              if (!line.contains("/sys/kernel//debug/binder/proc")) {
+                continue;
+              }
+
+              String[] fields = line.split(":");
+              return fields[1].trim();
+            }
+            return null;
+          }
+        }, null);
     }
 }

@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,8 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
+
+import java.util.concurrent.Callable;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_12 extends SecurityTestCase {
@@ -222,12 +224,30 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8408() throws Exception {
+        String kernelFile= "/sys/kernel/debug/nvmap/iovmm/allocations";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/allocations")){
+        if(containsDriver(getDevice(), kernelFile)){
             String output = AdbUtils.runPoc("CVE-2016-8408", getDevice(), 60);
-            assertNotMatchesMultiLine("Match file=/sys/kernel/debug/nvmap/"+
-                                      "iovmm/allocations.*buf=.*[a-fA-F0-9]{16}",
-                                       output);
+            // info leak sample :
+            // "Match file=/sys/kernel/debug/nvmap/iovmm/allocations, " +
+            // "buf=                                             0        128K 3d000001      3      1      0      1 ffffffc007eae800"
+            String[] lines = output.split("\n");
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;  //  offset by to ignore info header
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        if (!line.contains(kernelFile)) {
+                            continue;
+                        }
+
+                        String[] fields = line.split("\\s+");
+                        return fields[fields.length - 1].trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

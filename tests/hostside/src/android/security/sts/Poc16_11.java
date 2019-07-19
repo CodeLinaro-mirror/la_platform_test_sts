@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,6 +20,7 @@ import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import java.util.concurrent.Callable;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_11 extends SecurityTestCase {
@@ -51,7 +52,25 @@ public class Poc16_11 extends SecurityTestCase {
             String run_cmd =
             "cat /sys/fs/cgroup/debug.cgroup_css_links";
             String result = AdbUtils.runCommandLine(run_cmd, getDevice());
-            assertNotMatchesMultiLine("[\\s](?!0{16})[a-fA-F0-9]{16}[\\s]",result);
+            //  info leak sample :
+            // "css_set ffffffc03d994000"
+            String[] lines = result.split("\n");
+            String pattern = "css_set";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length()).trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

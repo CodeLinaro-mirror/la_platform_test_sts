@@ -1,5 +1,5 @@
 /**
- * Copyright (C) 2018 The Android Open Source Project
+ * Copyright (C) 2019 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,6 +21,8 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
+
+import java.util.concurrent.Callable;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_12 extends SecurityTestCase {
@@ -67,8 +69,25 @@ public class Poc16_12 extends SecurityTestCase {
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/sys/kernel/debug/ion/clients/qseecom-kernel-0")){
       String out = AdbUtils.runPoc("CVE-2016-8401", getDevice());
-      assertNotMatchesMultiLine("qsecom:[\\s\\n]*[0-9a-fA-F]+ :[\\s\\n]*[0-9a-fA-F]+" +
-                       " : [a-f0-9A-F]{7,15}[^0]", out);
+      // info leak sample :
+      // "qsecom:             1000 :                1 : ffffffc09b6e3b00"
+      String[] lines = out.split("\n");
+      assertNotKernelPointer(new Callable<String>() {
+        int index = 1;  //  offset by to ignore info header
+        @Override
+        public String call() {
+          for (; index < lines.length; index++) {
+            String line = lines[index];
+            if (!line.contains("qsecom:")) {
+              continue;
+            }
+
+            String[] fields = line.split(":");
+            return fields[fields.length - 1].trim();
+          }
+          return null;
+        }
+      }, null);
     }
   }
 

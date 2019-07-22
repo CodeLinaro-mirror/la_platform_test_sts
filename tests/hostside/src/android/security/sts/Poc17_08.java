@@ -18,6 +18,7 @@ package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
 import java.util.Scanner;
+import java.util.concurrent.Callable;
 
 @RootPermissionTest
 public class Poc17_08 extends SecurityTestCase {
@@ -85,8 +86,26 @@ public class Poc17_08 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/qbt1000")) {
             String pocOut = AdbUtils.runPoc("Bug-35644510", getDevice(), 60);
-            assertNotMatchesMultiLine("KERNEL ADDRESS LEAKED = 0x[a-f0-9]" +
-                             "{16}", pocOut);
+            // info leak sample:
+            // "[+] Opened qbtp1000 device"
+            // "KERNEL ADDRESS LEAKED = 0xffffffc0f364fe90"
+            String[] lines = pocOut.split("\n");
+            String pattern = "KERNEL ADDRESS LEAKED = 0x";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length());
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

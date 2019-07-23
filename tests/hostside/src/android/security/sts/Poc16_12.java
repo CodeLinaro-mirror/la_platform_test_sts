@@ -111,11 +111,32 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8403() throws Exception {
+        String kernelFile = "/sys/kernel/debug/ghsic_data_xport/status";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_data_xport/status")) {
+        if(containsDriver(getDevice(), kernelFile)) {
             String out = AdbUtils.runPoc("CVE-2016-8403", getDevice(), 60);
-            assertNotMatchesMultiLine("INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
-                             "[\\s\\n]*[0-9a-fA-F]+", out);
+            // info leak sample :
+            // "Match file=/sys/kernel/debug/ghsic_data_xport/status, buf=#PORT:0 port#:   ffffffc0668c9800"
+            String[] lines = out.split("\n");
+            String pattern = "port#:";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        if (!line.contains(kernelFile)) {
+                            continue;
+                        }
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length()).trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

@@ -21,6 +21,7 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
+import java.util.concurrent.Callable;
 
 import java.util.concurrent.Callable;
 
@@ -97,11 +98,32 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8404() throws Exception {
+        String kernelFile = "/sys/kernel/debug/ghsic_ctrl_xport/status";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_ctrl_xport/status")) {
+        if(containsDriver(getDevice(), kernelFile)) {
             String out = AdbUtils.runPoc("CVE-2016-8404", getDevice(), 60);
-            assertNotMatchesMultiLine("INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port:" +
-                             "[\\s\\n]*[0-9a-fA-F]+", out);
+            // info leak sample :
+            // "Match file=/sys/kernel/debug/ghsic_ctrl_xport/status, buf=#PORT:0 port: ffffffc066892400"
+            String[] lines = out.split("\n");
+            String pattern = "port:";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        if (!line.contains(kernelFile)) {
+                            continue;
+                        }
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length()).trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 
@@ -111,11 +133,32 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8403() throws Exception {
+        String kernelFile = "/sys/kernel/debug/ghsic_data_xport/status";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/ghsic_data_xport/status")) {
+        if(containsDriver(getDevice(), kernelFile)) {
             String out = AdbUtils.runPoc("CVE-2016-8403", getDevice(), 60);
-            assertNotMatchesMultiLine("INFO_LEAK=#PORT:*[0-9]+[\\s\\n]*port#:" +
-                             "[\\s\\n]*[0-9a-fA-F]+", out);
+            // info leak sample :
+            // "Match file=/sys/kernel/debug/ghsic_data_xport/status, buf=#PORT:0 port#:   ffffffc0668c9800"
+            String[] lines = out.split("\n");
+            String pattern = "port#:";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        if (!line.contains(kernelFile)) {
+                            continue;
+                        }
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length()).trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 
@@ -211,10 +254,31 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_6757() throws Exception {
+        String sysKernelMdpBufferString = "/sys/kernel/debug/mdp/buffers";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/mdp/buffers")) {
-            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/mdp/buffers", getDevice());
-            assertNotMatchesMultiLine("ihdl=0x(?!0{16})[a-fA-F0-9]{16}",result);
+        if(containsDriver(getDevice(), sysKernelMdpBufferString)) {
+            String cmdLine = String.format("cat %s", sysKernelMdpBufferString);
+            String result = AdbUtils.runCommandLine(cmdLine, getDevice());
+            // info leak sample :
+            // "pnum=9 state=ACTIVE  addr=0x0000000002140000 size=15921152 ihdl=0xffffffc0875a39c0 alloc_time=1336.179392202"
+            // "pnum=9 state=CLEANUP addr=0x0000000002140000 size=15921152 ihdl=0xffffffc0875a39c0 alloc_time=1336.162770223"
+            String[] lines = result.split("\n");
+            String pattern = "ihdl=0x";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length());
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 
@@ -229,9 +293,25 @@ public class Poc16_12 extends SecurityTestCase {
             AdbUtils.runCommandLine("dmesg -c" , getDevice());
             AdbUtils.runPoc("CVE-2016-8407", getDevice(), 60);
             String result = AdbUtils.runCommandLine("dmesg" , getDevice());
-            assertNotMatchesMultiLine("dev (?!0{16})[a-zA-Z0-9]{16} "+
-                             "req [\\s]* \\(null\\) req->buf [\\s]*\\"+
-                             "(null\\)",result);
+            // info leak sample :
+            // "[ 5374.132318] mbim_write: mbim_write: dev ffffffc06c7cca00 req (null) req->buf (null)"
+            String[] lines = result.split("\n");
+            String pattern = "mbim_write: dev";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length()).trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 
@@ -241,12 +321,30 @@ public class Poc16_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-12")
     @Test
     public void testPocCVE_2016_8408() throws Exception {
+        String kernelFile= "/sys/kernel/debug/nvmap/iovmm/allocations";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/nvmap/iovmm/allocations")){
+        if(containsDriver(getDevice(), kernelFile)){
             String output = AdbUtils.runPoc("CVE-2016-8408", getDevice(), 60);
-            assertNotMatchesMultiLine("Match file=/sys/kernel/debug/nvmap/"+
-                                      "iovmm/allocations.*buf=.*[a-fA-F0-9]{16}",
-                                       output);
+            // info leak sample :
+            // "Match file=/sys/kernel/debug/nvmap/iovmm/allocations, " +
+            // "buf=                                             0        128K 3d000001      3      1      0      1 ffffffc007eae800"
+            String[] lines = output.split("\n");
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;  //  offset by to ignore info header
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        if (!line.contains(kernelFile)) {
+                            continue;
+                        }
+
+                        String[] fields = line.split("\\s+");
+                        return fields[fields.length - 1].trim();
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

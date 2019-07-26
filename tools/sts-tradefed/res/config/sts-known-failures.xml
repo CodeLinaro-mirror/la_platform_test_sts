@@ -252,4 +252,7 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
     <!--b/36998372 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.TestMediaCodec#testPocBug_36998372"/>
+
+<!--b/72456874 -->
+   <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_36592202" />
 </configuration>

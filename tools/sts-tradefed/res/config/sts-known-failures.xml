@@ -42,8 +42,6 @@
     <!-- July update -->
     <!-- b/72504427 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2015_8951" />
-    <!-- b/72497746 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_6750" />
     <!-- b/72047557 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_3828" />
     <!-- b/72401026 -->

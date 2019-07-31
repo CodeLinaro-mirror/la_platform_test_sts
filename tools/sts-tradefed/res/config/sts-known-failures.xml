@@ -33,17 +33,11 @@
 
     <!-- b/77147272 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_01#testPocCVE_2016_8475" />
-    <!-- b/72049252 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2014_9874" />
 
     <!-- Test causes device instability, b/77236577 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_03#testPocCVE_2017_0533" />
 
     <!-- July update -->
-    <!-- b/72504427 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2015_8951" />
-    <!-- b/72497746 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_11#testPocCVE_2016_6750" />
     <!-- b/72047557 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2016_3828" />
     <!-- b/72401026 -->
@@ -252,4 +246,15 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
     <!--b/36998372 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.TestMediaCodec#testPocBug_36998372"/>
+
+  <!--September Bulletin Update -->
+  <!--b/72456874 -->
+  <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_36592202" />
+  <!--b/138271966 -->
+  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_07#testPocCVE_2018_11257" />
+  <!--b/72461894 --> 
+  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_04#testPocCVE_2017_6425"/>
+   <!--b/72496730 --> 
+  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8402"/>
+
 </configuration>

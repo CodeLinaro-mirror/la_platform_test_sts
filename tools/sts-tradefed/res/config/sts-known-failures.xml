@@ -247,14 +247,16 @@
     <!--b/36998372 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.TestMediaCodec#testPocBug_36998372"/>
 
-  <!--September Bulletin Update -->
-  <!--b/72456874 -->
-  <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_36592202" />
-  <!--b/138271966 -->
-  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_07#testPocCVE_2018_11257" />
-  <!--b/72461894 --> 
-  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_04#testPocCVE_2017_6425"/>
-   <!--b/72496730 --> 
-  <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8402"/>
+    <!--September Bulletin Update -->
+    <!--b/72456874 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_36592202" />
+    <!--b/138271966 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_07#testPocCVE_2018_11257" />
+    <!--b/72461894 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_04#testPocCVE_2017_6425"/>
+    <!--b/72496730 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8402"/>
+    <!--b/136978628 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_07#testPocBug_131356202"/>
 
 </configuration>

@@ -490,11 +490,43 @@ public class AdbUtils {
     }
 
     /**
-    * Enable wifi on device
+     * Enable wifi on device
      *
      * @param device device to be ran on
      */
     public static void enableWifi(ITestDevice device) throws Exception {
         device.executeShellCommand("svc wifi enable");
+    }
+
+    /**
+     * Insert a kernel module with module parameters
+     *
+     * @param path module name with absolute path
+     * @param params module parameters
+     */
+    public static boolean loadModule(String path, String params, ITestDevice device)
+            throws Exception {
+        String result = device.executeShellCommand("ls -Zl " + path);
+        if (!result.contains("No such file or directory") && params != null && !params.isEmpty()) {
+            device.executeShellCommand("insmod" + " " + path + " " + params);
+            TimeUnit.SECONDS.sleep(1);
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Insert a kernel module
+     *
+     * @param path module name with absolute path
+     */
+    public static boolean loadModule(String path, ITestDevice device) throws Exception {
+        String result = device.executeShellCommand("ls -Zl " + path);
+        if (!result.contains("No such file or directory")) {
+            device.executeShellCommand("insmod" + " " + path);
+            TimeUnit.SECONDS.sleep(1);
+            return true;
+        }
+        return false;
     }
 }

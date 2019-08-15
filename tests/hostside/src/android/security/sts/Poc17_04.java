@@ -22,6 +22,8 @@ import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.concurrent.Callable;
+
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc17_04 extends SecurityTestCase {
 
@@ -106,11 +108,25 @@ public class Poc17_04 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/msm_subsys/adsp")) {
             String pocOut = AdbUtils.runPoc("Bug-32551280", getDevice(), 60);
-            //Regex to match: 64 bit memory address with leading 1's
-            //                64 bit memory address with leading 0's
-            //                32 bit memory addresses
-            assertNotMatchesMultiLine("get 64 bits kernel stack information: " +
-                             "(0xffff[a-fA-F8-9]|0x0000[0-7]|0x)[a-fA-F0-9]{8,11}", pocOut);
+            // info leak sample:
+            // "[+] get 64 bits kernel stack information: 0xffffffc0b3927e70"
+            String[] lines = pocOut.split("\n");
+            String pattern = "get 64 bits kernel stack information: 0x";
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        int index = line.indexOf(pattern);
+                        if (index == -1) {
+                            continue;
+                        }
+                        return line.substring(index + pattern.length());
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

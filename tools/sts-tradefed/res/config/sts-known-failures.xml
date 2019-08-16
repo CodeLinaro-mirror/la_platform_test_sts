@@ -18,17 +18,18 @@
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME" /> Excludes whole package -->
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME.CLASS_NAME" /> Excludes whole class -->
     <!-- <option name="compatibility:exclude-filter" value="MODULE_NAME PACKAGE_NAME.CLASS_NAME#TEST_NAME" /> Excludes individual test -->
+    <!-- b/72334282 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_11#testPocCVE_2017_9702" />
     <!-- b/71648630 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_06#testPocCVE_2017_7370" />
     <!-- waiting to hear back from test team about inconsistent behavior-->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MotionEventTest#testActionOutsideDoesNotContainedObscuredInformation" />
 
-    <!-- bad fix CVE-2017-10997 -->
+    <!-- b/72334028 bad fix CVE-2017-10997 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_10997" />
-    <!-- awaiting ISE confirmation of bad fix b/28675151 -->
+    <!-- b/71909616 awaiting ISE confirmation of bad fix -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_09#testPocCVE_2016_3858" />
-    <!-- awaiting ISE confirmation of bad fix b/32831370 -->
+    <!-- b/72391335 awaiting ISE confirmation of bad fix b/32831370 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_04#testPocCVE_2017_6423_1" />
 
     <!-- b/77147272 -->
@@ -218,7 +219,7 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_6755" />
     <!--b/72496870 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2016_8407" />
-    <!-- b/25070434 -->
+    <!-- b/72509611 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.MediaServerCrashTest#testDrmManagerClientReset" />
     <!-- b/77486542 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.sts.Poc18_09#testPocCVE_2018_9427" />

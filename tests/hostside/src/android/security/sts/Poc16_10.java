@@ -22,6 +22,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.junit.Assert.*;
 import java.util.concurrent.Callable;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc16_10 extends SecurityTestCase {
@@ -145,10 +147,35 @@ public class Poc16_10 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2016-10")
     @Test
     public void testPocCVE_2016_6684() throws Exception {
+        String kernelFile = "/sys/kernel/debug/sync";
         enableAdbRoot(getDevice());
-        if(containsDriver(getDevice(), "/sys/kernel/debug/sync")) {
-            String result = AdbUtils.runCommandLine("cat /sys/kernel/debug/sync", getDevice());
-            assertNotMatchesMultiLine("\\[(?!0{16})[a-fA-F0-9]{16}\\]",result);
+        if(containsDriver(getDevice(), kernelFile)) {
+            String cmdLine = String.format("cat %s | grep \"\\[\"", kernelFile);
+            String result = AdbUtils.runCommandLine(cmdLine, getDevice());
+            String pattern = "\\[([a-fA-F0-9]{8,16})\\]";
+
+            String[] lines = result.split("\n");
+
+            assertNotKernelPointer(new Callable<String>() {
+                int index = 0;
+                @Override
+                public String call() {
+                    for (; index < lines.length; index++) {
+                        String line = lines[index];
+                        // info leak sample :
+                        // "[ffffffc012345678] kgsl-syncsource-pid-953-1: active";
+                        //  check with pattern "\[[0-9a-fA-F]{8,16}\]"
+                        Pattern regexPattern = Pattern.compile(pattern);
+                        Matcher regexMatch = regexPattern.matcher(line);
+                        if (!regexMatch.find()) {
+                           // if line is malformed, skip
+                           continue;
+                        }
+                        return regexMatch.group(1);
+                    }
+                    return null;
+                }
+            }, null);
         }
     }
 

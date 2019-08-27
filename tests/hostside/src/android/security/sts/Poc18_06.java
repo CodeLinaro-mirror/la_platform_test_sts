@@ -36,9 +36,8 @@ public class Poc18_06 extends SecurityTestCase {
           AdbUtils.runCommandLine("logcat -c" , getDevice());
           AdbUtils.runCommandLine("vndservice call display.qservice 36 s16 sdlkfjsadlfkjasdf",
                                   getDevice());
-          String output = AdbUtils.runCommandLine("logcat -d", getDevice());
-          assertNotMatchesMultiLine(">>> /vendor/bin/hw/android.hardware.graphics.composer@.* " +
-                                    "<<<[^\\n]*\\n[^\\n]*signal 11 \\(SIGSEGV\\)", output);
+          AdbUtils.assertNoCrashes(getDevice(),
+                  "android\\.hardware\\.graphics\\.composer@\\d\\.\\d-service");
         }
     }
 

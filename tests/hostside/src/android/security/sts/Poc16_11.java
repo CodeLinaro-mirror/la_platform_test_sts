@@ -154,10 +154,7 @@ public class Poc16_11 extends SecurityTestCase {
     public void testPocCVE_2016_6739() throws Exception {
         if(containsDriver(getDevice(), "/dev/v4l-subdev14")) {
             enableAdbRoot(getDevice());
-            AdbUtils.runCommandLine("logcat -c" , getDevice());
             AdbUtils.runPoc("CVE-2016-6739", getDevice(), 60);
-            String logcatOut =  AdbUtils.runCommandLine("logcat -d", getDevice());
-            assertNotMatchesMultiLine("Fatal signal", logcatOut);
         }
     }
 

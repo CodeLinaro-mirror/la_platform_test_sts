@@ -68,11 +68,7 @@ public class Poc17_12 extends SecurityTestCase {
     @Test
     public void testPocCVE_2017_6276() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runCommandLine("logcat -c", getDevice());
-        AdbUtils.runPocNoOutput("CVE-2017-6276", getDevice(), 60);
-        String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
-        assertNotMatchesMultiLine(
-            "Fatal signal 11.*?>>> /system/bin/mediaserver <<<", logcat);
+        AdbUtils.runPocAssertNoCrashes("CVE-2017-6276", getDevice(), "mediaserver");
     }
 
 }

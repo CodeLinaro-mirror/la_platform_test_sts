@@ -348,6 +348,11 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
 
+        <!--__________________-->
+        <!-- Bulletin 2019-05 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-13919->/data/local/tmp/CVE-2018-13919" />
+
         <option name="append-bitness" value="true" />
     </target_preparer>
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">

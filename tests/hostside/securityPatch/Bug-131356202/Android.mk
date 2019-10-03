@@ -25,8 +25,6 @@ LOCAL_STATIC_LIBRARIES := \
     libbase \
     libcutils \
     libhidlbase \
-    libhidltransport \
-    libhwbinder \
     libutils \
     android.hardware.cas@1.0 \
     android.hardware.graphics.bufferqueue@1.0 \

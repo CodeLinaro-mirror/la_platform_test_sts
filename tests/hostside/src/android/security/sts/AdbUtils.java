@@ -450,4 +450,19 @@ public class AdbUtils {
         }
         fail(error.toString());
     }
+
+    /**
+     * Insert a kernel module
+     *
+     * @param path module name with absolute path
+     */
+    public static boolean loadModule(String path, ITestDevice device) throws Exception {
+        String result = device.executeShellCommand("ls -Zl " + path);
+        if (!result.contains("No such file or directory")) {
+            device.executeShellCommand("insmod" + " " + path);
+            TimeUnit.SECONDS.sleep(1);
+            return true;
+        }
+        return false;
+    }
 }

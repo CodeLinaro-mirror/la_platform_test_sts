@@ -450,4 +450,9 @@ public class AdbUtils {
         }
         fail(error.toString());
     }
+
+    public static void unloadModule(String modulename, ITestDevice device) throws Exception {
+        device.executeShellCommand("rmmod" + " " + modulename);
+        TimeUnit.SECONDS.sleep(1);
+    }
 }

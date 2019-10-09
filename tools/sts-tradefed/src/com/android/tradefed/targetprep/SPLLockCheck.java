@@ -8,7 +8,6 @@ import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.testtype.suite.TestSuiteInfo;
 
-import java.time.LocalDate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -24,23 +23,22 @@ public class SPLLockCheck extends PreconditionPreparer {
     @Option(name="throw-error",
     description = "Whether to throw an error if exclusion criteria matches")
     protected boolean mThrowError = true;
-    
-    private boolean areSplEqual(String deviceSPL, String stsSuiteVersion)
-    {
+
+    private boolean areSplEqual(String deviceSPL, String stsSuiteVersion) {
+        // deviceSPL: YYYY-MM-DD
+        // stsSuiteVersion PLATFORMVERSION_YYYY-MM
         if (deviceSPL != null && stsSuiteVersion != null) {
-            LocalDate deviceSPLDate = LocalDate.parse(deviceSPL);
+            String deviceBulletin = deviceSPL.substring(0, deviceSPL.lastIndexOf('-')); // YYYY-MM
+
             Matcher m = STS_VERSION_REGEX.matcher(stsSuiteVersion);
             if (m.find()) {
-                LocalDate stsSuiteVersionDateUser = LocalDate.parse(m.group(1) + "-01");
-                LocalDate stsSuiteVersionDateKernel = LocalDate.parse(m.group(1) + "-05");
-                if (stsSuiteVersionDateUser.equals(deviceSPLDate) || stsSuiteVersionDateKernel.equals(deviceSPLDate)) {
-                    return true;
-                }
+                String stsSuiteBulletin = m.group(1); // YYYY-MM
+                return deviceBulletin.equals(stsSuiteBulletin);
             }
         }
         return false;
     }
- 
+
     @Override
     public void run(ITestDevice device, IBuildInfo buildInfo)
             throws TargetSetupError, BuildError, DeviceNotAvailableException {

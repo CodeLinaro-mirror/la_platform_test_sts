@@ -96,7 +96,11 @@ public class SecurityTestCase implements IDeviceTest {
         } else {
             long deviceTime = getDeviceUptime() + kernelStartTime;
             long hostTime = System.currentTimeMillis() / 1000;
-            assertTrue("Phone has had a hard reset", (hostTime - deviceTime) < 2);
+
+            String ramoops = AdbUtils.runCommandLine(
+                    "cat /sys/fs/pstore/console-ramoops 2> /dev/null", getDevice()).trim();
+            assertTrue("Phone has had a hard reset" + (ramoops.isEmpty() ? "" : ":\n" + ramoops),
+                    (hostTime - deviceTime) < 2);
 
             logAndTerminateTestProcesses();
 

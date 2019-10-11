@@ -558,15 +558,6 @@ public class AdbUtils {
     }
 
     /**
-     * Enable wifi on device
-     *
-     * @param device device to be ran on
-     */
-    public static void enableWifi(ITestDevice device) throws Exception {
-        device.executeShellCommand("svc wifi enable");
-    }
-
-    /**
      * Insert a kernel module with module parameters
      *
      * @param path module name with absolute path

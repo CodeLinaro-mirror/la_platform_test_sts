@@ -533,27 +533,12 @@ public class AdbUtils {
                     AdbUtils.runCommandLine("rm /data/local/tmp/" + inputFiles[i], device);
                 }
             }
-            if (test_failed == true) {
+            if (test_failed) {
                 Assert.fail("PoC was interrupted");
             }
         }
         if (t.isAlive()) {
             Assert.fail("PoC not completed within timeout of " + timeout + " ms");
-        }
-    }
-
-    /**
-     * Raises assert exception upon crash/error occurence
-     *
-     * @param crashPatternList array of crash log patterns to be checked for
-     * @param logcat String to be parsed
-     */
-    public static void checkCrash(String crashPatternList[], String logcat)
-            throws Exception {
-        for (int i = 0; i < crashPatternList.length; i++) {
-            assertFalse("Crash log pattern found!",
-                    Pattern.compile(crashPatternList[i],
-                            Pattern.MULTILINE).matcher(logcat).find());
         }
     }
 

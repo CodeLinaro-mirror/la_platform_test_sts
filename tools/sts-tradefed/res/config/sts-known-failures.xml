@@ -168,8 +168,6 @@
     <!--Dev Runs -->
     <!--b/72505529 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_10#testPocCVE_2016_6683" />
-    <!--b/74612374 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_03#testPocCVE_2017_13252" />
     <!--b/72379249 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_08#testPocCVE_2017_0727" />
 
@@ -206,10 +204,6 @@
     <!--July Bulletin update -->
     <!--b/72334550 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13286" />
-    <!--b/74613259 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13288" />
-    <!--b/74612223 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13289" />
     <!--b/77875724 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_05#testPocCVE_2017_13315" />
     <!--b/77875177 -->
@@ -217,8 +211,6 @@
 
 
     <!--August Bulletin update -->
-    <!--b/72496417 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc16_12#testPocCVE_2016_8406" />
     <!--b/34896431 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_34896431" />
     <!--b/36998372 -->
@@ -255,5 +247,10 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.TestMediaCodec" />
     <!--b/68342866 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_68342866" />
- 
+
+    <!--December Bulletin Update -->
+    <!--b/117433601 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_11#testPocCVE_2018_9539"/>
+    <!--b/72325614 -->
+    <option name-"compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_12#testPocCVE_2017_14904"/>
 </configuration>

@@ -252,5 +252,5 @@
     <!--b/117433601 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_11#testPocCVE_2018_9539"/>
     <!--b/72325614 -->
-    <option name-"compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_12#testPocCVE_2017_14904"/>
+    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_12#testPocCVE_2017_14904"/>
 </configuration>

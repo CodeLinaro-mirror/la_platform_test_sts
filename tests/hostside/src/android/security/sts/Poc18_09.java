@@ -32,8 +32,7 @@ public class Poc18_09 extends SecurityTestCase {
     @Test
     public void testPocCVE_2018_9427() throws Exception {
         enableAdbRoot(getDevice());
-        String output = AdbUtils.runPoc("Bug-77486542", getDevice(), 30);
-        assertNotMatchesMultiLine("77486542", output);
+        AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2018-9427", getDevice(), 60);
     }
 
     /**

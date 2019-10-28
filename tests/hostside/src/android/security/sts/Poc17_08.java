@@ -59,7 +59,7 @@ public class Poc17_08 extends SecurityTestCase {
     @Test
     public void testPocCVE_2017_10661() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runPoc("Bug-36266767", getDevice(), 300);
+        AdbUtils.runPoc("Bug-36266767", getDevice(), TIMEOUT_NONDETERMINISTIC);
     }
 
     /**

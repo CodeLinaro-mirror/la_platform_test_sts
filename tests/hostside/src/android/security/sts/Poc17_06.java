@@ -80,7 +80,7 @@ public class Poc17_06 extends SecurityTestCase {
     public void testPocCVE_2017_8236_1() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
-            AdbUtils.runPoc("Bug-35047780", getDevice(), 300);
+            AdbUtils.runPoc("Bug-35047780", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 
@@ -92,7 +92,7 @@ public class Poc17_06 extends SecurityTestCase {
     public void testPocCVE_2017_8236_3() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
-          AdbUtils.runPoc("Bug-35048450", getDevice(), 300);
+          AdbUtils.runPoc("Bug-35048450", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 
@@ -104,7 +104,7 @@ public class Poc17_06 extends SecurityTestCase {
     public void testPocCVE_2017_8236_2() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ipa")) {
-          AdbUtils.runPoc("Bug-35047217", getDevice(), 300);
+          AdbUtils.runPoc("Bug-35047217", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 

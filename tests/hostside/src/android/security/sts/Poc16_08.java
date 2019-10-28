@@ -96,7 +96,7 @@ public class Poc16_08 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/kgsl-3d0")) {
             // CVE - kernel crash due to kgsl-3d0 driver vulnerability
-            AdbUtils.runPocNoOutput("CVE-2016-3842", getDevice(), 300);
+            AdbUtils.runPocNoOutput("CVE-2016-3842", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 

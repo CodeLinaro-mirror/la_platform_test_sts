@@ -303,20 +303,6 @@ public class TestMediaCodec extends SecurityTestCase {
     }
 
     /**
-     * Checks for linker errors
-     *
-     * @param binaryName name of the decoder binary
-     * @param logcat String to be parsed
-     */
-    public static boolean isLinkerErrorPresent(String binaryName, String logcat)
-            throws Exception {
-        return Pattern
-                .compile("CANNOT LINK EXECUTABLE \"" + TMP_FILE_PATH
-                        + binaryName + "\"", Pattern.MULTILINE)
-                .matcher(logcat).find();
-    }
-
-    /**
      * Raises assert exception upon malloc debug error occurence
      *
      * @param logcat String to be parsed
@@ -331,26 +317,6 @@ public class TestMediaCodec extends SecurityTestCase {
             assertFalse("malloc debug error found!", Pattern
                     .compile(errorList[i], Pattern.MULTILINE)
                     .matcher(logcat).find());
-        }
-    }
-
-    /**
-     * Checks for codec crash
-     *
-     * @param binaryName Name of the decoder binary
-     * @param errPattern error patterns to be checked for
-     * @param logcat String to be parsed
-     */
-    public static void checkCodecCrash(String binaryName, String errPattern[],
-            String logcat) throws Exception {
-        String genericCrashPattern[] = {
-                "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<\n.*SIGABRT",
-                "name: " + binaryName + "  >>> " + TMP_FILE_PATH + binaryName
-                        + " <<<\n.*SIGSEGV"};
-        AdbUtils.checkCrash(genericCrashPattern, logcat);
-        if (errPattern != null) {
-            AdbUtils.checkCrash(errPattern, logcat);
         }
     }
 
@@ -392,13 +358,7 @@ public class TestMediaCodec extends SecurityTestCase {
                         }
                     }
                 }, TIMEOUT_SEC * 1000, device, inputFiles);
-                String logcatOut = AdbUtils.runCommandLine("logcat -d", device);
-                boolean linkerErrorFound =
-                        isLinkerErrorPresent(binaryName, logcatOut);
-                if (linkerErrorFound != true) {
-                    checkMallocDebugError(logcatOut);
-                    checkCodecCrash(binaryName, errPattern, logcatOut);
-                }
+                AdbUtils.assertNoCrashes(device, binaryName);
             } else {
                 CLog.e("Could not enable malloc debug for " + binaryName);
             }

@@ -73,7 +73,7 @@ public class Poc16_10 extends SecurityTestCase {
     public void testPocCVE_2016_6673() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/camera.pcl")) {
-            AdbUtils.runPoc("CVE-2016-6673", getDevice(), 300);
+            AdbUtils.runPoc("CVE-2016-6673", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 
@@ -209,7 +209,7 @@ public class Poc16_10 extends SecurityTestCase {
     public void testPocCVE_2016_3930() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/sys/kernel/debug/mmc0/mmc0:0001/test")) {
-            AdbUtils.runPoc("CVE-2016-3930", getDevice(), 300);
+            AdbUtils.runPoc("CVE-2016-3930", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 

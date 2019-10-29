@@ -69,7 +69,7 @@ public class Poc17_07 extends SecurityTestCase {
     public void testPocCVE_2017_8267() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/ashmem")) {
-           AdbUtils.runPoc("Bug-34173755", getDevice(), 300);
+           AdbUtils.runPoc("Bug-34173755", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 
@@ -178,7 +178,7 @@ public class Poc17_07 extends SecurityTestCase {
     public void testPocCVE_2017_8265() throws Exception {
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/dev/video33")) {
-          AdbUtils.runPocNoOutput("CVE-2017-8265", getDevice(), 300);
+          AdbUtils.runPocNoOutput("CVE-2017-8265", getDevice(), TIMEOUT_NONDETERMINISTIC);
         }
     }
 

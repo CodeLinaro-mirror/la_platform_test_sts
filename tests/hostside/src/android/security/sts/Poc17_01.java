@@ -96,8 +96,11 @@ public class Poc17_01 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2016-8473", getDevice(), 60);
 
             // Wait for the result
-            Thread.sleep(1);
+            Thread.sleep(1000);
             String vulnerableFile = "/persist/calibration/xtalk";
+            if (!containsDriver(getDevice(), vulnerableFile)) {
+                vulnerableFile = "/vendor/mnt" + vulnerableFile; // b/143855544
+            }
             if (containsDriver(getDevice(), vulnerableFile)) {
                 String result = AdbUtils.runCommandLine("cat " + vulnerableFile, getDevice());
                 assertEquals(result.trim(), "65");

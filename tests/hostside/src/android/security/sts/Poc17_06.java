@@ -132,4 +132,19 @@ public class Poc17_06 extends SecurityTestCase {
             AdbUtils.runPoc("CVE-2017-0451", getDevice(), 60);
         }
     }
+
+    /**
+     * CVE-2016-5864
+     */
+    @RootPermissionTest(minPatchLevel = "2017-06")
+    @Test
+    public void testPocCVE_2016_5864() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/wcd-dsp-glink")) {
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2016-5864", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine("wdsp_glink_write: Link state is Down", dmesgOut);
+        }
+    }
 }

@@ -19,6 +19,7 @@ package android.security.sts;
 import static org.junit.Assert.assertTrue;
 
 import android.platform.test.annotations.RootPermissionTest;
+import android.platform.test.annotations.SecurityTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -48,4 +49,15 @@ public class Poc19_11 extends SecurityTestCase {
         AdbUtils.runPocAssertNoCrashes(
           "CVE-2019-2203", getDevice(), "android\\.hardware\\.drm@\\d\\.\\d-service");
     }
+
+    /**
+     *  Bug-25800375
+     */
+    @SecurityTest(minPatchLevel = "2019-11")
+    @Test
+    public void testPocCVE_2016_0811() throws Exception {
+        AdbUtils.runPocAssertNoCrashes(
+                "CVE-2016-0811", getDevice(), "android\\.hardware\\.drm@\\d\\.\\d-service");
+    }
+
 }

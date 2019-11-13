@@ -159,4 +159,15 @@ public class Poc17_05 extends SecurityTestCase {
         AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-10294", getDevice(), 350);
     }
 
+    /**
+     * CVE-2017-0609
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2017_0609() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/snd/pcmC0D*")) {
+            AdbUtils.runPocNoOutput("CVE-2017-0609", getDevice(), 60);
+        }
+    }
 }

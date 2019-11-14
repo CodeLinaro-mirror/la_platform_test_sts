@@ -168,6 +168,32 @@ public class Poc17_05 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/snd/pcmC0D*")) {
             AdbUtils.runPocNoOutput("CVE-2017-0609", getDevice(), 60);
+         }
+    }
+
+    /**
+     * CVE-2017-0608
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2017_0608() throws Exception {
+        /*
+         * Non StageFright test.
+         */
+        if (containsDriver(getDevice(), "/dev/snd/controlC0")) {
+            AdbUtils.pushResource("/cve_2017_0608.wav", "/sdcard/cve_2017_0608.wav", getDevice());
+            enableAdbRoot(getDevice());
+            AdbUtils.runPocNoOutput("CVE-2017-0608", getDevice(), 60);
+            getDevice().executeShellCommand("input keyevent KEYCODE_WAKEUP");
+            getDevice().disableKeyguard();
+            AdbUtils.runCommandLine("am start -a android.intent.action.VIEW -t audio/wav -d "
+                + "file:///sdcard/cve_2017_0608.wav",getDevice());
+            boolean notAvailable = getDevice().waitForDeviceNotAvailable(120_000);
+            if (!notAvailable) {
+                AdbUtils.runCommandLine("pkill SIGKILL CVE-2017-0608",getDevice());
+                getDevice().nonBlockingReboot();
+                updateKernelStartTime();
+            }
         }
     }
 }

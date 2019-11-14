@@ -232,6 +232,7 @@
         <option name="push" value="CVE-2016-10290->/data/local/tmp/CVE-2016-10290" />
         <option name="push" value="CVE-2017-0606->/data/local/tmp/CVE-2017-0606" />
         <option name="push" value="CVE-2016-10294->/data/local/tmp/CVE-2016-10294" />
+        <option name="push" value="CVE-2017-0609->/data/local/tmp/CVE-2017-0609" />
 
         <!--__________________-->
         <!-- Bulletin 2017-06 -->

@@ -21,6 +21,7 @@ import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import static org.junit.Assert.*;
 
 import java.util.concurrent.Callable;
 
@@ -281,5 +282,24 @@ public class Poc17_04 extends SecurityTestCase {
             AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-6425", getDevice(), 60);
         }
     }
- }
 
+    /**
+     * CVE-2016-10232
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    @Test
+    public void testPocCVE_2016_10232() throws Exception {
+        String readCmd = "cat /sys/kernel/debug/mdp/panel_off";
+        String setCmd = "echo c 1 /sys/kernel/debug/mdp/panel_off";
+        String updateCmd = "echo d -2 /sys/kernel/debug/mdp/panel_off";
+
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/sys/kernel/debug/mdp/panel_off")) {
+            AdbUtils.runCommandLine(setCmd, getDevice());
+            String oldOutput = AdbUtils.runCommandLine(readCmd, getDevice());
+            AdbUtils.runCommandLine(updateCmd, getDevice());
+            String newOutput = AdbUtils.runCommandLine(readCmd, getDevice());
+            assertTrue(newOutput.equals(oldOutput));
+        }
+    }
+}

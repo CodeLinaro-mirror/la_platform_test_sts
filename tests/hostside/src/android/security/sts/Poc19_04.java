@@ -282,4 +282,19 @@ public class Poc19_04 extends SecurityTestCase {
                  "CVE-2018-11904-.*?SME timed out while retrieving statistics", dmesgOut);
         }
     }
+
+    /**
+     * CVE-2018-11904-21
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_21() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.assertWifiConnected(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-21", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*?SME timed out while setting random mac.*?", dmesgOut);
+    }
 }

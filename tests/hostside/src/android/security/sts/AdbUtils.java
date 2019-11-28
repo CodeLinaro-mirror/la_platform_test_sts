@@ -564,8 +564,8 @@ public class AdbUtils {
      * @return true if device connected to Wifi access point
      */
     private static boolean isWifiConnected(ITestDevice device) throws Exception {
-        String Wifistatus = device.executeShellCommand("wpa_cli status");
-        return Wifistatus.contains("COMPLETED");
+        String Wifistatus = device.executeShellCommand("dumpsys wifi | grep mNetworkInfo");
+        return Wifistatus.contains("state: CONNECTED/CONNECTED");
     }
 
     /**

@@ -259,4 +259,8 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testBug_37930177"/>
     <!--b/114102797 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_10#testPocCVE_2018_9515"/>
+
+    <!--January 20 Bulletin Update -->
+    <!--b/143372803 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ARTBootASLRTest#testARTASLR"/>
 </configuration>

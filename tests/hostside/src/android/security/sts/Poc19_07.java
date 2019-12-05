@@ -37,4 +37,20 @@ public class Poc19_07 extends SecurityTestCase {
     int status = AdbUtils.runPocGetExitStatus("Bug-131356202", getDevice(), 60);
     assertTrue("PoC returned exit status " + status, status == 0);
   }
+
+    /**
+     * CVE-2019-2346
+     */
+    @RootPermissionTest(minPatchLevel = "2019-07")
+    @Test
+    public void testPocCVE_2019_2346() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2019-2346", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "modem subsystem failure reason.*?WLAN host driver reinitiation completed",
+                dmesgOut);
+    }
 }

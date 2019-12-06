@@ -99,7 +99,7 @@ public class Poc17_01 extends SecurityTestCase {
             Thread.sleep(1000);
             String vulnerableFile = "/persist/calibration/xtalk";
             if (!containsDriver(getDevice(), vulnerableFile)) {
-                vulnerableFile = "/vendor/mnt" + vulnerableFile; // b/143855544
+                vulnerableFile = "/mnt/vendor" + vulnerableFile; // b/143855544
             }
             if (containsDriver(getDevice(), vulnerableFile)) {
                 String result = AdbUtils.runCommandLine("cat " + vulnerableFile, getDevice());

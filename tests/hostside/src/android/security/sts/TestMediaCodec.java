@@ -331,7 +331,7 @@ public class TestMediaCodec extends SecurityTestCase {
      * @param guardSize Malloc debug guard size
      */
     public static void runDecodeTest(String binaryName, String inputFiles[],
-            String arguments, ITestDevice device, String errPattern[],
+            String arguments, ITestDevice device, String processPatternStrings[],
             int guardSize) throws Exception {
         if (inputFiles != null) {
             for (int i = 0; i < inputFiles.length; i++) {
@@ -358,7 +358,11 @@ public class TestMediaCodec extends SecurityTestCase {
                         }
                     }
                 }, TIMEOUT_SEC * 1000, device, inputFiles);
+
                 AdbUtils.assertNoCrashes(device, binaryName);
+                if (processPatternStrings != null) {
+                    AdbUtils.assertNoCrashes(device, processPatternStrings);
+                }
             } else {
                 CLog.e("Could not enable malloc debug for " + binaryName);
             }

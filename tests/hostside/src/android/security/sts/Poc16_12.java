@@ -376,4 +376,17 @@ public class Poc16_12 extends SecurityTestCase {
           }
         }, null);
     }
+
+    /**
+     *  b/31253255
+     */
+    @RootPermissionTest(minPatchLevel = "2016-12")
+    @Test
+    public void testPocCVE_2016_8391() throws Exception {
+        enableAdbRoot(getDevice());
+        if(containsDriver(getDevice(), "/dev/msm_aac") && containsDriver(getDevice(), "/dev/ion")) {
+            // device reboots due to kernel panic in vulnerable build
+            AdbUtils.runPoc("CVE-2016-8391", getDevice(), 300);
+        }
+    }
 }

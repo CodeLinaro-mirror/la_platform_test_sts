@@ -233,4 +233,16 @@ public class Poc17_05 extends SecurityTestCase {
             AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-5347", getDevice(), 60);
         }
     }
+
+    /**
+     * b/35400457
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2017_0613() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/qseecom")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-0613", getDevice(),60);
+        }
+    }
 }

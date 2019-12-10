@@ -50,4 +50,20 @@ public class Poc18_11 extends SecurityTestCase {
     assertNotMatchesMultiLine(
         "msm_vidc.*SFR Message from FW: QC_IMAGE_VERSION_STRING=VIDEO", dmesgOut);
   }
+
+  /**
+   * CVE-2018-11904-2
+   */
+  @RootPermissionTest(minPatchLevel = "2018-11")
+  @Test
+  public void testPocCVE_2018_11904_2() throws Exception {
+    enableAdbRoot(getDevice());
+    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.runCommandLine("dmesg -c", getDevice());
+    AdbUtils.runPocNoOutput("CVE-2018-11904-2", getDevice(), 60);
+    String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+    assertNotMatchesMultiLine(
+        "CVE-2018-11904-2.*SME timed out while retrieving statistics",
+        dmesgOut);
+  }
 }

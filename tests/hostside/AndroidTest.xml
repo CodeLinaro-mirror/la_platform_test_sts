@@ -399,6 +399,11 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2018-11819->/data/local/tmp/CVE-2018-11819" />
 
+        <!--__________________-->
+        <!-- Bulletin 2019-04 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
+
         <option name="append-bitness" value="true" />
     </target_preparer>
     <!-- Support for 64-bit software codecs has been deprecated,                          -->

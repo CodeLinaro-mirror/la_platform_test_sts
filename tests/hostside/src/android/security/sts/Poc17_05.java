@@ -163,6 +163,18 @@ public class Poc17_05 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2016-5868
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2016_5868() throws Exception {
+        enableAdbRoot(getDevice());
+        String enable_USBtethering = "service call connectivity 33 i32 1 s16 text";
+        getDevice().executeShellCommand(enable_USBtethering);
+        assertFalse(containsDriver(getDevice(), "/sys/kernel/debug/rndis_ipa/loopback_enable"));
+    }
+
+    /**
      * b/72459929
      */
     @RootPermissionTest(minPatchLevel = "2017-05")
@@ -219,6 +231,30 @@ public class Poc17_05 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         if (containsDriver(getDevice(), "/dev/sp_kernel")) {
             AdbUtils.runPocNoOutput("CVE-2016-5854", getDevice(), 60);
+        }
+    }
+
+    /**
+     * b/35394329
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2016_5347() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/snd/controlC0")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-5347", getDevice(), 60);
+        }
+    }
+
+    /**
+     * b/35400457
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2017_0613() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/qseecom")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-0613", getDevice(),60);
         }
     }
 }

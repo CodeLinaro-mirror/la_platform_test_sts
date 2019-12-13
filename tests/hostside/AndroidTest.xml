@@ -352,15 +352,23 @@
         <option name="push" value="CVE-2018-9411->/data/local/tmp/CVE-2018-9411" />
 
         <!--__________________-->
-        <!-- Bulletin 2019-07 -->
+        <!-- Bulletin 2019-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
+        <option name="push" value="CVE-2018-11904-17->/data/local/tmp/CVE-2018-11904-17" />
+        <option name="push" value="CVE-2018-11925->/data/local/tmp/CVE-2018-11925" />
+        <option name="push" value="CVE-2018-11869->/data/local/tmp/CVE-2018-11869" />
 
         <!--__________________-->
         <!-- Bulletin 2019-05 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2018-13919->/data/local/tmp/CVE-2018-13919" />
         <option name="push" value="CVE-2018-11904-2->/data/local/tmp/CVE-2018-11904-2" />
+
+        <!--__________________-->
+        <!-- Bulletin 2019-07 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2019-2328->/data/local/tmp/CVE-2019-2328" />
+        <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
 
         <!--__________________-->
         <!-- Bulletin 2019-11 -->
@@ -370,6 +378,7 @@
 
         <option name="append-bitness" value="true" />
     </target_preparer>
+
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
         <option name="push" value="CVE-2017-628632->/data/local/tmp/CVE-2017-6286" />
@@ -380,6 +389,7 @@
         <option name="cleanup-apks" value="true" />
         <option name="test-file-name" value="OomCatcher.apk" />
         <option name="test-file-name" value="MainlineModuleDetector.apk" />
+        <option name="test-file-name" value="hotspot.apk" />
     </target_preparer>
 
     <test class="com.android.compatibility.common.tradefed.testtype.JarHostTest" >

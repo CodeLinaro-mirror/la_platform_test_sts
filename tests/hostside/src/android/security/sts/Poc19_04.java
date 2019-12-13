@@ -34,4 +34,15 @@ public class Poc19_04 extends SecurityTestCase {
         AdbUtils.enableWifi(getDevice());
         AdbUtils.runPocNoOutput("CVE-2018-11869", getDevice(), 60);
     }
+
+    /**
+     * b/129359064
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11925() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11925", getDevice(), 60);
+    }
 }

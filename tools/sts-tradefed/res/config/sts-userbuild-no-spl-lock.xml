@@ -27,13 +27,6 @@
          ones. -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases" />
 
-    <!-- Run CTS tests with @SecurityTest annotation. -->
-    <option name="compatibility:module-arg" value="CtsSecurityBulletinHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-    <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-
-    <!-- Also run tests with legacy CTS @SecurityTest annotation. -->
-    <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
-
     <!-- Exclude list of CTS tests known to fail on user builds -->
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">

@@ -360,6 +360,7 @@
         <!--__________________-->
         <!-- Bulletin 2019-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-11925->/data/local/tmp/CVE-2018-11925" />
         <option name="push" value="CVE-2018-11869->/data/local/tmp/CVE-2018-11869" />
         <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
 

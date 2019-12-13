@@ -18,6 +18,7 @@
     <include name="sts-known-failures" />
     <include name="exclude-future-security-bulletins" />
     <include name="sts-preconditions" />
+    <include name="sts-external-securitytest-annotated-modules" />
 
     <!-- Include empty templates to allow additional reporter configuration via the command line. -->
     <template-include name="reporters" default="empty" />

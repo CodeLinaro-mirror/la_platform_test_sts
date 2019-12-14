@@ -262,4 +262,13 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_10#testPocCVE_2018_9515"/>
     <!--b/79775383 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_06#testPocCVE_2018_9349"/>
+
+    <!--January 20 Bulletin Update -->
+    <!--b/143372803 -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ARTBootASLRTest#testARTASLR"/>
+
+    <!--February 20 Bulletin Update -->
+    <!--b/129359951 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_08#testPocCVE_2018_11819"/>
+
 </configuration>

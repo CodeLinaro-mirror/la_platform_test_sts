@@ -376,6 +376,11 @@
         <option name="push" value="Bug-140879284->/data/local/tmp/Bug-140879284" />
         <option name="push" value="CVE-2019-2203->/data/local/tmp/CVE-2019-2203" />
 
+        <!--__________________-->
+        <!-- Bulletin 2019-04 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-11904-13->/data/local/tmp/CVE-2018-11904-13" />
+
         <option name="append-bitness" value="true" />
     </target_preparer>
 

@@ -74,4 +74,20 @@ public class Poc19_04 extends SecurityTestCase {
         assertNotMatchesMultiLine(
                 "CVE-2018-11904.*?SME timed out while retrieving txrx_rate", dmesgOut);
     }
+
+    /**
+     * CVE-2018-11904-13
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_13() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-13", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while requesting full power"
+                +".*?iwpriv Full Power completed", dmesgOut);
+    }
 }

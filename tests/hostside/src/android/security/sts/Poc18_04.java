@@ -32,4 +32,22 @@ public class Poc18_04 extends SecurityTestCase {
         String vuln_log = "ipa-wan ipa_wwan_ioctl.*AccessOutofRange";
         assertNotMatchesMultiLine(vuln_log, out);
     }
+
+    /**
+     * CVE-2017-11011
+     */
+    @RootPermissionTest(minPatchLevel = "2018-04")
+    public void testPocCVE_2017_11011() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        if (containsDriver(getDevice(), "/dev/spcom") &&
+                containsDriver(getDevice(), "/dev/sp_kernel")) {
+            if (AdbUtils.runPocGetExitStatus("CVE-2017-11011", getDevice(), 60) == 0) {
+                Thread.sleep(3000);
+                String logcat = AdbUtils.runCommandLine("logcat -d", getDevice());
+                assertMatchesMultiLine(
+                "spcom_unregister_client\\(\\) \\[tp\\]id \\[.*\\] done", logcat);
+            }
+        }
+    }
 }

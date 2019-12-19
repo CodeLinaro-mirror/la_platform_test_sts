@@ -37,4 +37,15 @@ public class Poc18_08 extends SecurityTestCase {
           AdbUtils.runPocNoOutput("Bug-35139833", getDevice(), 60);
         }
     }
+
+    /**
+     * b/112277301
+     */
+    @RootPermissionTest(minPatchLevel = "2018-08")
+    @Test
+    public void testPocCVE_2018_11819() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11819", getDevice(), 60);
+    }
 }

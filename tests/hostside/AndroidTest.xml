@@ -351,6 +351,7 @@
         <!--__________________-->
         <!-- Bulletin 2018-08 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-11819->/data/local/tmp/CVE-2018-11819" />
         <option name="push" value="CVE-2018-9411->/data/local/tmp/CVE-2018-9411" />
 
         <!--__________________-->

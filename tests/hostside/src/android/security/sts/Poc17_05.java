@@ -244,4 +244,22 @@ public class Poc17_05 extends SecurityTestCase {
             AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2017-0613", getDevice(),60);
         }
     }
+
+    /**
+     * CVE-2016-5855
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2016_5855() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/sp_kernel")) {
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            if (AdbUtils.runPocGetExitStatus("CVE-2016-5855", getDevice(), 60) == 0) {
+                String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+                assertMatchesMultiLine(
+                        "spcom_handle_lock_ion_buf_command.*?cmd size \\[12\\].*?expected",
+                        dmesgOut);
+            }
+        }
+    }
 }

@@ -28,9 +28,6 @@ import java.util.regex.Pattern;
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class TestMediaCodec extends SecurityTestCase {
 
-    final static int TIMEOUT_SEC = 9 * 60;
-    final static String RESOURCE_ROOT = "/";
-    final static String TMP_FILE_PATH = "/data/local/tmp/";
     final static String HEVCDEC_BINARY = "testhevcdec_sts";
     final static String AVCDEC_BINARY = "testavcdec_sts";
     final static String MPEG2DEC_BINARY = "testmpeg2dec_sts";
@@ -52,8 +49,8 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_64893226.hevc"};
         enableAdbRoot(getDevice());
         runHevcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_64893226.hevc"
-                + " --num_frames -1", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_frames -1", getDevice(),
+                0);
     }
 
     /***********************************************************
@@ -66,9 +63,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_36996978() throws Exception {
         String inputFiles[] = {"bug_36996978.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_36996978.h264", getDevice(),
-                null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     /***********************************************************
@@ -81,9 +77,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_36006815() throws Exception {
         String inputFiles[] = {"bug_36006815.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_36006815.h264",
-                getDevice(), null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-03")
@@ -91,9 +86,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_33982658() throws Exception {
         String inputFiles[] = {"bug_33982658.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_33982658.h264",
-                getDevice(), null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-02")
@@ -102,8 +96,8 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_31999646.h264"};
         enableAdbRoot(getDevice());
         runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_31999646.h264"
-                + " --num_frames -1", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_frames -1", getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-08")
@@ -112,8 +106,8 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_37968755.h264"};
         enableAdbRoot(getDevice());
         runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_37968755.h264"
-                + " --num_frames -1", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_frames -1", getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-08")
@@ -121,9 +115,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_36998372() throws Exception {
         String inputFiles[] = {"bug_36998372.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_36998372.h264",
-                getDevice(), null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-03")
@@ -131,9 +124,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_33816782() throws Exception {
         String inputFiles[] = {"bug_33816782.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_33816782.h264",
-                getDevice(), null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-07")
@@ -142,8 +134,7 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_33974623.h264"};
         enableAdbRoot(getDevice());
         runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_33974623.h264"
-                + " --num_cores 3", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_cores 3", getDevice(), 0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-04")
@@ -151,9 +142,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_33934721() throws Exception {
         String inputFiles[] = {"bug_33934721.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_33934721.h264", getDevice(),
-                null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-03")
@@ -161,9 +151,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_33351708() throws Exception {
         String inputFiles[] = {"bug_33351708.h264"};
         enableAdbRoot(getDevice());
-        runAvcDecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_33351708.h264", getDevice(),
-                null, 0);
+        runAvcDecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0], getDevice(),
+                0);
     }
 
     /***********************************************************
@@ -183,8 +172,8 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_63125953.m2v"};
         enableAdbRoot(getDevice());
         runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_63125953.m2v"
-                + " --num_frames -1", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_frames -1", getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-10")
@@ -193,11 +182,11 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_38207066.m2v"};
         enableAdbRoot(getDevice());
         runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_38207066.m2v"
-                + " --save_output 0 --num_frames -1 --output out.yuv"
-                + " --chroma_format YUV_420P --share_display_buf 0"
-                + " --loopback 0 --display 0 --soc GENERIC",
-                getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0]
+                        + " --save_output 0 --num_frames -1 --output out.yuv"
+                        + " --chroma_format YUV_420P --share_display_buf 0"
+                        + " --loopback 0 --display 0 --soc GENERIC",
+                getDevice(), 0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-11")
@@ -206,8 +195,8 @@ public class TestMediaCodec extends SecurityTestCase {
         String inputFiles[] = {"bug_63316832.m2v"};
         enableAdbRoot(getDevice());
         runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_63316832.m2v"
-                + " --num_frames -1", getDevice(), null, 0);
+                "--input " + AdbUtils.TMP_PATH + inputFiles[0] + " --num_frames -1", getDevice(),
+                0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-12")
@@ -215,10 +204,9 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_63874456() throws Exception {
         String inputFiles[] = {"bug_63874456.m2v"};
         enableAdbRoot(getDevice());
-        runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_63874456.m2v"
-                + " --num_frames -1 --num_cores 1 --max_wd 352 --max_ht 224"
-                + " --arch ARM_NONEON", getDevice(), null, 0);
+        runMpeg2DecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0]
+                + " --num_frames -1 --num_cores 1 --max_wd 352 --max_ht 224" + " --arch ARM_NONEON",
+                getDevice(), 0);
     }
 
     @RootPermissionTest(minPatchLevel = "2017-08")
@@ -226,10 +214,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_37273673() throws Exception {
         String inputFiles[] = {"bug_37273673.m2v"};
         enableAdbRoot(getDevice());
-        runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_37273673.m2v"
-                + " --num_frames -1 --num_cores 1 --max_wd 96 --max_ht 96",
-                getDevice(), null, 0);
+        runMpeg2DecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0]
+                + " --num_frames -1 --num_cores 1 --max_wd 96 --max_ht 96", getDevice(), 0);
     }
 
     @RootPermissionTest(minPatchLevel = "2018-03")
@@ -237,10 +223,8 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_70399408() throws Exception {
         String inputFiles[] = {"bug_70399408.m2v"};
         enableAdbRoot(getDevice());
-        runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_70399408.m2v"
-                + " --num_frames -1 --share_display_buf 1", getDevice(),
-                null, 0);
+        runMpeg2DecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0]
+                + " --num_frames -1 --share_display_buf 1", getDevice(), 0);
     }
 
     @RootPermissionTest(minPatchLevel = "2018-03")
@@ -248,126 +232,83 @@ public class TestMediaCodec extends SecurityTestCase {
     public void testPocBug_70349612() throws Exception {
         String inputFiles[] = {"bug_70349612.m2v"};
         enableAdbRoot(getDevice());
-        runMpeg2DecodeTest(inputFiles,
-                "--input " + TMP_FILE_PATH + "bug_70349612.m2v"
-                + " --num_frames -1 --chroma_format YUV_420SP_UV"
-                + " --share_display_buf 1", getDevice(), null, 0);
+        runMpeg2DecodeTest(inputFiles, "--input " + AdbUtils.TMP_PATH + inputFiles[0]
+                + " --num_frames -1 --chroma_format YUV_420SP_UV" + " --share_display_buf 1",
+                getDevice(), 0);
     }
 
     /**
-     * Calls runDecodeTest with HEVC decoder binary name as argument
+     * Calls runPocAssertNoCrashesNotVulnerable by enabling malloc debug on HEVC decoder binary
      *
      * @param inputFiles files required as input
      * @param arguments arguments for running the binary
      * @param device device to be run on
-     * @param errPattern error patterns to be checked for
      * @param guardSize malloc debug guard size
      */
-    public static void runHevcDecodeTest(String inputFiles[], String arguments,
-            ITestDevice device, String errPattern[], int guardSize)
-            throws Exception {
-        runDecodeTest(HEVCDEC_BINARY, inputFiles, arguments, device, errPattern,
-                guardSize);
-    }
-
-    /**
-     * Calls runDecodeTest with MPEG2 decoder binary name as argument
-     *
-     * @param inputFiles files required as input
-     * @param arguments arguments for running the binary
-     * @param device device to be run on
-     * @param errPattern error patterns to be checked for
-     * @param guardSize Malloc debug guard size
-     */
-    public static void runMpeg2DecodeTest(String inputFiles[], String arguments,
-            ITestDevice device, String errPattern[], int guardSize)
-            throws Exception {
-        runDecodeTest(MPEG2DEC_BINARY, inputFiles, arguments, device,
-                errPattern, guardSize);
-    }
-
-    /**
-     * Calls runDecodeTest with AVC decoder binary name as argument
-     *
-     * @param inputFiles files required as input
-     * @param arguments arguments for running the binary
-     * @param device device to be run on
-     * @param errPattern error patterns to be checked for
-     * @param guardSize Malloc debug guard size
-     */
-    public static void runAvcDecodeTest(String inputFiles[], String arguments,
-            ITestDevice device, String errPattern[], int guardSize)
-            throws Exception {
-        runDecodeTest(AVCDEC_BINARY, inputFiles, arguments, device, errPattern,
-                guardSize);
-    }
-
-    /**
-     * Raises assert exception upon malloc debug error occurence
-     *
-     * @param logcat String to be parsed
-     */
-    public static void checkMallocDebugError(String logcat) throws Exception {
-        String errorList[] =
-                {"HAS A CORRUPTED FRONT GUARD", "HAS A CORRUPTED REAR GUARD",
-                        "USED AFTER FREE", "leaked block of size",
-                        "UNKNOWN POINTER (free)", "HAS INVALID TAG"};
-
-        for (int i = 0; i < errorList.length; i++) {
-            assertFalse("malloc debug error found!", Pattern
-                    .compile(errorList[i], Pattern.MULTILINE)
-                    .matcher(logcat).find());
-        }
-    }
-
-    /**
-     * Pushes input files, runs the PoC and checks for crash and hang
-     *
-     * @param binaryName name of the decoder binary
-     * @param inputFiles files required as input
-     * @param arguments arguments for running the binary
-     * @param device device to be run on
-     * @param errPattern error patterns to be checked for
-     * @param guardSize Malloc debug guard size
-     */
-    public static void runDecodeTest(String binaryName, String inputFiles[],
-            String arguments, ITestDevice device, String processPatternStrings[],
+    public static void runHevcDecodeTest(String inputFiles[], String arguments, ITestDevice device,
             int guardSize) throws Exception {
-        if (inputFiles != null) {
-            for (int i = 0; i < inputFiles.length; i++) {
-                AdbUtils.pushResource(RESOURCE_ROOT + inputFiles[i],
-                        TMP_FILE_PATH + inputFiles[i], device);
-            }
-        }
         String guardSizeStr = "";
         if (guardSize != 0) {
             guardSizeStr = "=" + guardSize;
         }
-        try (AutoCloseable mallocDebug = AdbUtils.withLibcMallocDebug(
-                binaryName, "backtrace guard" + guardSizeStr, device, false)) {
-            if (mallocDebug != null) {
-                AdbUtils.runCommandLine("logcat -c", device);
-                AdbUtils.runWithTimeoutDeleteFiles(new Runnable() {
-                    @Override
-                    public void run() {
-                        try {
-                            AdbUtils.runPocNoOutput(binaryName, device,
-                                    TIMEOUT_SEC + 30, arguments);
-                        } catch (Exception e) {
-                            CLog.w("Exception: " + e.getMessage());
-                        }
-                    }
-                }, TIMEOUT_SEC * 1000, device, inputFiles);
-
-                AdbUtils.assertNoCrashes(device, binaryName);
-                if (processPatternStrings != null) {
-                    AdbUtils.assertNoCrashes(device, processPatternStrings);
-                }
+        try (AutoCloseable mallocDebug = AdbUtils.withLibcMallocDebug(HEVCDEC_BINARY,
+                "backtrace guard" + guardSizeStr, device, false)) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug for " + HEVCDEC_BINARY);
             } else {
-                CLog.e("Could not enable malloc debug for " + binaryName);
+                AdbUtils.runPocAssertNoCrashesNotVulnerable(HEVCDEC_BINARY, arguments, inputFiles,
+                        AdbUtils.TMP_PATH, device);
             }
-        } catch (Exception e) {
-            CLog.w("Exception: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Calls runPocAssertNoCrashesNotVulnerable by enabling malloc debug on MPEG2 decoder binary
+     *
+     * @param inputFiles files required as input
+     * @param arguments arguments for running the binary
+     * @param device device to be run on
+     * @param guardSize malloc debug guard size
+     */
+    public static void runMpeg2DecodeTest(String inputFiles[], String arguments, ITestDevice device,
+            int guardSize) throws Exception {
+        String guardSizeStr = "";
+        if (guardSize != 0) {
+            guardSizeStr = "=" + guardSize;
+        }
+        try (AutoCloseable mallocDebug = AdbUtils.withLibcMallocDebug(MPEG2DEC_BINARY,
+                "backtrace guard" + guardSizeStr, device, false)) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug for " + MPEG2DEC_BINARY);
+            } else {
+                AdbUtils.runPocAssertNoCrashesNotVulnerable(MPEG2DEC_BINARY, arguments, inputFiles,
+                        AdbUtils.TMP_PATH, device);
+            }
+        }
+    }
+
+    /**
+     * Calls runPocAssertNoCrashesNotVulnerable by enabling malloc debug on AVC decoder binary
+     *
+     * @param inputFiles files required as input
+     * @param arguments arguments for running the binary
+     * @param device device to be run on
+     * @param guardSize malloc debug guard size
+     */
+    public static void runAvcDecodeTest(String inputFiles[], String arguments, ITestDevice device,
+            int guardSize) throws Exception {
+        String guardSizeStr = "";
+        if (guardSize != 0) {
+            guardSizeStr = "=" + guardSize;
+        }
+        try (AutoCloseable mallocDebug = AdbUtils.withLibcMallocDebug(AVCDEC_BINARY,
+                "backtrace guard" + guardSizeStr, device, false)) {
+            if (mallocDebug == null) {
+                CLog.e("Could not enable malloc debug for " + AVCDEC_BINARY);
+            } else {
+                AdbUtils.runPocAssertNoCrashesNotVulnerable(AVCDEC_BINARY, arguments, inputFiles,
+                        AdbUtils.TMP_PATH, device);
+            }
         }
     }
 }

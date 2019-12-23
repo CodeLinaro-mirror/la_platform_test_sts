@@ -36,6 +36,40 @@ public class TestMedia extends SecurityTestCase {
      * existing test methods
      ******************************************************************************/
 
+    /**
+     * b/123237974
+     * Vulnerability Behaviour: UAF in audioserver - detection using malloc debug
+     */
+    @RootPermissionTest(minPatchLevel = "2019-06")
+    @Test
+    public void testPocCVE_2019_2096() throws Exception {
+        enableAdbRoot(getDevice());
+        String processName = null;
+        IFileEntry fileEntry =
+                AdbUtils.findFilefromProcessSubstring("android.hardware.audio", getDevice());
+        if (fileEntry != null) {
+            processName = fileEntry.getName();
+        } else {
+            processName = "audioserver";
+        }
+        try (AutoCloseable mallocDebug =
+                AdbUtils.withLibcMallocDebug(processName, "backtrace free_track", getDevice())) {
+            if (mallocDebug == null) {
+                CLog.e("Could not restart " + processName);
+            } else {
+                /*
+                 * sleep is added so that after enabling malloc debug, audioserver comes to a
+                 * stable state before the PoC is run
+                 */
+                Thread.sleep(30000);
+                AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2019-2096", getDevice(),
+                        AdbUtils.TIMEOUT_SEC);
+                Thread.sleep(5000);
+                String processPatternStrings[] = {AdbUtils.escapeRegexSpecialChars(processName)};
+                AdbUtils.assertNoCrashes(getDevice(), true, processPatternStrings);
+            }
+        }
+    }
 
     /******************************************************************************
      * To prevent merge conflicts, add tests for P below this comment, before any

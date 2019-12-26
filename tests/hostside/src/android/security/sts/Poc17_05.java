@@ -275,4 +275,16 @@ public class Poc17_05 extends SecurityTestCase {
             }
         }
     }
+
+    /**
+     *  b/33352393
+     */
+    @RootPermissionTest(minPatchLevel = "2017-05")
+    @Test
+    public void testPocCVE_2016_10293() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/sys/kernel/debug/mdp/panel_reg")) {
+            AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2016-10293", getDevice(),60);
+        }
+    }
 }

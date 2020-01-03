@@ -97,4 +97,19 @@ public class Poc18_11 extends SecurityTestCase {
         "CVE-2018-11904-3.*SME timed out while retrieving firmware status",
         dmesgOut);
   }
+
+  /**
+   * CVE-2018-11904-4
+   */
+  @RootPermissionTest(minPatchLevel = "2018-11")
+  @Test
+  public void testCVE_2018_11904_4() throws Exception {
+    enableAdbRoot(getDevice());
+    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.runCommandLine("dmesg -c", getDevice());
+    AdbUtils.runPocNoOutput("CVE-2018-11904-4", getDevice(), 60);
+    String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+    assertNotMatchesMultiLine(
+        "CVE-2018-11904-4.*SME timed out while retrieving SNR", dmesgOut);
+  }
 }

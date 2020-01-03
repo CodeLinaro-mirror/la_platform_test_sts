@@ -49,6 +49,21 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * b/111127854
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_9() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-9", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(
+                "CVE-2018-11904.*?SME timed out while requesting full power", dmesgOut);
+    }
+
+    /**
      * b/111127063
      */
     @RootPermissionTest(minPatchLevel = "2019-04")

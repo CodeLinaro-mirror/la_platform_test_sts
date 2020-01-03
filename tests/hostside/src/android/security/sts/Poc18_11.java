@@ -34,6 +34,7 @@ public class Poc18_11 extends SecurityTestCase {
     /**
      * Non StageFright test. Crash in video FW while playing video
      */
+    getOomCatcher().setHighMemoryTest();
     enableAdbRoot(getDevice());
     AdbUtils.runCommandLine("dmesg -c", getDevice());
     AdbUtils.pushResource("/cve_2018_5912.mp4", "/sdcard/cve_2018_5912.mp4",

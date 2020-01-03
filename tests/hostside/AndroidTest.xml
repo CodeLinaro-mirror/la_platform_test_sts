@@ -367,12 +367,19 @@
         <option name="push" value="CVE-2018-11904-1->/data/local/tmp/CVE-2018-11904-1" />
 
         <!--__________________-->
+        <!-- Bulletin 2019-02 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-13900->/data/local/tmp/CVE-2018-13900" />
+
+        <!--__________________-->
         <!-- Bulletin 2019-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2018-11904-10->/data/local/tmp/CVE-2018-11904-10" />
+        <option name="push" value="CVE-2018-11904-13->/data/local/tmp/CVE-2018-11904-13" />
+        <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
         <option name="push" value="CVE-2018-11904-17->/data/local/tmp/CVE-2018-11904-17" />
         <option name="push" value="CVE-2018-11925->/data/local/tmp/CVE-2018-11925" />
         <option name="push" value="CVE-2018-11869->/data/local/tmp/CVE-2018-11869" />
-        <option name="push" value="CVE-2018-11904-16->/data/local/tmp/CVE-2018-11904-16" />
 
         <!--__________________-->
         <!-- Bulletin 2019-05 -->
@@ -388,15 +395,6 @@
         <option name="push" value="CVE-2019-2328->/data/local/tmp/CVE-2019-2328" />
         <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
         <option name="push" value="CVE-2019-2346->/data/local/tmp/CVE-2019-2346" />
-
-        <!--__________________-->
-        <!-- Bulletin 2019-04 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2018-11904-13->/data/local/tmp/CVE-2018-11904-13" />
-
-        <!-- Bulletin 2019-02 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-        <option name="push" value="CVE-2018-13900->/data/local/tmp/CVE-2018-13900" />
 
         <option name="append-bitness" value="true" />
     </target_preparer>

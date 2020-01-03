@@ -384,6 +384,7 @@
         <option name="push" value="CVE-2018-13919->/data/local/tmp/CVE-2018-13919" />
         <option name="push" value="CVE-2018-11904-2->/data/local/tmp/CVE-2018-11904-2" />
         <option name="push" value="CVE-2018-11904-3->/data/local/tmp/CVE-2018-11904-3" />
+        <option name="push" value="CVE-2018-11904-4->/data/local/tmp/CVE-2018-11904-4" />
 
         <!--__________________-->
         <!-- Bulletin 2019-07 -->

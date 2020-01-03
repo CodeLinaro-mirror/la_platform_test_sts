@@ -302,4 +302,28 @@ public class Poc17_04 extends SecurityTestCase {
             assertTrue(newOutput.equals(oldOutput));
         }
     }
+
+    /*
+     * CVE-2017-10998
+     */
+    @RootPermissionTest(minPatchLevel = "2017-04")
+    @Test
+    public void testPocCVE_2017_10998() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/msm_g711alaw")
+                && containsDriver(getDevice(), "/dev/ion")) {
+            assertNotKernelPointer(() -> {
+                AdbUtils.runCommandLine("dmesg -c", getDevice());
+                AdbUtils.runPocNoOutput("CVE-2017-10998", getDevice(), 60);
+                String dmesgOut = AdbUtils.runCommandLine(
+                        "dmesg | grep audio_aio_ion_lookup_vaddr", getDevice());
+                String pattern = "multiple hits for vaddr ";
+                int index = dmesgOut.indexOf(pattern);
+                if (index == -1) {
+                    return null;
+                }
+                return dmesgOut.substring(index + pattern.length());
+            }, getDevice());
+        }
+    }
 }

@@ -563,9 +563,34 @@ public class AdbUtils {
      * @param device device to be ran on
      * @return true if device connected to Wifi access point
      */
-    public static boolean isWifiConnected(ITestDevice device) throws Exception {
+    private static boolean isWifiConnected(ITestDevice device) throws Exception {
         String Wifistatus = device.executeShellCommand("wpa_cli status");
         return Wifistatus.contains("COMPLETED");
+    }
+
+    /**
+     * Asserts the wifi connection status is connected.
+     *
+     * Implementated using isWifiConnected() and provides a helpful error message when failing.
+     * Because STS can reboot a device immediately before running a test, wifi might not be
+     * connected before the test runs. We poll wifi until we hit a timeout or wifi is connected.
+     *
+     * @param device device to be ran on
+     */
+    public static void assertWifiConnected(ITestDevice device) throws Exception {
+        // attempts for approximately 15 seconds.
+        for (int i = 0; i < 15; i++) {
+            if (isWifiConnected(device)) {
+                return;
+            }
+            Thread.sleep(1000);
+        }
+        throw new AssertionError(
+                "This test requires a Wi-Fi connection on-device. "
+              + "Please consult the CTS setup guide: "
+              + "https://source.android.com/compatibility/cts/setup#wifi\n"
+              + "Also ensure \"Stay Awake\" is enabled in developer options: "
+              + "https://source.android.com/compatibility/cts/setup#config_device");
     }
 
     /**

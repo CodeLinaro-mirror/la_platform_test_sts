@@ -466,7 +466,6 @@ public class AdbUtils {
         fail(error.toString());
     }
 
-
     /**
      * checks the wifi connection status
      *
@@ -485,20 +484,5 @@ public class AdbUtils {
      */
     public static void enableWifi(ITestDevice device) throws Exception {
         device.executeShellCommand("svc wifi enable");
-    }
-
-    /**
-     * Insert a kernel module
-     *
-     * @param path module name with absolute path
-     */
-    public static boolean loadModule(String path, ITestDevice device) throws Exception {
-        String result = device.executeShellCommand("ls -Zl " + path);
-        if (!result.contains("No such file or directory")) {
-            device.executeShellCommand("insmod" + " " + path);
-            TimeUnit.SECONDS.sleep(1);
-            return true;
-        }
-        return false;
     }
 }

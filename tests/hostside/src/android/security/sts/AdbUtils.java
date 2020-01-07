@@ -516,4 +516,15 @@ public class AdbUtils {
         }
         return false;
     }
+
+    /**
+     * Remove a kernel module
+     *
+     * @param modulename module name
+     * @param device device to be ran on
+     */
+    public static void unloadModule(String modulename, ITestDevice device) throws Exception {
+        device.executeShellCommand("rmmod" + " " + modulename);
+        TimeUnit.SECONDS.sleep(1);
+    }
 }

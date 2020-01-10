@@ -39,6 +39,7 @@
         <option name="push" value="CVE-2017-0705->/data/local/tmp/CVE-2017-0705" />
         <option name="push" value="CVE-2017-8263->/data/local/tmp/CVE-2017-8263" />
 
+        <!--__________________-->
         <!-- Bulletin 2016-04 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2016-2411->/data/local/tmp/CVE-2016-2411" />
@@ -247,7 +248,6 @@
         <!--__________________-->
         <!-- Bulletin 2017-06 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
         <option name="push" value="Bug-35047780->/data/local/tmp/Bug-35047780" />
         <option name="push" value="Bug-35047217->/data/local/tmp/Bug-35047217" />
         <option name="push" value="Bug-35048450->/data/local/tmp/Bug-35048450" />
@@ -275,7 +275,6 @@
         <!--__________________-->
         <!-- Bulletin 2017-08 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
         <option name="push" value="Bug-36266767->/data/local/tmp/Bug-36266767" />
         <option name="push" value="Bug-36591162->/data/local/tmp/Bug-36591162" />
         <option name="push" value="CVE-2017-9678->/data/local/tmp/CVE-2017-9678" />
@@ -299,7 +298,6 @@
         <!--__________________-->
         <!-- Bulletin 2017-10 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
         <option name="push" value="Bug-37093119->/data/local/tmp/Bug-37093119" />
         <option name="push" value="Bug-36817053->/data/local/tmp/Bug-36817053" />
         <option name="push" value="Bug-36730104->/data/local/tmp/Bug-36730104" />
@@ -309,21 +307,14 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-9690->/data/local/tmp/CVE-2017-9690" />
         <option name="push" value="CVE-2017-6264->/data/local/tmp/CVE-2017-6264" />
-        
+
         <!--__________________-->
         <!-- Bulletin 2017-12 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-13167->/data/local/tmp/CVE-2017-13167"/>
         <option name="push" value="CVE-2017-9716->/data/local/tmp/CVE-2017-9716" />
         <option name="push" value="CVE-2017-14897->/data/local/tmp/CVE-2017-14897" />
-
-        <!-- Bulletin 2017-12 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-0701->/data/local/tmp/CVE-2017-0701" />
-
-        <!--__________________-->
-        <!-- Bulletin 2017-12 -->
-        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
 
         <!--__________________-->
         <!-- Bulletin 2018-01 -->
@@ -353,14 +344,12 @@
         <!--__________________-->
         <!-- Bulletin 2018-06 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
-
         <option name="push" value="CVE-2018-9427->/data/local/tmp/CVE-2018-9427" />
-        
+
         <!--__________________-->
         <!-- Bulletin 2018-07 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2018-11257->/data/local/tmp/CVE-2018-11257" />
-
         <option name="push" value="CVE-2018-9421->/data/local/tmp/CVE-2018-9421" />
         <option name="push" value="Bug-77238656->/data/local/tmp/Bug-77238656" />
 

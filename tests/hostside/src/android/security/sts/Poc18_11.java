@@ -59,7 +59,7 @@ public class Poc18_11 extends SecurityTestCase {
   @Test
   public void testPocCVE_2018_11904_2() throws Exception {
     enableAdbRoot(getDevice());
-    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.assertWifiConnected(getDevice());
     AdbUtils.runCommandLine("dmesg -c", getDevice());
     AdbUtils.runPocNoOutput("CVE-2018-11904-2", getDevice(), 60);
     String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
@@ -75,7 +75,7 @@ public class Poc18_11 extends SecurityTestCase {
   @Test
   public void testPocCVE_2018_11904_1() throws Exception {
     enableAdbRoot(getDevice());
-    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.assertWifiConnected(getDevice());
     AdbUtils.runCommandLine("dmesg -c", getDevice());
     AdbUtils.runPocNoOutput("CVE-2018-11904-1", getDevice(), 60);
     String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
@@ -90,7 +90,7 @@ public class Poc18_11 extends SecurityTestCase {
   @Test
   public void testPocCVE_2018_11904_3() throws Exception {
     enableAdbRoot(getDevice());
-    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.assertWifiConnected(getDevice());
     AdbUtils.runCommandLine("dmesg -c", getDevice());
     AdbUtils.runPocNoOutput("CVE-2018-11904-3", getDevice(), 60);
     String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
@@ -106,7 +106,7 @@ public class Poc18_11 extends SecurityTestCase {
   @Test
   public void testCVE_2018_11904_4() throws Exception {
     enableAdbRoot(getDevice());
-    assertTrue(AdbUtils.isWifiConnected(getDevice()));
+    AdbUtils.assertWifiConnected(getDevice());
     AdbUtils.runCommandLine("dmesg -c", getDevice());
     AdbUtils.runPocNoOutput("CVE-2018-11904-4", getDevice(), 60);
     String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());

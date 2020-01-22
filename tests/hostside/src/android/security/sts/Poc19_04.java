@@ -64,6 +64,46 @@ public class Poc19_04 extends SecurityTestCase {
     }
 
     /**
+     * CVE-2018-11889
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11889() throws Exception {
+        enableAdbRoot(getDevice());
+        if (AdbUtils.isQualcomm(getDevice())) {
+            AdbUtils.assertWifiConnected(getDevice());
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2018-11889", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine(
+                 "CVE-2018-11889.*?SME timed out while retrieving peer info", dmesgOut);
+        }
+    }
+
+    /**
+     * CVE-2018-11904-5
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_5() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        if (containsDriver(getDevice(), "/sys/kernel/debug/wlan_wcnss/power_stats")) {
+                AdbUtils.runPocNoOutput("CVE-2017-11904-5", getDevice(), 60);
+        }
+    }
+
+    /**
+     * CVE-2018-11904-6
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_6() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-6", getDevice(), 60);
+    }
+
+    /**
      * b/111127854
      */
     @RootPermissionTest(minPatchLevel = "2019-04")
@@ -212,5 +252,86 @@ public class Poc19_04 extends SecurityTestCase {
 
         assertNotMatchesMultiLine(
                 "CVE-2018-11904.*?SME timed out while retrieving txrx_rate", dmesgOut);
+    }
+
+    /**
+     * CVE-2018-11904-18
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_18() throws Exception {
+        enableAdbRoot(getDevice());
+        if (AdbUtils.isQualcomm(getDevice())) {
+            AdbUtils.enableWifi(getDevice());
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2018-11904-18", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine(
+                 "CVE-2018-11904.*?Setting FW MEM DUMP LOGGER event.*?fw_mem_dump_req timeout",
+                 dmesgOut);
+       }
+    }
+
+    /**
+     * CVE-2018-11904-19
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_19() throws Exception {
+        enableAdbRoot(getDevice());
+        if (AdbUtils.isQualcomm(getDevice())) {
+            AdbUtils.assertWifiConnected(getDevice());
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2018-11904-19", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine(
+                 "CVE-2018-11904-19.*?SME timed out while retrieving link status", dmesgOut);
+        }
+    }
+
+    /**
+     * CVE-2018-11904-20
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_20() throws Exception {
+        enableAdbRoot(getDevice());
+        if (AdbUtils.isQualcomm(getDevice())) {
+            AdbUtils.assertWifiConnected(getDevice());
+            AdbUtils.runCommandLine("dmesg -c", getDevice());
+            AdbUtils.runPocNoOutput("CVE-2018-11904-20", getDevice(), 60);
+            String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+            assertNotMatchesMultiLine(
+                 "CVE-2018-11904-.*?SME timed out while retrieving statistics", dmesgOut);
+        }
+    }
+
+    /**
+     * CVE-2018-11904-21
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_21() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.assertWifiConnected(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2018-11904-21", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine(".*?SME timed out while setting random mac.*?", dmesgOut);
+    }
+
+    /**
+     * CVE-2018-11904-22
+     */
+    @RootPermissionTest(minPatchLevel = "2019-04")
+    @Test
+    public void testPocCVE_2018_11904_22() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.enableWifi(getDevice());
+        AdbUtils.runCommandLine("dmesg -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-11904-22", getDevice(), 60);
+        String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
+        assertNotMatchesMultiLine("wma_dcc_get_stats.*?Invalid parameter", dmesgOut);
     }
 }

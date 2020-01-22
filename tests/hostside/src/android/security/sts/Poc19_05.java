@@ -24,4 +24,17 @@ public class Poc19_05 extends SecurityTestCase {
                     "CVE-2018-13919.*?[tT]ainted.*?ipa3_reset_rt.*?ipa3_ioctl", dmesgout);
         }
     }
+
+    /**
+     * CVE-2019-2323
+     */
+    @RootPermissionTest(minPatchLevel = "2019-05")
+    @Test
+    public void testPocCVE_2019_2323() throws Exception {
+        enableAdbRoot(getDevice());
+        if (containsDriver(getDevice(), "/dev/qseecom")) {
+            AdbUtils.runPocNoOutput("CVE-2019-2323", getDevice(), 60);
+            getDevice().waitForDeviceNotAvailable(60_000);
+        }
+    }
 }

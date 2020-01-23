@@ -34,4 +34,22 @@ public class Poc18_12 extends SecurityTestCase {
     AdbUtils.runCommandLine(
         "echo soc:qcom,sps > /sys/bus/platform/drivers/msm_sps/unbind", getDevice());
   }
+
+    /**
+     * CVE-2018-5868
+     */
+    @RootPermissionTest(minPatchLevel = "2018-12")
+    @Test
+    public void testPocCVE_2018_5868() throws Exception {
+        enableAdbRoot(getDevice());
+        if ((containsDriver(getDevice(), "/vendor/firmware_mnt/image/widevine*"))
+                || (containsDriver(getDevice(), "/firmware/image/widevine*"))
+                || (containsDriver(getDevice(), "/vendor/firmware/widevine*"))
+                || (containsDriver(getDevice(), "/system/etc/firmware/widevine*"))) {
+            String platform = AdbUtils.runCommandLine("getprop ro.board.platform", getDevice());
+            platform = platform.trim().toLowerCase();
+            AdbUtils.runPocAssertExitStatusNotVulnerable(
+                    "CVE-2018-5868" + " " + platform, getDevice(), 60);
+        }
+    }
 }

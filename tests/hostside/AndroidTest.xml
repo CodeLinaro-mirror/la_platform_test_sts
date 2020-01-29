@@ -411,6 +411,7 @@
         <option name="push" value="CVE-2019-2328->/data/local/tmp/CVE-2019-2328" />
         <option name="push" value="Bug-131356202->/data/local/tmp/Bug-131356202" />
         <option name="push" value="CVE-2019-2346->/data/local/tmp/CVE-2019-2346" />
+        <option name="push" value="Bug-137878930->/data/local/tmp/Bug-137878930" />
 
         <!--__________________-->
         <!-- Bulletin 2019-11 -->

@@ -16,6 +16,7 @@
 
 package android.security.sts;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.platform.test.annotations.RootPermissionTest;
@@ -64,5 +65,16 @@ public class Poc19_07 extends SecurityTestCase {
         if (containsDriver(getDevice(), "/dev/msm_amrnb_in")) {
             AdbUtils.runPocNoOutput("CVE-2019-2328", getDevice(), 60);
         }
+    }
+
+    /**
+     * Bug-137878930
+     */
+    @RootPermissionTest(minPatchLevel = "2019-07")
+    @Test
+    public void testPocBug_137878930() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertExitStatusNotVulnerable(
+                "Bug-137878930", getDevice(), 300);
     }
 }

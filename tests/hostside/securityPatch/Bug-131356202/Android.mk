@@ -21,7 +21,6 @@ LOCAL_MULTILIB := both
 LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 LOCAL_STATIC_LIBRARIES := \
-    libbinderthreadstate \
     libbase \
     libcutils \
     libhidlbase \

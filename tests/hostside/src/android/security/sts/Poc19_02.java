@@ -26,8 +26,8 @@ public class Poc19_02 extends SecurityTestCase {
 
     /**
      * b/126634354
+     * CVE-2018-13900
      */
-
     @RootPermissionTest(minPatchLevel = "2019-02")
     @Test
     public void testPocCVE_2018_13900() throws Exception {

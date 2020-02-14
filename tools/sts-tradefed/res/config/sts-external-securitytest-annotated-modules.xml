@@ -18,7 +18,7 @@
     <option name="compatibility:module-arg" value="CtsSecurityBulletinHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
     <option name="compatibility:module-arg" value="CtsSecurityTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
     <option name="compatibility:module-arg" value="CtsAppSecurityHostTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
-
+    <option name="compatibility:module-arg" value="CtsPermissionTestCases:include-annotation:android.platform.test.annotations.SecurityTest"/>
     <!-- Also run tests with legacy CTS @SecurityTest annotation. -->
     <option name="compatibility:test-arg" value="com.android.tradefed.testtype.AndroidJUnitTest:include-annotation:android.platform.test.annotations.SecurityTest" />
 </configuration>

@@ -129,7 +129,6 @@
     <!-- Not ready for release yet -->
     <!--b/71910893 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc16_09#testPocCVE_2016_3871" />
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_11#testPocBug_140879284" />
 
     <!-- December update -->
     <!--b/72505220 -->

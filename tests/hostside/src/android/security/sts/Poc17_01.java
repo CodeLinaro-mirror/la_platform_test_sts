@@ -196,16 +196,6 @@ public class Poc17_01 extends SecurityTestCase {
     }
 
     /**
-     *  b/32402548
-     */
-    @RootPermissionTest(minPatchLevel = "2017-01")
-    @Test
-    public void testPocCVE_2017_0403() throws Exception {
-        enableAdbRoot(getDevice());
-        AdbUtils.runPoc("CVE-2017-0403", getDevice(), 60);
-    }
-
-    /**
      *  b/32510733
      */
     @RootPermissionTest(minPatchLevel = "2017-01")

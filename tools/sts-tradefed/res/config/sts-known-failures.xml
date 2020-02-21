@@ -121,8 +121,6 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_64710074" />
 
     <!-- November update -->
-    <!--b/72495630 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc16_12#testPocCVE_2017_0403" />
     <!--b/72507125 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc16_07#testPocCVE_2016_3809" />
 

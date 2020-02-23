@@ -200,10 +200,6 @@
     <!--July Bulletin update -->
     <!--b/72334550 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13286" />
-    <!--b/77875724 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_05#testPocCVE_2017_13315" />
-    <!--b/77875177 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_05#testPocCVE_2017_13312" />
 
 
     <!--August Bulletin update -->

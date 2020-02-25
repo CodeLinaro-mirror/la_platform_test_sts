@@ -1,8 +1,0 @@
-# Uncomment the branches to upload:
-#
- project test/sts/:
-  branch ag9725540 ( 1 commit, Thu Dec 5 16:12:06 2019 -0800) to remote branch oc-dev:
-         7f8ba5f2 STS test for Android Security b/72459816
-#
-#  branch ag9384924 ( 1 commit, Wed Dec 4 17:38:02 2019 -0800) to remote branch oc-dev:
-#         1f8b10df STS test for Android Security b/132698645

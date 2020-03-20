@@ -278,4 +278,10 @@
     <!--b/129358959 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_04#testPocCVE_2018_11904_18"/>
 
+    <!--April 20 Bulletin Update -->
+    <!--b/114103522 -->
+    <option name="compatibility:exclude-filter" value="CtsAppSecurityHostTestCases android.appsecurity.cts.PkgInstallSignatureVerificationTest#testInstallApkWhichDoesNotStartWithZipLocalFileHeaderMagic"/>
+    <!--b/140879284 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_11#testPocBug_140879284" />
+
 </configuration>

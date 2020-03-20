@@ -282,4 +282,8 @@
     <!--b/140879284 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_11#testPocBug_140879284" />
 
+    <!--May 20 Bulletin Update -->
+    <!--b/148223871 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc20_02#testPocBug_148223871" />
+ 
 </configuration>

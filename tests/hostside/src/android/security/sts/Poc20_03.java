@@ -35,4 +35,14 @@ public class Poc20_03 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("Bug-148705132", getDevice(), 30);
     }
+
+    /**
+     * Bug-147140917
+     */
+    @RootPermissionTest(minPatchLevel = "2020-03")
+    @Test
+    public void testPocBug_147140917() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertExitStatusNotVulnerable("Bug-147140917", getDevice(), 30);
+    }
 }

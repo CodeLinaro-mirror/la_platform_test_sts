@@ -1,10 +1,10 @@
-# Copyright (C) 2019 The Android Open Source Project
+# Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
 #
-#  	http://www.apache.org/licenses/LICENSE-2.0
+#      http://www.apache.org/licenses/LICENSE-2.0
 #
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
@@ -13,18 +13,25 @@
 # limitations under the License.
 
 LOCAL_PATH := $(call my-dir)
-
 include $(CLEAR_VARS)
-LOCAL_MODULE := CVE-2016-5347
-LOCAL_SRC_FILES := poc.c
+
+LOCAL_MODULE := Bug-147140917
+LOCAL_SRC_FILES := poc.cpp
+
 LOCAL_MULTILIB := both
 LOCAL_MODULE_STEM_32 := $(LOCAL_MODULE)32
 LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 
-LOCAL_COMPATIBILITY_SUITE := sts
+LOCAL_COMPATIBILITY_SUITE := sts vts
 LOCAL_CTS_TEST_PACKAGE := android.security.sts
 
-LOCAL_ARM_MODE := arm
-LOCAL_CFLAGS = -Wall -Werror
+LOCAL_SHARED_LIBRARIES := \
+    libexif \
+    liblog \
+    libutils \
+
+LOCAL_CPPFLAGS = -Wall -Werror -Wno-unused-parameter -Wno-unused-variable
+
+LOCAL_SANITIZE:=address
 
 include $(BUILD_CTS_EXECUTABLE)

@@ -267,8 +267,6 @@
     <!--March 20 Bulletin Update -->
     <!--b/74612220 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_13279"/>
-    <!--b/147079802 -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_12#testPocBug_144506242"/>
     <!--b/121267110 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_12#testPocCVE_2018_5868"/>
     <!--b/135207234 -->

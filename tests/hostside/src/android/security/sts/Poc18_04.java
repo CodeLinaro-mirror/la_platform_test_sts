@@ -17,13 +17,18 @@
 package android.security.sts;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 
+@RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc18_04 extends SecurityTestCase {
 
     /**
      * b/33967002
      */
     @RootPermissionTest(minPatchLevel = "2018-04")
+    @Test
     public void testPocCVE_2017_8269() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());
@@ -37,6 +42,7 @@ public class Poc18_04 extends SecurityTestCase {
      * CVE-2017-11011
      */
     @RootPermissionTest(minPatchLevel = "2018-04")
+    @Test
     public void testPocCVE_2017_11011() throws Exception {
         enableAdbRoot(getDevice());
         AdbUtils.runCommandLine("logcat -c", getDevice());

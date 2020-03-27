@@ -45,6 +45,7 @@ public class Poc17_12 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-12")
     @Test
     public void testPocCVE_2017_13167() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2017-13167", getDevice(), 300);
     }

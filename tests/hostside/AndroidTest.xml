@@ -418,6 +418,11 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2019-2203->/data/local/tmp/CVE-2019-2203" />
 
+        <!--__________________-->
+        <!-- Bulletin 2020-03 -->
+        <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
+        <option name="push" value="CVE-2020-0041->/data/local/tmp/CVE-2020-0041" />
+
         <option name="append-bitness" value="true" />
     </target_preparer>
 

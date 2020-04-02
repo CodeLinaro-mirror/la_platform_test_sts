@@ -202,6 +202,7 @@ public class Poc17_01 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-01")
     @Test
     public void testPocCVE_2017_0404() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         if(containsDriver(getDevice(), "/proc/asound/version")) {
             AdbUtils.runPoc("CVE-2017-0404", getDevice(), 60);

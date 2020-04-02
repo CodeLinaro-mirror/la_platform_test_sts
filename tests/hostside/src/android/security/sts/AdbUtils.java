@@ -480,8 +480,16 @@ public class AdbUtils {
      * @return true if device connected to Wifi access point
      */
     private static boolean isWifiConnected(ITestDevice device) throws Exception {
-        String Wifistatus = device.executeShellCommand("dumpsys wifi | grep mNetworkInfo");
-        return Wifistatus.contains("state: CONNECTED/CONNECTED");
+        if (!device.isWifiEnabled()) {
+            return false;
+        }
+
+        // NativeDevice does not expose isValidIp() from WifiHelper. Reimplementing.
+        String ip = device.getIpAddress();
+        if (ip == null || ip.equals("0.0.0.0")) {
+            return false;
+        }
+        return true;
     }
 
     /**

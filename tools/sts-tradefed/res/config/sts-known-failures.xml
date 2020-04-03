@@ -288,5 +288,9 @@
     <option name="compatibility:exclude-filter" value="CtsAppSecurityHostTestCases"/>
      <!--b/68953854 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_cve_2017_13279" />
+    <!--b/126634354-->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc19_02#testPocCVE_2018_13900"/>
+
+
 
 </configuration>

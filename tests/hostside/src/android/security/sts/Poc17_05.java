@@ -202,6 +202,7 @@ public class Poc17_05 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-05")
     @Test
     public void testPocCVE_2017_0608() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         /*
          * Non StageFright test.
          */

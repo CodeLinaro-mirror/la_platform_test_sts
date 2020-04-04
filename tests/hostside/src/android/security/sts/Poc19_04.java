@@ -139,6 +139,7 @@ public class Poc19_04 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2019-04")
     @Test
     public void testPocCVE_2018_11904_11() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         getDevice().executeShellCommand("input keyevent KEYCODE_WAKEUP");
         getDevice().disableKeyguard();
@@ -231,6 +232,7 @@ public class Poc19_04 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2019-04")
     @Test
     public void testPocCVE_2018_11904_17() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         getDevice().executeShellCommand("input keyevent KEYCODE_WAKEUP");
         getDevice().disableKeyguard();

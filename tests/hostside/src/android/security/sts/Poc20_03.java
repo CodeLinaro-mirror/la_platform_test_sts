@@ -45,4 +45,15 @@ public class Poc20_03 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("Bug-147140917", getDevice(), 30);
     }
+
+    /**
+     * CVE-2020-0033
+     */
+    @RootPermissionTest(minPatchLevel = "2020-03")
+    @Test
+    public void testPocCVE_2020_0033() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertNoCrashes("CVE-2020-0033", getDevice(),
+            "android\\.hardware\\.drm@\\d+?\\.\\d+?-service");
+    }
 }

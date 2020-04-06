@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Copyright (C) 2017 The Android Open Source Project
+<!-- Copyright (C) 2019 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -14,25 +14,19 @@
      limitations under the License.
 -->
 <configuration description="Run all security tests">
-    <include name="sts-common" />
-
-    <!-- This plan should be run on an engineering (root-able) build -->
-    <option name="plan" value="sts-userbuild" />
-    <option name="reboot-per-module" value="true" />
-    <option name="enable-root" value="false" />
-
-    <!-- userbuild runs all security tests from platform/cts. It does not run
-         any tests from platform/test/sts. For compatibility with retry, we
-         explicitly exclude elevated tests instead of including non-elevated
-         ones. -->
-    <option name="compatibility:exclude-filter" value="StsHostTestCases" />
-
-    <!-- Exclude list of CTS tests known to fail on user builds -->
+    <include name="sts-userbuild-no-spl-no-derived-lock" />
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
-        <!-- Partner device build types may not be called user -->
-        <option name="property-name" value="ro.build.type" />
-        <option name="expected-value" value="user"/>
+        <!-- STS user only allowed on SMR -->
+        <option name="property-name" value="ro.build.version.base_os" />
+        <option name="is-set-only" value="true"/>
+        <option name="throw-error" value="true"/>
+    </target_preparer>
+    
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
+        <!-- STS user only allowed on Derived builds -->
+        <option name="property-name" value="ro.build.representative.fingerprint" />
+        <option name="is-set-only" value="true"/>
         <option name="throw-error" value="true"/>
     </target_preparer>
 </configuration>

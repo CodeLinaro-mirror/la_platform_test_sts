@@ -21,19 +21,44 @@
  * be present in /data/per_boot/ to be properly secured.
  */
 
-#include <stdio.h>
+#include <errno.h>
 #include <fcntl.h>
-#include <unistd.h>
+#include <linux/fscrypt.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/ioctl.h>
+#include <unistd.h>
+
 #include "../includes/common.h"
 
 #define ZRAM0_BACKING_DEV "/sys/block/zram0/backing_dev"
 #define LOOP_BACKING_FILE "/sys/block/loop%d/loop/backing_file"
 #define PATH_BUF_SIZE 64
 
+int get_encryption_policy(const char* filepath,
+                          struct fscrypt_get_policy_ex_arg* arg) {
+  int ret;
+  int fd;
+  memset(arg, 0, sizeof(*arg));
+  arg->policy_size = sizeof(arg->policy);
+  fd = open(filepath, O_RDONLY | O_CLOEXEC);
+  if (fd < 0) {
+    return -1;
+  }
+
+  ret = ioctl(fd, FS_IOC_GET_ENCRYPTION_POLICY_EX, arg);
+  if (ret != 0 && errno == ENOTTY) {
+    // Handle old kernels that don't support FS_IOC_GET_ENCRYPTION_POLICY_EX
+    ret = ioctl(fd, FS_IOC_GET_ENCRYPTION_POLICY, &arg->policy.v1);
+  }
+  close(fd);
+  return ret;
+}
+
 int main() {
-  int zram_bdev_fd, loop_bfile_fd;
+  int zram_bdev_fd;
+  int loop_bfile_fd;
   int loop_dev = 0;
   int ret;
   char buf[PATH_BUF_SIZE];
@@ -50,7 +75,6 @@ int main() {
     close(zram_bdev_fd);
     return EXIT_FAILURE;
   }
-
   close(zram_bdev_fd);
 
   if (!strncmp(buf, "none", 4)) {
@@ -78,6 +102,39 @@ int main() {
   }
 
   if (strncmp(buf, "/data/per_boot/", 15)) {
+    return EXIT_VULNERABLE;
+  }
+
+  // Use the FS_IOC_GET_ENCRYPTION_POLICY_EX ioctl (falling back to
+  // FS_IOC_GET_ENCRYPTION_POLICY) to verify that /data/per_boot and a system-DE
+  // encrypted directory such as /data/app use different encryption policies
+
+  struct fscrypt_get_policy_ex_arg arg_per_boot = {};
+  struct fscrypt_get_policy_ex_arg arg_app = {};
+  struct fscrypt_get_policy_ex_arg arg_misc = {};
+
+  ret = get_encryption_policy("/data/per_boot/", &arg_per_boot);
+  if (ret < 0) {
+    return EXIT_FAILURE;
+  }
+
+  ret = get_encryption_policy("/data/app/", &arg_app);
+  if (ret < 0) {
+    return EXIT_FAILURE;
+  }
+
+  ret = get_encryption_policy("/data/misc/", &arg_misc);
+  if (ret < 0) {
+    return EXIT_FAILURE;
+  }
+
+  ret = memcmp(&arg_app, &arg_misc, sizeof(arg_app));
+  if (ret != 0) {
+    return EXIT_FAILURE;
+  }
+
+  ret = memcmp(&arg_per_boot, &arg_app, sizeof(arg_per_boot));
+  if (ret == 0) {
     return EXIT_VULNERABLE;
   }
 

@@ -333,6 +333,7 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="CVE-2017-8269->/data/local/tmp/CVE-2017-8269" />
         <option name="push" value="CVE-2017-11011->/data/local/tmp/CVE-2017-11011" />
+        <option name="push" value="CVE-2017-13306->/data/local/tmp/CVE-2017-13306" />
 
         <!--__________________-->
         <!-- Bulletin 2018-05 -->

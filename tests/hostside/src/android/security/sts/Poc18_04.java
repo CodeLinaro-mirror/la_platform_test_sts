@@ -56,4 +56,15 @@ public class Poc18_04 extends SecurityTestCase {
             }
         }
     }
+
+    /**
+     * CVE-2017-13306
+     */
+    @RootPermissionTest(minPatchLevel = "2018-04")
+    @Test
+    public void testPocCVE_2017_13306() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runCommandLine("logcat -c", getDevice());
+        AdbUtils.runPocNoOutput("CVE-2017-13306", getDevice(), 60);
+    }
 }

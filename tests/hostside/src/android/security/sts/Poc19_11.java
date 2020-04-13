@@ -58,4 +58,15 @@ public class Poc19_11 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("Bug-144766455", getDevice(), 300);
     }
+
+    /**
+     * b/137283376
+     * CVE-2019_2202
+     */
+    @RootPermissionTest(minPatchLevel = "2019-11")
+    @Test
+    public void testPocCVE_2019_2202() throws Exception {
+        enableAdbRoot(getDevice());
+        AdbUtils.runPocAssertExitStatusNotVulnerable("CVE-2019-2202", getDevice(), 300);
+    }
 }

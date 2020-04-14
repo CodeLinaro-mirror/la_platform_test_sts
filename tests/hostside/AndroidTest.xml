@@ -417,6 +417,7 @@
         <!-- Bulletin 2019-11 -->
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="Bug-140879284->/data/local/tmp/Bug-140879284" />
+        <option name="push" value="CVE-2019-2202->/data/local/tmp/CVE-2019-2202" />
         <option name="push" value="CVE-2019-2203->/data/local/tmp/CVE-2019-2203" />
 
         <!--__________________-->

@@ -15,13 +15,6 @@
 -->
 <configuration description="Run all security tests">
     <include name="sts-userbuild-no-spl-no-derived-lock" />
-
-    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
-        <!-- STS user only allowed on SMR -->
-        <option name="property-name" value="ro.build.version.base_os" />
-        <option name="is-set-only" value="true"/>
-        <option name="throw-error" value="true"/>
-    </target_preparer>
     
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <!-- STS user only allowed on Derived builds -->

@@ -43,6 +43,7 @@ public class Poc16_07 extends SecurityTestCase {
   @RootPermissionTest(minPatchLevel = "2016-07")
   @Test
   public void testPocCVE_2017_3771_2() throws Exception {
+    getOomCatcher().setHighMemoryTest();
     enableAdbRoot(getDevice());
     if(containsDriver(getDevice(), "/proc/emifreq/emifreq_state"))
       AdbUtils.runCommandLine("cat /proc/emifreq/emifreq_state > /dev/null", getDevice());

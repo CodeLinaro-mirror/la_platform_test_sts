@@ -79,6 +79,7 @@ public class Poc17_05 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-05")
     @Test
     public void testPocCVE_2016_10283() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         AdbUtils.runPoc("CVE-2016-10283", getDevice(), 60);
         // CTS begins the next test before device finishes rebooting,

@@ -44,6 +44,7 @@ public class Poc18_03 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2018-03")
     @Test
     public void testPocCVE_2017_6286() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         try (AutoCloseable mallocDebug =
                 AdbUtils.withLibcMallocDebug("mediaserver", "backtrace guard", getDevice())) {

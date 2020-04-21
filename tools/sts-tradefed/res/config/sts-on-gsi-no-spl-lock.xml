@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2017 The Android Open Source Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<configuration description="Run all security tests">
+    <include name="sts-common" />
+
+    <!-- This plan should be run on a user+root build (boot-debug.img) -->
+    <option name="plan" value="sts-on-gsi" />
+    <option name="reboot-per-module" value="true" />
+    <option name="enable-root" value="true" />
+
+    <!-- Exclude list of CTS tests known to fail on user+root builds -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSu" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.BannedFilesTest#testNoSuInPath" />
+    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures" />
+
+    <!-- Exclude list of CTS tests expected to be incompatible with user+root builds -->
+    <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_02#testPocCVE_2017_13273" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.Poc16_08#testPocCVE_2015_8944" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.Poc16_12#testPocCVE_2016_6791" />
+
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
+        <!-- assert the property [ro.force.debuggable] exists. -->
+        <option name="property-name" value="ro.force.debuggable"/>
+        <option name="is-set-only" value="true"/>
+        <option name="throw-error" value="true"/>
+    </target_preparer>
+
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
+        <!-- images created by flashing boot-debug will have [ro.force.debuggable]: [1]. -->
+        <option name="property-name" value="ro.force.debuggable" />
+        <option name="expected-value" value="1"/>
+        <option name="throw-error" value="true"/>
+    </target_preparer>
+</configuration>

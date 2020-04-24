@@ -22,4 +22,11 @@
         <option name="is-set-only" value="true"/>
         <option name="throw-error" value="true"/>
     </target_preparer>
+    
+    <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
+        <!-- STS user only allowed on Derived builds -->
+        <option name="property-name" value="ro.sts.property" />
+        <option name="expected-value" value="FALSE"/>
+        <option name="throw-error" value="true"/>
+    </target_preparer>
 </configuration>

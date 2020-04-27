@@ -171,6 +171,7 @@ public class Poc19_04 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2019-04")
     @Test
     public void testPocCVE_2018_11904_13() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         AdbUtils.enableWifi(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());

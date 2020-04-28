@@ -37,28 +37,6 @@ public class TestMedia extends SecurityTestCase {
      ******************************************************************************/
 
     /**
-     * b/116615297
-     * Vulnerability Behaviour: UAF in mediaextractor - detection using malloc debug
-     */
-    @RootPermissionTest(minPatchLevel = "2018-12")
-    @Test
-    public void testPocCVE_2018_9553() throws Exception {
-        String inputFiles[] = {"cve_2018_9553.mkv"};
-        enableAdbRoot(getDevice());
-        String processPatternStrings[] = {"mediaextractor", "media\\.extractor"};
-        try (AutoCloseable mallocDebug = AdbUtils.withLibcMallocDebug("mediaex",
-                "backtrace guard=" + DEFAULT_GUARD_SIZE, getDevice())) {
-            if (mallocDebug == null) {
-                CLog.e("Could not restart mediaextractor");
-            } else {
-                AdbUtils.runPocAssertNoCrashesNotVulnerable("CVE-2018-9553",
-                        "-s " + AdbUtils.TMP_PATH + inputFiles[0], inputFiles, AdbUtils.TMP_PATH,
-                        getDevice(), processPatternStrings);
-            }
-        }
-    }
-
-    /**
      * b/123237974
      * Vulnerability Behaviour: UAF in audioserver - detection using malloc debug
      */

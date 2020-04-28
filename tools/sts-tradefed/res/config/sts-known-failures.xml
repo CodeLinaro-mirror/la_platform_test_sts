@@ -296,5 +296,9 @@
     <!--b/74613468 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_11011"/>
 
+    <!--June 20 Bulletin Update -->
+        <!--b/143369102 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13306"/>
+
 
 </configuration>

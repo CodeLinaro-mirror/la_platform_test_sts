@@ -65,8 +65,6 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc17_05#testPocCVE_2017_0630" />
     <!-- b/72442850 -->
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_09#testPocCVE_2017_11040" />
-    <!-- b/68664359 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_68664359" />
 
     <!-- Tests that don't clean up -->
     <!-- b/72115759 -->
@@ -154,9 +152,6 @@
     <!--b/115384617 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.ActivityManagerTest#testIsAppInForegroundMalicious" />
     <!-- End:Min PatchLevel gt 2018-11 -->
-
-    <!--b/122013977 -->
-    <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.StagefrightTest#testStagefright_bug_110435401" />
 
     <!--March Bulletin update -->
     <!--Dev Runs -->

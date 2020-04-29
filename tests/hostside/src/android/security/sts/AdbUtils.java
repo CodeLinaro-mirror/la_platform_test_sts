@@ -513,6 +513,7 @@ public class AdbUtils {
                 return;
             }
 
+            // fallback if the above wifi check doesn't work. b/155314296
             String wifiConnectivity =
                     runCommandLine("dumpsys connectivity | grep 'type: WIFI'", device);
             if (wifiConnectivity.contains("CONNECTED/CONNECTED")) {

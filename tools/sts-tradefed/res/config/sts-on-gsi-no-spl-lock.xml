@@ -30,6 +30,7 @@
     <option name="compatibility:exclude-filter" value="CtsSecurityBulletinHostTestCases android.security.cts.Poc18_02#testPocCVE_2017_13273" />
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.Poc16_08#testPocCVE_2015_8944" />
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.Poc16_12#testPocCVE_2016_6791" />
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.cts.PocQt_Qpr3#testPocCVE_2020_0125" />
 
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.PropertyCheck">
         <!-- assert the property [ro.force.debuggable] exists. -->

@@ -46,6 +46,10 @@ import static org.junit.Assert.*;
 
 public class AdbUtils {
 
+    public static final int EXIT_SUCCESS = 0;
+    public static final int EXIT_FAILURE = 1;
+    public static final int EXIT_VULNERABLE = 113;
+
     /** Runs a commandline on the specified device
      *
      * @param command the command to be ran
@@ -360,7 +364,7 @@ public class AdbUtils {
     public static boolean runPocCheckExitCode(String pocName, ITestDevice device,
                                               int timeout) throws Exception {
       //Refer to go/asdl-sts-guide Test section for knowing the significance of 113 code
-      return runPocGetExitStatus(pocName, device, timeout) == 113;
+      return runPocGetExitStatus(pocName, device, timeout) == EXIT_VULNERABLE;
     }
 
     /**
@@ -389,15 +393,15 @@ public class AdbUtils {
     }
 
     /**
-     * Pushes and runs a binary and asserts that the exit status isn't 113: vulnerable.
+     * Pushes and runs a binary and asserts that the exit status isn't EXIT_VULNERABLE (113).
      * @param pocName a string path to poc from the /res folder
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
      */
     public static void runPocAssertExitStatusNotVulnerable(
             String pocName, ITestDevice device, int timeout) throws Exception {
-        assertTrue("PoC returned exit status 113: vulnerable",
-                runPocGetExitStatus(pocName, device, timeout) != 113);
+        assertTrue("PoC returned exit status EXIT_VULNERABLE (113)",
+                runPocGetExitStatus(pocName, device, timeout) != EXIT_VULNERABLE);
     }
 
     /**

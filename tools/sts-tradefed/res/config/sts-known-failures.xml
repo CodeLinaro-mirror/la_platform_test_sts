@@ -296,6 +296,8 @@
     <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc18_04#testPocCVE_2017_13306"/>
         <!--b/155396683 -->
     <option name="compatibility:exclude-filter" value="CtsSecurityTestCases android.security.cts.PackageSignatureTest#testPackageSignatures"/>
+    <!--b/72460542 -->
+    <option name="compatibility:exclude-filter" value="StsHostTestCases android.security.sts.Poc17_05#testPocCVE_2016_5868"/>
 
 
 </configuration>

@@ -16,7 +16,9 @@
 
 package android.security.sts;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
+import static org.junit.Assume.*;
+import static org.hamcrest.CoreMatchers.*;
 
 import android.platform.test.annotations.RootPermissionTest;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
@@ -26,17 +28,23 @@ import org.junit.runner.RunWith;
 @RunWith(DeviceJUnit4ClassRunner.class)
 public class Poc19_11 extends SecurityTestCase {
 
-  /**
-   * Bug-140879284
-   */
-  @RootPermissionTest(minPatchLevel = "2019-11")
-  @Test
-  public void testPocBug_140879284() throws Exception {
-    enableAdbRoot(getDevice());
+    /**
+     * Bug-140879284
+     */
+    @RootPermissionTest(minPatchLevel = "2019-11")
+    @Test
+    public void testPocBug_140879284() throws Exception {
+        enableAdbRoot(getDevice());
+        int status = AdbUtils.runPocGetExitStatus("Bug-140879284", getDevice(), 60);
 
-    int status = AdbUtils.runPocGetExitStatus("Bug-140879284", getDevice(), 60);
-    assertTrue("PoC returned exit status " + status, status == 0);
-  }
+        // fail if EXIT_VULNERABLE
+        assertThat("The test has determined that the device is vulnerable to this CVE.",
+                status, not(AdbUtils.EXIT_VULNERABLE));
+
+        // skip with a warning message but still passes the test
+        assumeThat("WARNING: Unable to validate the patch status of this CVE.",
+                status, equalTo(AdbUtils.EXIT_SUCCESS));
+    }
 
     /**
      * b/141498870

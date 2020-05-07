@@ -24,6 +24,10 @@ LOCAL_MODULE_STEM_64 := $(LOCAL_MODULE)64
 LOCAL_COMPATIBILITY_SUITE := sts
 LOCAL_CTS_TEST_PACKAGE := android.security.sts
 
+LOCAL_SHARED_LIBRARIES = \
+                   libcutils \
+                   libbase \
+
 LOCAL_ARM_MODE := arm
-LOCAL_CFLAGS = -Wall -Werror -Wno-unused-parameter -Wno-unused-variable
+LOCAL_CFLAGS = -Wall -Werror
 include $(BUILD_CTS_EXECUTABLE)

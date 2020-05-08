@@ -429,7 +429,6 @@
         <!-- Please add tests solely from this bulletin below to avoid merge conflict -->
         <option name="push" value="Bug-148705132->/data/local/tmp/Bug-148705132" />
         <option name="push" value="Bug-147140917->/data/local/tmp/Bug-147140917" />
-        <option name="push" value="CVE-2020-0041->/data/local/tmp/CVE-2020-0041" />
 
         <option name="append-bitness" value="true" />
     </target_preparer>

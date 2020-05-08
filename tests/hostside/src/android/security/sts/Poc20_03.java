@@ -19,6 +19,7 @@ package android.security.sts;
 import static org.junit.Assert.assertTrue;
 
 import android.platform.test.annotations.RootPermissionTest;
+import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.testtype.DeviceJUnit4ClassRunner;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -34,16 +35,4 @@ public class Poc20_03 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.runPocAssertExitStatusNotVulnerable("Bug-148705132", getDevice(), 30);
     }
-
-   /**
-   * CVE-2020-0041
-   */
-   @RootPermissionTest(minPatchLevel = "2020-03")
-   @Test
-   public void testPocCVE_2020_0041() throws Exception {
-     enableAdbRoot(getDevice());
-     AdbUtils.runPocNoOutput("CVE-2020-0041", getDevice(), 60);
-     Thread.sleep(150000); // 2.5 minutes -  Poc needs time to crash device
-     getDevice().waitForDeviceAvailable();
-   }
 }

@@ -17,8 +17,9 @@
 package android.security.sts;
 
 import com.android.compatibility.common.util.CrashUtils;
+import com.android.ddmlib.IShellOutputReceiver;
 import com.android.ddmlib.NullOutputReceiver;
-import com.android.tradefed.device.CollectingOutputReceiver;
+import com.android.ddmlib.CollectingOutputReceiver;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.device.IFileEntry;
@@ -80,44 +81,89 @@ public class AdbUtils {
     /**
      * Pushes and runs a binary to the selected device
      *
-     * @param pathToPoc a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @return the console output from the binary
      */
     public static String runPoc(String pocName, ITestDevice device) throws Exception {
-        device.executeShellCommand("chmod +x /data/local/tmp/" + pocName);
-        return device.executeShellCommand("/data/local/tmp/" + pocName);
+        return runPoc(pocName, device, SecurityTestCase.TIMEOUT_NONDETERMINISTIC);
     }
 
     /**
      * Pushes and runs a binary to the selected device
      *
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
      * @return the console output from the binary
      */
     public static String runPoc(String pocName, ITestDevice device, int timeout) throws Exception {
-        device.executeShellCommand("chmod +x /data/local/tmp/" + pocName);
+        return runPoc(pocName, device, timeout, null);
+    }
+
+    /**
+     * Pushes and runs a binary to the selected device
+     *
+     * @param pocName name of the poc binary
+     * @param device device to be ran on
+     * @param timeout time to wait for output in seconds
+     * @param arguments the input arguments for the poc
+     * @return the console output from the binary
+     */
+    public static String runPoc(String pocName, ITestDevice device, int timeout, String arguments)
+            throws Exception {
         CollectingOutputReceiver receiver = new CollectingOutputReceiver();
-        device.executeShellCommand("/data/local/tmp/" + pocName, receiver, timeout, TimeUnit.SECONDS, 0);
-        String output = receiver.getOutput();
-        return output;
+        runPoc(pocName, device, timeout, arguments, receiver);
+        return receiver.getOutput();
     }
 
     /**
      * Pushes and runs a binary to the selected device and ignores any of its output.
      *
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
      */
     public static void runPocNoOutput(String pocName, ITestDevice device, int timeout)
             throws Exception {
-        device.executeShellCommand("chmod +x /data/local/tmp/" + pocName);
-        NullOutputReceiver receiver = new NullOutputReceiver();
-        device.executeShellCommand("/data/local/tmp/" + pocName, receiver, timeout,
-                TimeUnit.SECONDS, 0);
+        runPocNoOutput(pocName, device, timeout, null);
+    }
+
+    /**
+     * Pushes and runs a binary with arguments to the selected device and
+     * ignores any of its output.
+     *
+     * @param pocName name of the poc binary
+     * @param device device to be ran on
+     * @param timeout time to wait for output in seconds
+     * @param arguments input arguments for the poc
+     */
+    public static void runPocNoOutput(String pocName, ITestDevice device, int timeout,
+            String arguments) throws Exception {
+        runPoc(pocName, device, timeout, arguments, null);
+    }
+
+    /**
+     * Pushes and runs a binary with arguments to the selected device and
+     * ignores any of its output.
+     *
+     * @param pocName name of the poc binary
+     * @param device device to be ran on
+     * @param timeout time to wait for output in seconds
+     * @param arguments input arguments for the poc
+     * @param receiver the type of receiver to run against
+     */
+    public static void runPoc(String pocName, ITestDevice device, int timeout,
+            String arguments, IShellOutputReceiver receiver) throws Exception {
+        device.executeShellCommand("chmod +x " + TMP_PATH + pocName);
+        if (receiver == null) {
+            receiver = new NullOutputReceiver();
+        }
+        if (arguments == null) {
+            arguments = "";
+        }
+        device.executeShellCommand(TMP_PATH + pocName + " " + arguments,
+                receiver, timeout, TimeUnit.SECONDS, 0);
     }
 
     /**
@@ -447,7 +493,7 @@ public class AdbUtils {
      * Pushes and runs a binary to the selected device and checks exit code
      * Return code 113 is used to indicate the vulnerability
      *
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
      */
@@ -460,10 +506,9 @@ public class AdbUtils {
 
     /**
      * Pushes and runs a binary to the device and returns the exit status.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
-
      */
     public static int runPocGetExitStatus(String pocName, ITestDevice device, int timeout)
             throws Exception {
@@ -472,7 +517,7 @@ public class AdbUtils {
 
     /**
      * Pushes and runs a binary to the device and returns the exit status.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param arguments input arguments for the poc
      * @param device device to be run on
      * @param timeout time to wait for output in seconds
@@ -498,7 +543,7 @@ public class AdbUtils {
 
     /**
      * Pushes and runs a binary and asserts that the exit status isn't 113: vulnerable.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
      */
@@ -509,7 +554,7 @@ public class AdbUtils {
 
     /**
      * Pushes and runs a binary and asserts that the exit status isn't 113: vulnerable.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param arguments input arguments for the poc
      * @param device device to be ran on
      * @param timeout time to wait for output in seconds
@@ -534,29 +579,41 @@ public class AdbUtils {
     /**
      * Runs the poc binary and asserts that there are no security crashes that match the expected
      * process pattern.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param processPatternStrings a Pattern string to match the crash tombstone process
      */
     public static void runPocAssertNoCrashes(String pocName, ITestDevice device,
             String... processPatternStrings) throws Exception {
-        AdbUtils.runCommandLine("logcat -c", device);
-        // account for the poc timer of 5 minutes (+15 seconds for safety)
-        AdbUtils.runPocNoOutput(pocName, device, SecurityTestCase.TIMEOUT_NONDETERMINISTIC);
-        assertNoCrashes(device, processPatternStrings);
+        runPocAssertNoCrashes(pocName, device,
+                new CrashUtils.Config().setProcessPatterns(processPatternStrings));
     }
 
     /**
      * Runs the poc binary and asserts that there are no security crashes that match the expected
      * process pattern.
-     * @param pocName a string path to poc from the /res folder
+     * @param pocName name of the poc binary
      * @param device device to be ran on
      * @param config a crash parser configuration
      */
     public static void runPocAssertNoCrashes(String pocName, ITestDevice device,
             CrashUtils.Config config) throws Exception {
+        runPocAssertNoCrashes(pocName, device, null, config);
+    }
+
+    /**
+     * Runs the poc binary and asserts that there are no security crashes that match the expected
+     * process pattern, including arguments when running.
+     * @param pocName name of the poc binary
+     * @param device device to be ran on
+     * @param arguments input arguments for the poc
+     * @param config a crash parser configuration
+     */
+    public static void runPocAssertNoCrashes(String pocName, ITestDevice device, String arguments,
+            CrashUtils.Config config) throws Exception {
         AdbUtils.runCommandLine("logcat -c", device);
-        AdbUtils.runPocNoOutput(pocName, device, SecurityTestCase.TIMEOUT_NONDETERMINISTIC);
+        AdbUtils.runPocNoOutput(pocName, device,
+                SecurityTestCase.TIMEOUT_NONDETERMINISTIC, arguments);
         assertNoCrashes(device, config);
     }
 

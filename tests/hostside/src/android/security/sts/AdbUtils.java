@@ -39,8 +39,6 @@ import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 import java.lang.Thread;
-import static org.junit.Assert.*;
-import junit.framework.Assert;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -561,13 +559,9 @@ public class AdbUtils {
                     AdbUtils.runCommandLine("rm /data/local/tmp/" + inputFiles[i], device);
                 }
             }
-            if (test_failed) {
-                Assert.fail("PoC was interrupted");
-            }
+            assertFalse("PoC was interrupted", test_failed);
         }
-        if (t.isAlive()) {
-            Assert.fail("PoC not completed within timeout of " + timeout + " ms");
-        }
+        assertFalse("PoC not completed within timeout of " + timeout + " ms", t.isAlive());
     }
 
     /**

@@ -41,6 +41,7 @@ import java.util.regex.Pattern;
 import java.lang.Thread;
 
 import static org.junit.Assert.*;
+import static org.junit.Assume.*;
 
 public class AdbUtils {
 
@@ -580,6 +581,10 @@ public class AdbUtils {
      * @param device device to be ran on
      */
     public static void assertWifiConnected(ITestDevice device) throws Exception {
+        String hardwareFeatures = runCommandLine("pm list features | grep hardware", device);
+        assumeTrue("Wi-Fi hardware not detected",
+                hardwareFeatures.contains("feature:android.hardware.wifi"));
+
         // attempts for approximately 15 seconds.
         for (int i = 0; i < 15; i++) {
             if (isWifiConnected(device)) {

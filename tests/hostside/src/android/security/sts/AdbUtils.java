@@ -43,6 +43,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import static org.junit.Assert.*;
+import static org.junit.Assume.*;
+import static org.hamcrest.CoreMatchers.*;
 
 public class AdbUtils {
 
@@ -507,9 +509,8 @@ public class AdbUtils {
      */
     public static void assertWifiConnected(ITestDevice device) throws Exception {
         String hardwareFeatures = runCommandLine("pm list features | grep hardware", device);
-        if (!hardwareFeatures.contains("feature:android.hardware.wifi")) {
-            return; // no wifi hardware detected.
-        }
+        assumeThat("Wi-Fi hardware not detected",
+                hardwareFeatures, containsString("feature:android.hardware.wifi"));
 
         // attempts for approximately 15 seconds.
         for (int i = 0; i < 15; i++) {

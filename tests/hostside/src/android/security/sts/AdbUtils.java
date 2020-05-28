@@ -21,6 +21,7 @@ import com.android.ddmlib.NullOutputReceiver;
 import com.android.tradefed.device.CollectingOutputReceiver;
 import com.android.tradefed.device.DeviceNotAvailableException;
 import com.android.tradefed.device.ITestDevice;
+import com.android.tradefed.device.IFileEntry;
 import com.android.tradefed.testtype.DeviceTestCase;
 import com.android.tradefed.log.LogUtil.CLog;
 
@@ -33,6 +34,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -46,6 +50,22 @@ import static org.junit.Assert.*;
 import static org.junit.Assume.*;
 
 public class AdbUtils {
+
+    final static String TMP_PATH = "/data/local/tmp/";
+    final static int TIMEOUT_SEC = 9 * 60;
+    final static String RESOURCE_ROOT = "/";
+    final static Pattern[] mallocDebugErrorPatterns = {
+            Pattern.compile("HAS A CORRUPTED FRONT GUARD", Pattern.MULTILINE),
+            Pattern.compile("HAS A CORRUPTED REAR GUARD", Pattern.MULTILINE),
+            Pattern.compile("USED AFTER FREE", Pattern.MULTILINE),
+            Pattern.compile("leaked block of size", Pattern.MULTILINE),
+            Pattern.compile("UNKNOWN POINTER \\(free\\)", Pattern.MULTILINE),
+            Pattern.compile("HAS INVALID TAG", Pattern.MULTILINE),
+        };
+    final static String regexSpecialChars = "<([{\\^-=$!|]})?*+.>";
+    final static String regexSpecialCharsEscaped = regexSpecialChars.replaceAll(".", "\\\\$0");
+    final static Pattern regexSpecialCharsEscapedPattern =
+            Pattern.compile("[" + regexSpecialCharsEscaped + "]");
 
     /** Runs a commandline on the specified device
      *
@@ -103,30 +123,43 @@ public class AdbUtils {
     /**
      * Gets the pid of a process in a way appropriate to the current branch.
      *
-     * @param processName the process who's pid will be fetched
+     * @param processName name of the process who's pid will be fetched.
+     *                    it can be a complete process name or a substring of
+     *                    process name, which is unique to that process.
+     *                    string should not be escaped for regex special characters.
      * @param device the device to be ran on
      * @return The pid of the given process if it exists or empty if it does not
      */
     public static Optional<Integer> pidOf(String processName, ITestDevice device)
         throws Exception {
-        /**
-         * The pidof command is being avoided because it does not exist
-         * on versions before M, and it behaves differently between M
-         * and N.
-         * Also considered was the ps -AoPID,CMDLINE command, but ps
-         * does not support options on versions before O.
-         * The [^]] prefix is being used for the grep command to avoid
-         * the case where the output of ps includes the grep command
-         * itself.
+
+        /** Since process name is used for pattern matching of grep command
+         *  output, all special characters need to be escaped.
          */
-        String cmdOut = device.executeShellCommand("ps -A | grep '[^]]" + processName + "'");
+        String escapedProcessName = escapeRegexSpecialChars(processName);
+
+        /**
+         * The pidof command will only work in cases where the 'processName'
+         * specified is the name same as displayed in "ps" command and not the
+         * actual binary name. However the displayed process name is not same
+         * as binary name for all cases.
+         * E.g - For media codec process, "media.codec" is the displayed
+         * process name, "android.hardware.media.omx@1.0-service" is the
+         * binary name. pidof command expects "media.codec", but 'processName'
+         * given is "android.hardware.media.omx@1.0-service".
+         * Hence 'ps -AoPID,USER,CMDLINE' used instead to handle all cases.
+         * The [^]] prefix is being used for the grep command to avoid
+         * the case where the output of ps includes the grep command itself.
+         */
+        String cmdOut = device.executeShellCommand(
+                "ps -AoPID,USER,CMDLINE | grep '[^]]" + escapedProcessName + "'");
 
         /**
          * .hasNextInt() checks if the next token can be parsed as an
          * integer, not if any remaining token is an integer.
-         * Example command: $ ps | fgrep mediaserver
-         * Out: media     269   1     77016  24416 binder_thr 00f35142ec S /system/bin/mediaserver
-         * The second field of the output is the PID, which is needed to
+         * Example command: $ ps -AoPID,USER,CMDLINE | grep '[^]]mediaserver'
+         * Out: 826 media        /system/bin/mediaserver
+         * The first field of the output is the PID, which is needed to
          * restart the process.
          */
         Scanner s = new Scanner(cmdOut).useDelimiter("\\D+");
@@ -237,7 +270,8 @@ public class AdbUtils {
     }
 
     /**
-     * Enables malloc debug on a given process until the return is closed.
+     * Enables malloc debug on a given process, until the return is closed and asserts that
+     * there are no malloc debug errors
      *
      * @param processName the name of the process to run with libc malloc debug
      * @param mallocDebugOption the desired value for libc.debug.malloc.options
@@ -246,14 +280,34 @@ public class AdbUtils {
      *         disable malloc debug when closed. If enabling malloc debug did
      *         not succeed returns null.
      */
-    public static AutoCloseable withLibcMallocDebug(String processName,
-            String mallocDebugOption, ITestDevice device) throws Exception {
+    public static AutoCloseable withLibcMallocDebug(String processName, String mallocDebugOption,
+            ITestDevice device) throws Exception {
+        return AdbUtils.withLibcMallocDebug(processName, mallocDebugOption, device, true);
+    }
+
+    /**
+     * Enables malloc debug on a given process, until the return is closed and asserts that
+     * there are no malloc debug errors
+     *
+     * @param processName the name of the process to run with libc malloc debug
+     * @param mallocDebugOption the desired value for libc.debug.malloc.options
+     * @param device the device to use
+     * @param isProcessRestartRequired flag to indicate if restart of the process is required
+     * @return If enabling malloc debug succeeded returns an object that will
+     *         disable malloc debug when closed. If enabling malloc debug did
+     *         not succeed returns null.
+     */
+    public static AutoCloseable withLibcMallocDebug(String processName, String mallocDebugOption,
+            ITestDevice device, boolean isProcessRestartRequired) throws Exception {
         return new AutoCloseable() {
             @Override
             public void close() throws Exception {
                 propOptions.close();
                 propProgram.close();
-                procRestart.close();
+                if(isProcessRestartRequired) {
+                    procRestart.close();
+                }
+                assertNoMallocDebugErrors(device);
             }
 
             public AutoCloseable init(String processName,
@@ -261,12 +315,14 @@ public class AdbUtils {
                 propProgram = withProperty("libc.debug.malloc.program", processName, device);
                 propOptions = withProperty("libc.debug.malloc.options", mallocDebugOption, device);
 
-                try {
-                    procRestart = withProcessRestart(processName, device);
-                } catch (RuntimeException re) {
-                    return null;
+                if(isProcessRestartRequired) {
+                    try {
+                        procRestart = withProcessRestart(processName, device);
+                    } catch (RuntimeException re) {
+                        return null;
+                    }
                 }
-
+                runCommandLine("logcat -c", device);
                 return this;
             }
 
@@ -310,6 +366,44 @@ public class AdbUtils {
             device.pushFile(resFile, deviceFilePath);
         } finally {
             resFile.delete();
+        }
+    }
+
+    /**
+     * Pushes the specified files to the specified destination directory
+     *
+     * @param inputFiles files required as input
+     * @param inputFilesDestination destination directory to which input files are
+     *        pushed
+     * @param device device to be run on
+     */
+    public static void pushResources(String[] inputFiles, String inputFilesDestination,
+            ITestDevice device) throws Exception {
+        if (inputFiles == null || inputFilesDestination == null) {
+            throw new IllegalArgumentException(
+                    "Can't push resources: input files or destination is null");
+        }
+        for (String tempFile : inputFiles) {
+            pushResource(RESOURCE_ROOT + tempFile, inputFilesDestination + tempFile, device);
+        }
+    }
+
+    /**
+     * Removes the specified files from the specified destination directory
+     *
+     * @param inputFiles files required as input
+     * @param inputFilesDestination destination directory where input files are
+     *        present
+     * @param device device to be run on
+     */
+    public static void removeResources(String[] inputFiles, String inputFilesDestination,
+            ITestDevice device) throws Exception {
+        if (inputFiles == null || inputFilesDestination == null) {
+            throw new IllegalArgumentException(
+                    "Can't remove resources: input files or destination is null");
+        }
+        for (String tempFile : inputFiles) {
+            runCommandLine("rm " + inputFilesDestination + tempFile, device);
         }
     }
 
@@ -373,9 +467,22 @@ public class AdbUtils {
      */
     public static int runPocGetExitStatus(String pocName, ITestDevice device, int timeout)
             throws Exception {
-        device.executeShellCommand("chmod +x /data/local/tmp/" + pocName);
+       return runPocGetExitStatus(pocName, null, device, timeout);
+    }
+
+    /**
+     * Pushes and runs a binary to the device and returns the exit status.
+     * @param pocName a string path to poc from the /res folder
+     * @param arguments input arguments for the poc
+     * @param device device to be run on
+     * @param timeout time to wait for output in seconds
+
+     */
+    public static int runPocGetExitStatus(String pocName, String arguments, ITestDevice device,
+            int timeout) throws Exception {
+        device.executeShellCommand("chmod +x " + TMP_PATH + pocName);
         CollectingOutputReceiver receiver = new CollectingOutputReceiver();
-        String cmd = "/data/local/tmp/" + pocName + " > /dev/null 2>&1; echo $?";
+        String cmd = TMP_PATH + pocName + " " + arguments + " > /dev/null 2>&1; echo $?";
         long time = System.currentTimeMillis();
         device.executeShellCommand(cmd, receiver, timeout, TimeUnit.SECONDS, 0);
         time = System.currentTimeMillis() - time;
@@ -397,8 +504,31 @@ public class AdbUtils {
      */
     public static void runPocAssertExitStatusNotVulnerable(
             String pocName, ITestDevice device, int timeout) throws Exception {
+        runPocAssertExitStatusNotVulnerable(pocName, null, device, timeout);
+    }
+
+    /**
+     * Pushes and runs a binary and asserts that the exit status isn't 113: vulnerable.
+     * @param pocName a string path to poc from the /res folder
+     * @param arguments input arguments for the poc
+     * @param device device to be ran on
+     * @param timeout time to wait for output in seconds
+     */
+    public static void runPocAssertExitStatusNotVulnerable(String pocName, String arguments,
+            ITestDevice device, int timeout) throws Exception {
         assertTrue("PoC returned exit status 113: vulnerable",
-                runPocGetExitStatus(pocName, device, timeout) != 113);
+                runPocGetExitStatus(pocName, arguments, device, timeout) != 113);
+    }
+
+    /**
+     * Runs a command and asserts that the exit status isn't 113: vulnerable.
+     * @param command command to run
+     * @param device device to be ran on
+     */
+    public static void runCommandAssertExitStatusNotVulnerable(String command, ITestDevice device)
+            throws Exception {
+        assertTrue("Cmd returned exit status 113: vulnerable",
+                runCommandGetExitCode(command, device) != 113);
     }
 
     /**
@@ -428,6 +558,128 @@ public class AdbUtils {
         AdbUtils.runCommandLine("logcat -c", device);
         AdbUtils.runPocNoOutput(pocName, device, SecurityTestCase.TIMEOUT_NONDETERMINISTIC);
         assertNoCrashes(device, config);
+    }
+
+    /**
+     * Runs the poc binary and asserts following 3 conditions.
+     *  1. There are no security crashes in the binary.
+     *  2. There are no security crashes that match the expected process pattern.
+     *  3. The exit status isn't 113 (Code 113 is used to indicate the vulnerability condition).
+     *
+     * @param binaryName name of the binary
+     * @param arguments arguments for running the binary
+     * @param device device to be run on
+     * @param processPatternStrings a Pattern string (other than binary name) to match the crash
+     *        tombstone process
+     */
+    public static void runPocAssertNoCrashesNotVulnerable(String binaryName, String arguments,
+            ITestDevice device, String... processPatternStrings) throws Exception {
+        runPocAssertNoCrashesNotVulnerable(binaryName, arguments, null, null, device,
+                processPatternStrings);
+    }
+
+    /**
+     * Runs the poc binary and asserts following 3 conditions.
+     *  1. There are no security crashes in the binary.
+     *  2. There are no security crashes that match the expected process pattern.
+     *  3. The exit status isn't 113 (Code 113 is used to indicate the vulnerability condition).
+     *
+     * @param binaryName name of the binary
+     * @param arguments arguments for running the binary
+     * @param inputFiles files required as input
+     * @param inputFilesDestination destination directory to which input files are
+     *        pushed
+     * @param device device to be run on
+     * @param processPatternStrings a Pattern string (other than binary name) to match the crash
+     *        tombstone process
+     */
+    public static void runPocAssertNoCrashesNotVulnerable(String binaryName, String arguments,
+            String inputFiles[], String inputFilesDestination, ITestDevice device,
+            String... processPatternStrings) throws Exception {
+        if (inputFiles != null && inputFilesDestination != null) {
+            pushResources(inputFiles, inputFilesDestination, device);
+        }
+        runCommandLine("logcat -c", device);
+        try {
+            runPocAssertExitStatusNotVulnerable(binaryName, arguments, device, TIMEOUT_SEC);
+        } catch (IllegalArgumentException e) {
+            /*
+             * Since 'runPocGetExitStatus' method raises IllegalArgumentException upon
+             * hang/timeout, catching the exception here and ignoring it. Hangs are of
+             * Moderate severity and hence patches may not be ported. This piece of code can
+             * be removed once 'runPocGetExitStatus' is updated to handle hangs.
+             */
+            CLog.w("Ignoring IllegalArgumentException: " + e);
+        } finally {
+            if (inputFiles != null && inputFilesDestination != null) {
+                removeResources(inputFiles, inputFilesDestination, device);
+            }
+        }
+        List<String> processPatternList = new ArrayList<>();
+        if (processPatternStrings != null && processPatternStrings.length > 0) {
+            processPatternList.addAll(Arrays.asList(processPatternStrings));
+        }
+        processPatternList.add(binaryName);
+        String[] processPatternStringsWithSelf = new String[processPatternList.size()];
+        processPatternList.toArray(processPatternStringsWithSelf);
+        assertNoCrashes(device, processPatternStringsWithSelf);
+    }
+
+    /**
+     * Runs the specified command and asserts following 2 conditions.
+     *  1. There are no security crashes that match the expected process pattern.
+     *  2. The exit status isn't 113 (Code 113 is used to indicate the vulnerability condition).
+     *
+     * @param command Command string
+     * @param inputFiles files required as input
+     * @param inputFilesDestination destination directory to which input files are
+     *        pushed
+     * @param device device to be run on
+     * @param processPatternStrings a Pattern string to match the crash tombstone process
+     */
+    public static void runCommandAssertNoCrashesNotVulnerable(String command, String inputFiles[],
+            String inputFilesDestination, ITestDevice device, String... processPatternStrings)
+            throws Exception {
+        if (inputFiles != null && inputFilesDestination != null) {
+            pushResources(inputFiles, inputFilesDestination, device);
+        }
+        runCommandLine("logcat -c", device);
+        try {
+            runCommandAssertExitStatusNotVulnerable(command, device);
+        } finally {
+            if (inputFiles != null && inputFilesDestination != null) {
+                removeResources(inputFiles, inputFilesDestination, device);
+            }
+        }
+        assertNoCrashes(device, processPatternStrings);
+    }
+
+    /**
+     * Raises assert exception upon malloc debug error occurrence
+     *
+     * @param device device to be run on
+     */
+    public static void assertNoMallocDebugErrors(ITestDevice device) throws Exception {
+        StringBuilder mallocDebugErrorString = new StringBuilder();
+        boolean errorPresent = false;
+        String logcat = runCommandLine("logcat -d *:S malloc_debug:V", device);
+        for (Pattern p : mallocDebugErrorPatterns) {
+            if (p.matcher(logcat).find()) {
+                errorPresent = true;
+                Scanner scanner = new Scanner(logcat);
+                while (scanner.hasNextLine()) {
+                    String line = scanner.nextLine();
+                    if (line.contains(p.pattern())) {
+                        mallocDebugErrorString.append("Malloc Debug pattern \"" + p.pattern()
+                                + "\" found in \"" + line + "\"\n");
+                    }
+                }
+                scanner.close();
+            }
+        }
+        if (errorPresent) {
+            throw new AssertionError(mallocDebugErrorString.toString());
+        }
     }
 
     /**
@@ -595,5 +847,70 @@ public class AdbUtils {
          */
         String implementer = runCommandLine("cat /proc/cpuinfo | grep \"CPU implementer\"", device);
         return implementer.trim().endsWith("0x51");
+    }
+
+    /**
+     * Escapes regex special characters in the given string
+     *
+     * @param testString string for which special characters need to be escaped
+     *
+     * @return string with escaped special charcters
+     */
+    public static String escapeRegexSpecialChars(String testString) {
+        Matcher m = regexSpecialCharsEscapedPattern.matcher(testString);
+        return m.replaceAll("\\\\$0");
+    }
+
+    /**
+     * Returns file entry of the specified file, loaded by the specified process name substring
+     *
+     * @param processSubstring complete process name or a substring of process name, which is unique
+     *                       to that process
+     *                       string should not be escaped for regex special characters.
+     * @param fileNamePatternStrings file loaded by the process
+     *                               string should be escaped for regex special characters.
+     * @param device device to be run on
+     * @return If path of the file exists on the device, file entry is returned,
+     *         else null is returned
+     */
+    public static IFileEntry findFileLoadedByProcess(String processSubstring,
+            String fileNamePatternStrings, ITestDevice device) throws Exception {
+        IFileEntry fileEntry = null;
+        Optional<Integer> pid = pidOf(processSubstring, device);
+        if (pid.isPresent()) {
+            String openFile = runCommandLine("lsof -p " + pid.get().toString() + " | grep '[^]]"
+                    + fileNamePatternStrings + "'", device).trim();
+            Scanner s = new Scanner(openFile).useDelimiter("\\s+");
+            Pattern fileNamePattern = Pattern.compile(fileNamePatternStrings);
+            while (s.hasNext()) {
+                String subString = s.next();
+                if (fileNamePattern.matcher(subString).find()) {
+                    fileEntry = device.getFileEntry(subString.trim());
+                    break;
+                }
+            }
+        }
+        return fileEntry;
+    }
+
+    /**
+     * Returns file entry of the process whose name matches the specified substring
+     *
+     * @param processSubstring complete process name or a substring of process name, which is unique
+     *                       to that process
+     *                       string should not be escaped for regex special characters.
+     * @param device device to be run on
+     * @return If matching process exists on device, file entry is returned,
+     *         else null is returned
+     */
+    public static IFileEntry findFilefromProcessSubstring(String processSubstring,
+            ITestDevice device) throws Exception {
+        IFileEntry fileEntry = null;
+        Optional<Integer> pid = pidOf(processSubstring, device);
+        if (pid.isPresent()) {
+            String path = runCommandLine("readlink /proc/" + pid.get().toString() + "/exe", device);
+            fileEntry = device.getFileEntry(path.trim());
+        }
+        return fileEntry;
     }
 }

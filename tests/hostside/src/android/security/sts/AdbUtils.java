@@ -63,6 +63,7 @@ public class AdbUtils {
             Pattern.compile("HAS INVALID TAG", Pattern.MULTILINE),
         };
     final static String regexSpecialChars = "<([{\\^-=$!|]})?*+.>";
+    @SuppressWarnings("InvalidPatternSyntax") // the errorprone test is incorrect for the following
     final static String regexSpecialCharsEscaped = regexSpecialChars.replaceAll(".", "\\\\$0");
     final static Pattern regexSpecialCharsEscapedPattern =
             Pattern.compile("[" + regexSpecialCharsEscaped + "]");

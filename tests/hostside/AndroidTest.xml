@@ -432,9 +432,17 @@
         <option name="append-bitness" value="true" />
     </target_preparer>
 
+    <!-- The following tests hit either 32-bit or 64-bit, but not both. All tests in this -->
+    <!-- section should take care to build either 32 bit or 64 bit binary, but not both.  -->
     <target_preparer class="com.android.compatibility.common.tradefed.targetprep.FilePusher">
         <option name="cleanup" value="true" />
+
+        <!-- Please add 32-bit binary tests below to avoid merge conflict -->
         <option name="push" value="CVE-2017-628632->/data/local/tmp/CVE-2017-6286" />
+
+        <!-- Please add 64-bit binary tests below to avoid merge conflict -->
+
+
         <option name="append-bitness" value="false" />
     </target_preparer>
 

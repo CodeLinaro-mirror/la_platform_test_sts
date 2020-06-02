@@ -70,7 +70,7 @@ public class Poc17_09 extends SecurityTestCase {
     @Test
     public void testPocCVE_2017_0779() throws Exception {
         enableAdbRoot(getDevice());
-        AdbUtils.runPocAssertNoCrashes("CVE-2017-0779", getDevice(), "audioserver");
+        AdbUtils.runPocAssertNoCrashes("Bug-38340117", getDevice(), "audioserver");
     }
 
     /**

@@ -89,7 +89,7 @@ public class Poc19_04 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.enableWifi(getDevice());
         if (containsDriver(getDevice(), "/sys/kernel/debug/wlan_wcnss/power_stats")) {
-                AdbUtils.runPocNoOutput("CVE-2017-11904-5", getDevice(), 60);
+                AdbUtils.runPocNoOutput("CVE-2018-11904-5", getDevice(), 60);
         }
     }
 
@@ -333,7 +333,7 @@ public class Poc19_04 extends SecurityTestCase {
         enableAdbRoot(getDevice());
         AdbUtils.enableWifi(getDevice());
         AdbUtils.runCommandLine("dmesg -c", getDevice());
-        AdbUtils.runPocNoOutput("CVE-2017-11904-22", getDevice(), 60);
+        AdbUtils.runPocNoOutput("CVE-2018-11904-22", getDevice(), 60);
         String dmesgOut = AdbUtils.runCommandLine("dmesg", getDevice());
         assertNotMatchesMultiLine("wma_dcc_get_stats.*?Invalid parameter", dmesgOut);
     }

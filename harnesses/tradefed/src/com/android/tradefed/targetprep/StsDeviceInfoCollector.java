@@ -74,8 +74,8 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
   }
 
   /** Generate a new build fingerprint by replacing the tags and type with user/release-keys. */
-  protected static String overrideBuildFingerprint(String oldFingerprint, String newBuildNumber)
-      throws TargetSetupError {
+  protected static String overrideBuildFingerprint(
+      String oldFingerprint, String newBuildId, String newBuildNumber) throws TargetSetupError {
     if (isEmptyProperty(oldFingerprint)) {
       throw new TargetSetupError("Build fingerprint not found!");
     }
@@ -87,30 +87,30 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
 
     // Simple regex to verify the fingerprint matches expected formatting. Doesn't verify contents,
     // just format.
-    Pattern fpPattern = Pattern.compile(".+/.+/.+:.+/.+/(.+):(.+/.+)");
+    Pattern fpPattern = Pattern.compile("(.+/.+/.+:.+)/(.+)/(.+):(.+/.+)");
     Matcher fpMatcher = fpPattern.matcher(oldFingerprint);
 
-    if(!fpMatcher.matches()) {
+    if (!fpMatcher.matches()) {
       throw new TargetSetupError("Build fingerprint does not match CDD pattern!");
     }
 
-    String newFp = oldFingerprint;
-    if (!isEmptyProperty(newBuildNumber)) {
-      newFp = oldFingerprint.substring(0, fpMatcher.start(1)) + newBuildNumber
-          + oldFingerprint.substring(fpMatcher.end(1));
-    }
-    // replace 'TYPE' and 'TAGS'
-    newFp = newFp.replace(fpMatcher.group(2), "user/release-keys");
-    String logMsg =
-        "Overriding build fingerprint to: " + newFp + ", was " + oldFingerprint;
+    String buildId = isEmptyProperty(newBuildId) ? fpMatcher.group(2) : newBuildId;
+    String buildNumber = isEmptyProperty(newBuildNumber) ? fpMatcher.group(3) : newBuildNumber;
+    String newFp =
+        String.format("%s/%s/%s:%s", fpMatcher.group(1), buildId, buildNumber, "user/release-keys");
+    String logMsg = "Overriding build fingerprint to: " + newFp + ", was " + oldFingerprint;
     CLog.logAndDisplay(LogLevel.INFO, logMsg);
     return newFp;
   }
 
   @Option(
+      name = "override-build-id",
+      description = "Build ID to use when generating the STS report")
+  private String mBuildIdOverride = null;
+
+  @Option(
       name = "override-build-number",
-      description = "Build Number to use when generating the STS report"
-  )
+      description = "Build Number to use when generating the STS report")
   private String mBuildNumberOverride = null;
 
   /** {@inheritDoc} */
@@ -120,7 +120,8 @@ public class StsDeviceInfoCollector implements ITargetPreparer, ITargetCleaner {
     for (Entry<String, String> entry : BUILD_KEYS.entrySet()) {
       String propertyValue = device.getProperty(entry.getValue());
       if (entry.getKey() == FINGERPRINT_KEY) {
-        propertyValue = overrideBuildFingerprint(propertyValue, mBuildNumberOverride);
+        propertyValue =
+            overrideBuildFingerprint(propertyValue, mBuildIdOverride, mBuildNumberOverride);
       }
       buildInfo.addBuildAttribute(entry.getKey(), ArrayUtil.join(",", propertyValue));
     }

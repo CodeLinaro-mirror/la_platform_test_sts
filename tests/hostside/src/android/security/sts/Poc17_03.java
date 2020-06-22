@@ -123,6 +123,7 @@ public class Poc17_03 extends SecurityTestCase {
     @RootPermissionTest(minPatchLevel = "2017-03")
     @Test
     public void testPocCVE_2017_0453() throws Exception {
+        getOomCatcher().setHighMemoryTest();
         enableAdbRoot(getDevice());
         AdbUtils.runPocNoOutput("CVE-2017-0453", getDevice(), 30);
         // Device takes up to 90 seconds to crash after PoC run.

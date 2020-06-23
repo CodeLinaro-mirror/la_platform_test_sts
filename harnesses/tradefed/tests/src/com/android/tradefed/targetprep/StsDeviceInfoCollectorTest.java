@@ -34,7 +34,7 @@ public class StsDeviceInfoCollectorTest {
   public void testEmptyFingerprint() throws Exception {
     String overrideFingerprint;
     try {
-      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("", null);
+      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("", null, null);
     } catch (TargetSetupError e) {
       return;
     }
@@ -46,7 +46,8 @@ public class StsDeviceInfoCollectorTest {
   public void testInvalidFingerprint() throws Exception {
     String overrideFingerprint;
     try {
-      overrideFingerprint = StsDeviceInfoCollector.overrideBuildFingerprint("a malformed string", null);
+      overrideFingerprint =
+          StsDeviceInfoCollector.overrideBuildFingerprint("a malformed string", null, null);
     } catch (TargetSetupError e) {
       return;
     }
@@ -57,15 +58,14 @@ public class StsDeviceInfoCollectorTest {
   @Test
   public void testValidFingerprint_withoutBuildNumberOverride() throws Exception {
     String overrideFingerprint =
-        StsDeviceInfoCollector.overrideBuildFingerprint(
-            BUILD_FP, null);
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, null, null);
     Assert.assertEquals(DEFAULT_OVERRIDDEN_BUILD_FP, overrideFingerprint);
   }
 
   @Test
   public void testValidFingerprint_withBuildNumberOverride() throws Exception {
     String overrideFingerprint =
-        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "new_build_number");
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, null, "new_build_number");
     Assert.assertEquals(
         "brand/product/device:rel.ease/main-id-enti.fier/new_build_number:user/release-keys",
         overrideFingerprint);
@@ -74,7 +74,26 @@ public class StsDeviceInfoCollectorTest {
   @Test
   public void testValidFingerprint_withInvalidBuildNumberOverride() throws Exception {
     String overrideFingerprint =
-        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "");
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, null, "");
     Assert.assertEquals(DEFAULT_OVERRIDDEN_BUILD_FP, overrideFingerprint);
+  }
+
+  @Test
+  public void testValidFingerprint_withBuildIdOverride() throws Exception {
+    String overrideFingerprint =
+        StsDeviceInfoCollector.overrideBuildFingerprint(BUILD_FP, "new_build_id", null);
+    Assert.assertEquals(
+        "brand/product/device:rel.ease/new_build_id/id-enti.fier:user/release-keys",
+        overrideFingerprint);
+  }
+
+  @Test
+  public void testValidFingerprint_withBuildIdNumberOverride() throws Exception {
+    String overrideFingerprint =
+        StsDeviceInfoCollector.overrideBuildFingerprint(
+            BUILD_FP, "new_build_id", "new_build_number");
+    Assert.assertEquals(
+        "brand/product/device:rel.ease/new_build_id/new_build_number:user/release-keys",
+        overrideFingerprint);
   }
 }

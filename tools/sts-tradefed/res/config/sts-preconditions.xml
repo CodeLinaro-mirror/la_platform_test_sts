@@ -23,6 +23,9 @@
     <!-- Include and override device properties for APFE reporting -->
     <target_preparer class="com.android.tradefed.targetprep.StsDeviceInfoCollector" />
 
+    <!-- Disable Mediatek process dumping -->
+    <target_preparer class="com.android.tradefed.targetprep.StsMediatekCrashdumpDisabler" />
+
     <!-- Only run the primary ABI for a device. Otherwise, incompatible tests
          may execute and cause false failures (e.g. 32-bit tests on 64-bit
          phone) -->
